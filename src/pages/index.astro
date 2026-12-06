@@ -5,6 +5,7 @@ import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
 import Workflow6 from '../components/Workflow6.astro';
 import MicrDemo from '../components/MicrDemo.astro';
+import ProductFilm from '../components/ProductFilm.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import IdpVisual from '../components/IdpVisual.astro';
 import Countdown from '../components/Countdown.astro';
@@ -181,9 +182,16 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       <div class="section-head">
         <span class="status now">Available now</span>
         <p class="eyebrow" style="margin-top:20px">MICR Cheque Intelligence · interactive demonstration</p>
-        <h2><span class="grad-text">Try the flow on a synthetic cheque.</span></h2>
-        <p class="lead">Pick a sample, simulate the TIFF upload and watch the MICR line become validated data, including the cases a person must review.</p>
+        <h2><span class="grad-text">Watch it. Then try it yourself.</span></h2>
       </div>
+      <div class="split" style="margin-bottom:64px">
+        <div>
+          <p class="lead">A 70-second film of MICR Cheque Intelligence: from cheque image to instrument number and SBP bank code, with uncertain cheques sent to review instead of guessed.</p>
+          <ul class="check-list" style="margin-top:18px"><li>MICR line detection and reading</li><li>Instrument number and SBP bank code</li><li>High-volume batches, teams in parallel</li><li>Uncertain cheques go to review</li></ul>
+        </div>
+        <ProductFilm />
+      </div>
+      <p class="lead" style="margin-bottom:28px">Now run a synthetic cheque through the flow below, including the cases a person must review.</p>
       <MicrDemo />
       <div class="btn-row">
         <a class="btn btn-primary" href="/cheque-intelligence/">Explore Cheque Intelligence <Icon name="arrow" /></a>

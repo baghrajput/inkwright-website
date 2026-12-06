@@ -1,0 +1,22 @@
+---
+// Product film with poster, no preload until the visitor presses play.
+const { caption = 'Product film. Animated sequences are illustrations; no customer data is shown.' } = Astro.props;
+---
+<figure class="film reveal">
+  <div class="film-frame">
+    <video class="film-video" preload="none" controls playsinline poster="/media/micr-film-poster.jpg" width="1280" height="720" aria-label="Inkwright MICR cheque processing film, 70 seconds">
+      <source src="/media/micr-film.mp4" type="video/mp4" />
+      Your browser cannot play this video. <a href="/media/micr-film.mp4">Download the film</a>.
+    </video>
+    <button type="button" class="film-play" aria-label="Play the product film"><span aria-hidden="true"></span><b>Watch the film</b><small>1 min 10 s</small></button>
+  </div>
+  <figcaption class="small">{caption}</figcaption>
+</figure>
+<script>
+  document.querySelectorAll('.film').forEach((f) => {
+    const v = f.querySelector('video');
+    const b = f.querySelector('.film-play');
+    b?.addEventListener('click', () => { b.hidden = true; v.play(); });
+    v.addEventListener('play', () => { if (b) b.hidden = true; });
+  });
+</script>

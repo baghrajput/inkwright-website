@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroPipeline from '../components/HeroPipeline.astro';
 import MicrDemo from '../components/MicrDemo.astro';
+import ProductFilm from '../components/ProductFilm.astro';
 import Workflow6 from '../components/Workflow6.astro';
 import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -32,8 +33,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
         <h1 class="fade-up" style="--d:.22s"><span class="grad-text">Validate every cheque before it reaches the clearinghouse.</span></h1>
         <p class="lead fade-up" style="--d:.32s">MICR extraction, rule checks and a review queue for clearing teams, deployed on your own servers and built for PECS image clearing.</p>
         <div class="btn-row fade-up" style="--d:.42s">
-          <a class="btn btn-primary" href="#micr-demo">Try the simulated demo <Icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="/request-a-demo/">Request a Demonstration</a>
+          <a class="btn btn-primary" href="#film">Watch the film <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="#micr-demo">Try the simulated demo</a>
         </div>
         <div class="hero-note fade-up" style="--d:.52s">
           <span><Icon name="server" />On-premises</span>
@@ -42,6 +43,18 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
         </div>
       </div>
       <div class="fade-up" style="--d:.3s"><HeroPipeline /></div>
+    </div>
+  </section>
+
+  <section class="section dark" id="film">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Product film</p>
+        <h2><span class="grad-text">MICR Cheque Intelligence in 70 seconds.</span></h2>
+        <p class="lead">From cheque image to instrument number and SBP bank code, with uncertain cheques sent to review instead of guessed.</p>
+        <a class="btn btn-ghost" href="#micr-demo" style="margin-top:12px">Then try it yourself <Icon name="arrow" /></a>
+      </div>
+      <ProductFilm />
     </div>
   </section>
 
@@ -106,8 +119,10 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
         <p class="lead">We publish read rates and throughput only from documented tests on agreed image sets. The fastest way to see real numbers is a pilot on your own images, inside your bank.</p>
         <a class="btn btn-dark" href="#enquiry" style="margin-top:12px">Discuss a pilot <Icon name="arrow" /></a>
       </div>
-      <div class="card" style="aspect-ratio:16/10;display:grid;place-items:center;text-align:center;background:var(--ink);border:0">
-        <div><span class="ic" style="margin:0 auto 16px;color:var(--glow)"><Icon name="eye" /></span><p style="color:var(--on-ink);margin:0">Three-minute product walkthrough<br />on specimen cheques. Coming soon.</p></div>
+      <div class="card" style="display:grid;gap:14px;background:var(--ink);border:0">
+        <span class="ic" style="color:var(--glow)"><Icon name="gauge" /></span>
+        <h3 style="color:#fff;margin:0">What a pilot measures</h3>
+        <ul class="check-list" style="color:var(--on-ink);margin:0"><li>Read rate per field on your images</li><li>Share of items sent to review</li><li>Batch throughput on your hardware</li><li>Operator time per reviewed item</li></ul>
       </div>
     </div>
   </section>

@@ -1,123 +1,99 @@
 ---
 import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
-import ReviewMock from '../components/ReviewMock.astro';
-import Workflow from '../components/Workflow.astro';
+import BgFx from '../components/BgFx.astro';
+import Icon from '../components/Icon.astro';
+import HeroPipeline from '../components/HeroPipeline.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
 import Architecture from '../components/Architecture.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../site.config.mjs';
+const caps = [
+  ['cheque', 'TIFF intake', 'Single images or batches, by upload, folder or API.'],
+  ['code', 'MICR line extraction', 'The full codeline read from the cheque image.'],
+  ['check', 'Instrument number', 'Extracted for matching and duplicate checks.'],
+  ['bank', 'SBP bank code', 'Extracted and checked against the bank code list.'],
+  ['layers', 'Multiple DPI', 'Consistent reads across scanner settings.'],
+  ['eye', 'Review workflow', 'Low-confidence items queued for an operator.'],
+  ['chart', 'Batches and workers', 'Parallel workers fed by a processing queue.'],
+  ['refresh', 'Crash recovery', 'Interrupted batches resume without losing work.'],
+];
 ---
 <Base title="Cheque MICR OCR and validation software for banks – Inkwright" description="Read MICR lines, instrument numbers and bank codes from cheque images, validate them and route exceptions for review. On-premises, built for PECS.">
   <section class="hero dark">
+    <BgFx scan />
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Cheque Intelligence</p>
-        <h1>Validate every cheque before it reaches the clearinghouse.</h1>
-        <p class="lead">MICR extraction, rule checks and a review queue for clearing teams, deployed on your own servers.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/request-a-demo/">Request a demo</a>
-          <a class="btn btn-secondary" href="#enquiry">Technical enquiry</a>
+        <span class="status now rv">Available now</span>
+        <p class="eyebrow rv" style="margin-top:22px">Cheque Intelligence</p>
+        <h1 class="rv" style="--d:.06s"><span class="grad-text">Validate every cheque before it reaches the clearinghouse.</span></h1>
+        <p class="lead rv" style="--d:.14s">MICR extraction, rule checks and a review queue for clearing teams, deployed on your own servers.</p>
+        <div class="btn-row rv" style="--d:.22s">
+          <a class="btn btn-primary" href="/request-a-demo/">Request a demo <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="#enquiry">Technical enquiry</a>
         </div>
       </div>
-      <ReviewMock />
+      <div class="rv" style="--d:.18s"><HeroPipeline /></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid grid-2" style="align-items:start">
-      <div>
-        <p class="eyebrow">The problem</p>
-        <h2>Image clearing moves the checking to you.</h2>
-      </div>
-      <div>
-        <p>With PECS, the presenting bank validates captured data before transmission, and the paying bank verifies the instrument number against its records.</p>
-        <p>A data error found by the clearinghouse comes back as a rejection. An unreadable field becomes a Defer for Physical. Both cost time close to the cutoff.</p>
-        <p class="small">Source: <a href="https://www.sbp.org.pk/assets/documents/circulars/disd-2026-C2-Annex-B.pdf" rel="noopener">SBP DISD Circular No. 2 of 2026, Annexure B</a>, clauses 5.1, 5.2 and 7.1.1.</p>
+    <div class="container grid grid-2" style="align-items:start;gap:64px">
+      <div class="section-head" style="margin:0"><p class="eyebrow">The problem</p><h2>Image clearing moves the checking to you.</h2></div>
+      <div class="grid" style="gap:16px">
+        <div class="card"><span class="num">PRESENTING BANK</span><h3>Validate before transmission</h3><p>Amount, routing, branch code, instrument number and account number must be checked first (clause 5.1).</p></div>
+        <div class="card"><span class="num">CLEARINGHOUSE</span><h3>Errors come back as rejects</h3><p>Validation failures are returned to the presenting bank with a reason, close to the cutoff.</p></div>
+        <div class="card"><span class="num">PAYING BANK</span><h3>Unreadable means deferred</h3><p>An illegible field can be marked Defer for Physical (clause 7.1.1).</p></div>
+        <p class="small">Source: <a href="https://www.sbp.org.pk/assets/documents/circulars/disd-2026-C2-Annex-B.pdf" rel="noopener">SBP DISD Circular No. 2 of 2026, Annexure B</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section dark">
+    <BgFx orbs={false} />
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Capabilities</p><h2>Built for real back-office volumes.</h2></div>
+      <div class="section-head"><p class="eyebrow">Capabilities</p><h2><span class="grad-text">Built for real back-office volumes.</span></h2></div>
       <div class="grid grid-4">
-        <div class="card"><h3>TIFF intake</h3><p>Single images or batches, by upload, folder or API.</p></div>
-        <div class="card"><h3>MICR line extraction</h3><p>The full codeline read from the cheque image.</p></div>
-        <div class="card"><h3>Instrument number</h3><p>Extracted for matching and duplicate checks.</p></div>
-        <div class="card"><h3>SBP bank code</h3><p>Extracted and checked against the bank code list.</p></div>
-        <div class="card"><h3>Multiple DPI</h3><p>Consistent reads across scanner settings.</p></div>
-        <div class="card"><h3>Review workflow</h3><p>Low-confidence items queued for an operator.</p></div>
-        <div class="card"><h3>Batches and workers</h3><p>Parallel workers fed by a processing queue.</p></div>
-        <div class="card"><h3>Crash recovery</h3><p>Interrupted batches resume without losing work.</p></div>
+        {caps.map(([ic, t, d]) => <div class="card"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Workflow</p><h2>Five steps between capture and submission.</h2></div>
-      <Workflow />
+      <div class="section-head"><p class="eyebrow">Workflow</p><h2>Five steps between capture and submission.</h2><p class="lead">Confident reads pass straight through. Doubtful ones are routed to a person, and every decision is logged.</p></div>
+      <FlowDiagram />
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container grid grid-2" style="align-items:center">
-      <div>
-        <p class="eyebrow">Review experience</p>
-        <h2>Your team decides the hard cases.</h2>
-        <p class="lead">The review screen shows the cheque image beside the extracted fields. Doubtful characters are highlighted, so an operator can confirm or correct them in seconds. Every change is logged.</p>
-      </div>
-      <ReviewMock />
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section dark">
+    <BgFx />
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Architecture</p><h2>Everything runs inside your network.</h2><p class="lead">Web interface, application server, processing queue, workers and database, all on your infrastructure.</p></div>
+      <div class="section-head"><p class="eyebrow">Architecture</p><h2><span class="grad-text">Everything runs inside your network.</span></h2></div>
       <Architecture />
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container grid grid-3">
-      <div>
-        <p class="eyebrow">Deployment</p>
-        <h3>Where it runs</h3>
-        <ul class="check-list"><li>On-premises virtual machine</li><li>Your private cloud</li><li>Air-gapped environments</li></ul>
-        <p class="small">We do not offer public SaaS for live cheque data.</p>
-      </div>
-      <div>
-        <p class="eyebrow">Integration</p>
-        <h3>How it connects</h3>
-        <ul class="check-list"><li>Folder drop</li><li>Database tables</li><li>REST API</li><li>Custom connectors, scoped per bank</li></ul>
-        <a class="card-link" href="/integrations/">Integrations →</a>
-      </div>
-      <div>
-        <p class="eyebrow">Security</p>
-        <h3>How it is protected</h3>
-        <ul class="check-list"><li>Data never leaves your bank</li><li>Role-based access and full audit log</li><li>Operated under your IT controls</li></ul>
-        <a class="card-link" href="/security/">Security &amp; Compliance →</a>
+      <div class="grid grid-3" style="margin-top:48px">
+        <div class="card"><span class="ic"><Icon name="server" /></span><h3>Where it runs</h3><ul class="check-list"><li>On-premises virtual machine</li><li>Your private cloud</li><li>Air-gapped environments</li></ul><p class="small" style="margin-top:12px">No public SaaS for live cheque data.</p></div>
+        <div class="card"><span class="ic"><Icon name="plug" /></span><h3>How it connects</h3><ul class="check-list"><li>Folder drop</li><li>Database tables</li><li>REST API</li><li>Custom connectors</li></ul></div>
+        <div class="card"><span class="ic"><Icon name="shield" /></span><h3>How it is protected</h3><ul class="check-list"><li>Data never leaves your bank</li><li>Role-based access</li><li>Full audit log</li></ul><a class="card-link" href="/security/">Security &amp; Compliance</a></div>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid grid-2" style="align-items:start">
+    <div class="container grid grid-2" style="align-items:center;gap:64px">
       <div>
         <p class="eyebrow">Performance</p>
         <h2>Measured, then published.</h2>
-        <p class="lead">We publish read rates and throughput only from documented tests on agreed image sets. Ask us for a pilot on your own images.</p>
+        <p class="lead">We publish read rates and throughput only from documented tests on agreed image sets. The fastest way to see real numbers is a pilot on your own images, inside your bank.</p>
+        <a class="btn btn-dark" href="/request-a-demo/" style="margin-top:12px">Discuss a pilot <Icon name="arrow" /></a>
       </div>
-      <div>
-        <p class="eyebrow">Demo video</p>
-        <div class="card" style="aspect-ratio:16/9;display:grid;place-items:center;text-align:center">
-          <p class="small">Three-minute product walkthrough on specimen cheques.<br />Video coming soon.</p>
-        </div>
+      <div class="card" style="aspect-ratio:16/10;display:grid;place-items:center;text-align:center;background:var(--ink);border:0">
+        <div><span class="ic" style="margin:0 auto 16px"><Icon name="eye" /></span><p style="color:var(--on-ink);margin:0">Three-minute product walkthrough<br />on specimen cheques. Coming soon.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="enquiry">
-    <div class="container grid grid-2" style="align-items:start">
+  <section class="section white" id="enquiry">
+    <div class="container grid grid-2" style="align-items:start;gap:64px">
       <div>
         <p class="eyebrow">Technical enquiry</p>
         <h2>Ask the engineers.</h2>
@@ -125,24 +101,14 @@ import { SITE } from '../site.config.mjs';
       </div>
       <form class="form" action={SITE.formEndpoint} method="POST">
         <input type="hidden" name="_subject" value="Technical enquiry – Cheque Intelligence" />
+        <div class="two"><label>Name<input name="name" required autocomplete="name" /></label><label>Bank or company<input name="organisation" required autocomplete="organization" /></label></div>
+        <div class="two"><label>Role<input name="role" required /></label><label>Work email<input type="email" name="email" required autocomplete="email" /></label></div>
         <div class="two">
-          <label>Name<input name="name" required autocomplete="name" /></label>
-          <label>Bank or company<input name="organisation" required autocomplete="organization" /></label>
-        </div>
-        <div class="two">
-          <label>Role<input name="role" required /></label>
-          <label>Work email<input type="email" name="email" required autocomplete="email" /></label>
-        </div>
-        <div class="two">
-          <label>Environment
-            <select name="environment"><option>On-premises</option><option>Private cloud</option><option>Not sure yet</option></select>
-          </label>
-          <label>Daily cheque volume
-            <select name="volume"><option>Under 5,000</option><option>5,000 to 20,000</option><option>Over 20,000</option><option>Not sure</option></select>
-          </label>
+          <label>Environment<select name="environment"><option>On-premises</option><option>Private cloud</option><option>Not sure yet</option></select></label>
+          <label>Daily cheque volume<select name="volume"><option>Under 5,000</option><option>5,000 to 20,000</option><option>Over 20,000</option><option>Not sure</option></select></label>
         </div>
         <label>Your question<textarea name="message" required></textarea></label>
-        <button class="btn btn-primary" type="submit">Send technical enquiry</button>
+        <button class="btn btn-primary" type="submit">Send technical enquiry <Icon name="arrow" /></button>
         <p class="note">We use your details only to answer this enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
       </form>
     </div>

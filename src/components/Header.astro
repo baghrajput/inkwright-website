@@ -1,12 +1,14 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { NAV } from '../site.config.mjs';
 const path = Astro.url.pathname;
 const isCurrent = (href) => path === href || path === href.replace(/\/$/, '');
+const { solid = false } = Astro.props;
 ---
-<header class="site-header">
+<header class:list={['site-header', { solid }]}>
   <div class="container bar">
-    <a class="brand" href="/" aria-label="Inkwright Technologies home"><Logo /></a>
+    <a class="brand" href="/" aria-label="Inkwright Technologies home"><Logo inverse /></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
@@ -14,9 +16,9 @@ const isCurrent = (href) => path === href || path === href.replace(/\/$/, '');
           item.items ? (
             <li class="nav-item">
               <button class="nav-trigger" aria-expanded="false">{item.label}</button>
-              <ul class="dropdown">
+              <ul class:list={['mega', { narrow: item.narrow }]}>
                 {item.items.map((sub) => (
-                  <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}>{sub.label}</a></li>
+                  <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}><span class="ic"><Icon name={sub.icon} /></span><span><b>{sub.label}</b><small>{sub.desc}</small></span></a></li>
                 ))}
               </ul>
             </li>
@@ -30,21 +32,20 @@ const isCurrent = (href) => path === href || path === href.replace(/\/$/, '');
   </div>
 </header>
 <script>
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('site-nav');
   toggle?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Close' : 'Menu';
+    header.classList.toggle('scrolled', open || window.scrollY > 24);
   });
-  document.querySelectorAll('.nav-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = btn.parentElement;
-      const open = item.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
-    });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') document.querySelectorAll('.nav-item.open').forEach((i) => i.classList.remove('open'));
-  });
+  document.querySelectorAll('.nav-trigger').forEach((btn) => btn.addEventListener('click', () => {
+    const open = btn.parentElement.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.nav-item.open').forEach((i) => i.classList.remove('open')); });
 </script>

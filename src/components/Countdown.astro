@@ -1,0 +1,26 @@
+<div class="countdown">
+  <div class="rv">
+    <p class="eyebrow">Why now</p>
+    <h2>Image clearing reaches every branch in Pakistan.</h2>
+    <p class="lead">Under SBP’s Pakistan Express Clearing System, the presenting bank must validate the amount, routing, branch code, instrument number and account number before transmission.</p>
+    <div class="timeline" style="margin-top:32px">
+      <div class="t"><b>15 OCT 2026</b><span>PECS pilot starts with selected banks</span></div>
+      <div class="t"><b>16 NOV – 31 DEC 2026</b><span>All clearinghouse members join</span></div>
+      <div class="t"><b>30 APR 2027</b><span>Nationwide coverage due</span></div>
+    </div>
+    <p class="small" style="margin-top:24px">Source: <a href="https://www.sbp.org.pk/circulars/disd-circular-no-2-of-2026" rel="noopener">SBP DISD Circular No. 2 of 2026</a>, Annexures A and B.</p>
+  </div>
+  <div class="cd-card rv" style="--d:.12s">
+    <div class="cd-label">Days until nationwide PECS coverage</div>
+    <div class="cd-num"><em id="pecs-days">—</em></div>
+    <p class="cd-sub">Every presenting bank needs a reliable check on codeline data before each clearing cutoff.</p>
+    <a class="btn btn-primary" href="/cheque-intelligence/" style="margin-top:24px">See Cheque Intelligence</a>
+  </div>
+</div>
+<script>
+  const el = document.getElementById('pecs-days');
+  if (el) {
+    const days = Math.ceil((Date.UTC(2027, 3, 30) - Date.now()) / 86400000);
+    el.textContent = days > 0 ? String(days) : 'Live';
+  }
+</script>

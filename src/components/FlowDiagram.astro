@@ -1,0 +1,36 @@
+<div class="flow-wrap">
+  <svg class="flow-desktop" viewBox="0 0 1100 340" role="img" aria-label="Workflow: images are taken in, MICR is extracted, data is validated, confident items auto-pass while low-confidence items go to human review, then results are exported.">
+    <defs>
+      <linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#12A88A"/><stop offset="1" stop-color="#2EE6C1"/></linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path id="p1" class="path anim" d="M190 170 H230"/>
+    <path id="p2" class="path anim" d="M400 170 H440"/>
+    <path id="p3" class="path anim" d="M610 170 C645 170 645 77 680 77"/>
+    <path id="p4" class="path rvp" d="M610 170 C645 170 645 263 680 263"/>
+    <path id="p5" class="path anim" d="M850 77 C880 77 880 170 910 170"/>
+    <path id="p6" class="path rvp" d="M850 263 C880 263 880 170 910 170"/>
+    <g class="node"><rect x="20" y="133" width="170" height="74" rx="14"/><text class="sub" x="40" y="160">01 · INTAKE</text><text x="40" y="186">TIFF batches</text></g>
+    <g class="node"><rect x="230" y="133" width="170" height="74" rx="14"/><text class="sub" x="250" y="160">02 · EXTRACT</text><text x="250" y="186">MICR + fields</text></g>
+    <g class="node hl"><rect x="440" y="133" width="170" height="74" rx="14"/><text class="sub" x="460" y="160">03 · VALIDATE</text><text x="460" y="186">Rules + codes</text></g>
+    <g class="node hl"><rect x="680" y="40" width="170" height="74" rx="14"/><text class="sub" x="700" y="67">04A · CONFIDENT</text><text x="700" y="93">Auto-pass</text></g>
+    <g class="node rv"><rect x="680" y="226" width="170" height="74" rx="14"/><text class="sub" x="700" y="253">04B · DOUBTFUL</text><text x="700" y="279">Human review</text></g>
+    <g class="node"><rect x="910" y="133" width="170" height="74" rx="14"/><text class="sub" x="930" y="160">05 · EXPORT</text><text x="930" y="186">Your workflow</text></g>
+    <g filter="url(#glow)">
+      <circle r="5" fill="#2EE6C1"><animateMotion dur="0.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <circle r="5" fill="#2EE6C1"><animateMotion dur="0.6s" begin="0.3s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+      <circle r="5" fill="#2EE6C1"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+      <circle r="5" fill="#F2B01E"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      <circle r="5" fill="#2EE6C1"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      <circle r="5" fill="#F2B01E"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+    </g>
+  </svg>
+  <ol class="steps flow-mobile">
+    <li><span class="tag">01 · INTAKE</span><h3>TIFF batches</h3><p>From branch or central scanning, by folder or API.</p></li>
+    <li><span class="tag">02 · EXTRACT</span><h3>MICR and fields</h3><p>Codeline, instrument number and bank code.</p></li>
+    <li><span class="tag">03 · VALIDATE</span><h3>Rules and codes</h3><p>Checked against SBP bank codes and your rules.</p></li>
+    <li class="review"><span class="tag">04 · ROUTE</span><h3>Auto-pass or review</h3><p>Doubtful items go to an operator.</p></li>
+    <li><span class="tag">05 · EXPORT</span><h3>Your workflow</h3><p>Clean data with a full audit log.</p></li>
+  </ol>
+  <div class="flow-legend"><span><i style="background:#2EE6C1"></i>Confident path</span><span><i style="background:#F2B01E"></i>Routed to human review</span></div>
+</div>

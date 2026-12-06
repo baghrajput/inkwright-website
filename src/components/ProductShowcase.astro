@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+const products = [
+  { id: 'cheque', icon: 'cheque', name: 'Cheque Intelligence', short: 'MICR reading, validation and review', status: ['now', 'Available now'],
+    title: 'Validate every cheque before the clearinghouse does.',
+    text: 'Reads the MICR line, instrument number and SBP bank code from cheque images, checks them against your rules and routes doubtful items to an operator.',
+    points: ['TIFF batches at multiple DPI', 'Review-required workflow', 'Queue, workers and crash recovery', 'Full audit trail'], href: '/cheque-intelligence/' },
+  { id: 'docai', icon: 'doc', name: 'Document AI', short: 'Forms and documents into checked data', status: ['project', 'By project'],
+    title: 'Turn forms and scans into structured, checked data.',
+    text: 'OCR and AI extraction for account opening forms, KYC documents, invoices and trade paperwork, with confidence scores and a human review step.',
+    points: ['Field extraction with confidence', 'Validation rules per document type', 'Review queue for exceptions', 'Export to your systems'], href: '/document-automation/' },
+  { id: 'eai', icon: 'brain', name: 'Private Enterprise AI', short: 'Answers from your own documents', status: ['pilot', 'Pilot projects'],
+    title: 'Ask your policies and SOPs, privately.',
+    text: 'Retrieval-augmented AI that answers staff questions from your circulars, policies and procedures, with citations, running on infrastructure you control.',
+    points: ['Answers cite the source document', 'Runs on your servers or private cloud', 'Access follows your user roles', 'No data sent to public AI services by default'], href: '/enterprise-ai/' },
+  { id: 'wf', icon: 'flow', name: 'Workflow & Integrations', short: 'Connect AI to the systems you run', status: ['project', 'By project'],
+    title: 'Put AI inside the workflow your teams already use.',
+    text: 'Folder drops, database tables, REST APIs and custom connectors that link our AI modules to core banking, DMS and capture software.',
+    points: ['Folder, database or REST API', 'Core banking and DMS connectors', 'Operations dashboards and MIS', 'Built in Python, Django and FastAPI'], href: '/integrations/' },
+];
+---
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Inkwright products">
+    {products.map((p, i) => (
+      <button class="tab" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="ic"><Icon name={p.icon} /></span><span><b>{p.name}</b><small>{p.short}</small></span>
+      </button>
+    ))}
+  </div>
+  <div>
+    {products.map((p, i) => (
+      <div class:list={['panel', { active: i === 0 }]} role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>
+        <span class={`status ${p.status[0]}`}>{p.status[1]}</span>
+        <h3>{p.title}</h3>
+        <p class="lead" style="font-size:1.08rem">{p.text}</p>
+        <div class="cols">
+          <ul class="check-list">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+          <div class="mockup" aria-hidden="true">
+            {p.id === 'cheque' && (<>
+              <div class="row-kv"><span class="k">micr_line</span><span class="v ok">0123456 054 5671234</span></div>
+              <div class="row-kv"><span class="k">instrument_no</span><span class="v ok">0123456 · 0.97</span></div>
+              <div class="row-kv"><span class="k">bank_code</span><span class="v rv">054 · 0.61 → review</span></div>
+              <div class="row-kv"><span class="k">dpi</span><span class="v">200</span></div>
+              <div class="row-kv"><span class="k">status</span><span class="v rv">REVIEW_REQUIRED</span></div>
+            </>)}
+            {p.id === 'docai' && (<>
+              <div class="doc"></div>
+              <div class="row-kv"><span class="k">document_type</span><span class="v ok">account_opening_form</span></div>
+              <div class="row-kv"><span class="k">full_name</span><span class="v ok">[specimen] · 0.95</span></div>
+              <div class="row-kv"><span class="k">cnic_no</span><span class="v rv">illegible → review</span></div>
+            </>)}
+            {p.id === 'eai' && (
+              <div class="chat">
+                <div class="q">What is the cutoff for presenting cheques under PECS?</div>
+                <div class="a">According to the clearing operating instructions in your document library, presentment must be completed within the session cutoff…<cite>Source: [your circular], section 4</cite></div>
+                <div class="a"><span class="typing"><i></i><i></i><i></i></span></div>
+              </div>
+            )}
+            {p.id === 'wf' && (
+              <div class="wf">
+                <div><b>1</b>Scanner drops TIFF batch to share</div>
+                <div><b>2</b>Inkwright extracts and validates</div>
+                <div><b>3</b>Exceptions routed to review screen</div>
+                <div><b>4</b>Results written to core banking table</div>
+              </div>
+            )}
+          </div>
+        </div>
+        <a class="btn btn-ghost" href={p.href} style="margin-top:30px">Explore {p.name} <Icon name="arrow" /></a>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role=tab]')];
+    const select = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        p.hidden = !on; p.classList.toggle('active', on);
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); const n = tabs[(i + 1) % tabs.length]; n.focus(); select(n); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i - 1 + tabs.length) % tabs.length]; n.focus(); select(n); }
+      });
+    });
+  });
+</script>

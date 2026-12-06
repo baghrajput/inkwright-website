@@ -1,0 +1,28 @@
+---
+// Animated illustration of the Inkwright pipeline on a SPECIMEN cheque. Illustrative values only.
+---
+<div class="pipeline" role="img" aria-label="Animated illustration: a specimen cheque is scanned, the MICR line is read, three fields are extracted with confidence scores, and one low-confidence field is routed to review.">
+  <div class="win">
+    <div class="top"><span class="dots"><i></i><i></i><i></i></span><span>batch B-0042 · item 17</span><span class="live">processing</span></div>
+    <div class="body">
+      <div class="chq">
+        <span class="bank">SPECIMEN BANK LTD</span>
+        <span class="spec">SPECIMEN</span>
+        <i class="l1"></i><i class="l2"></i><i class="amt"></i>
+        <span class="sig"><svg viewBox="0 0 110 22" fill="none" stroke="#7A7262" stroke-width="1.4"><path d="M2 16c8-12 14 6 20-2s8-10 14 0 10 4 16-6 8 8 14 4 12-8 18 0 10 2 24-4"/></svg></span>
+        <div class="micr"><span class="seg s1">0123456</span> <span class="seg s2">054</span> <span class="seg s3">5671234</span> 01</div>
+        <span class="beam"></span>
+      </div>
+      <div class="pfields">
+        <div class="pf f1"><b>Instrument no.</b><span>0123456</span><div class="bar"><i></i></div></div>
+        <div class="pf f2 warn"><b>Bank code</b><span>054 · review</span><div class="bar"><i></i></div></div>
+        <div class="pf f3"><b>Account ref.</b><span>5671234</span><div class="bar"><i></i></div></div>
+      </div>
+      <div class="pfoot">
+        <div class="pstage"><span>Scan</span><span>Extract</span><span>Validate</span><span>Route</span></div>
+        <span class="pverdict">→ REVIEW QUEUE</span>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="pipeline-caption">Illustration on specimen data. Confidence bars are illustrative.</p>

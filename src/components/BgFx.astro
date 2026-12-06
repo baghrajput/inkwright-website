@@ -1,0 +1,8 @@
+---
+const { scan = false, orbs = true } = Astro.props;
+---
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid-lines"></div>
+  {orbs && <><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></>}
+  {scan && <div class="scanline"></div>}
+</div>

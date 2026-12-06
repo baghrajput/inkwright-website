@@ -1,15 +1,19 @@
-<div class="arch" role="img" aria-label="Architecture: scanners send images into the bank data centre, where the Inkwright web UI, application server, queue, workers and database run; results go to the bank's capture and clearing workflow.">
-  <div class="ext">Branch and central scanners</div>
-  <div class="zone">
-    <div class="label">YOUR DATA CENTRE · NO INTERNET REQUIRED</div>
+---
+import Icon from './Icon.astro';
+---
+<div class="arch-wrap" role="img" aria-label="Architecture: scanners send images into the bank data centre, where the Inkwright web UI, application server, queue, workers, database and audit log run; results go to the bank's capture and clearing workflow.">
+  <div class="arch"><div class="ext">Branch and central scanners</div></div>
+  <div class="flowarrow"></div>
+  <div class="arch"><div class="zone" style="grid-column:1/-1">
+    <div class="label"><Icon name="lock" /> YOUR DATA CENTRE · NO INTERNET REQUIRED</div>
     <div class="boxes">
-      <div class="box">Web UI</div>
-      <div class="box">Application server</div>
-      <div class="box">Processing queue</div>
-      <div class="box">Workers</div>
-      <div class="box">Database</div>
-      <div class="box">Audit log</div>
+      <div class="box">Web UI</div><div class="box">Application server</div><div class="box">Processing queue</div>
+      <div class="box">AI workers</div><div class="box">Database</div><div class="box">Audit log</div>
     </div>
-  </div>
-  <div class="ext">Your capture and clearing workflow</div>
+  </div></div>
+  <div class="flowarrow"></div>
+  <div class="arch"><div class="ext">Your capture and clearing workflow</div></div>
 </div>
+<style>
+  .arch-wrap .arch { display: block; }
+</style>

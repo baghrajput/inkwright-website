@@ -1,0 +1,8 @@
+---
+const items = ['Python', 'FastAPI', 'Django', 'Computer vision', 'OCR', 'Machine learning', 'Large language models', 'RAG', 'SQL databases', 'Queue-based workers', 'On-premises deployment', 'Linux and Windows Server'];
+const all = [...items, ...items];
+---
+<div class="ticker" aria-label="Our engineering stack">
+  <div class="label">Our engineering stack</div>
+  <div class="track" aria-hidden="true">{all.map((t) => <span>{t}</span>)}</div>
+</div>

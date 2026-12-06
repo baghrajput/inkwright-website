@@ -1,9 +1,16 @@
 ---
-const { title = 'See it on specimen cheques in 30 minutes.', label = 'Request a demo', href = '/request-a-demo/' } = Astro.props;
+import BgFx from './BgFx.astro';
+import Icon from './Icon.astro';
+const { title = 'See it on specimen cheques in 30 minutes.', lead = 'A live session with the founder. Bring your clearing and IT colleagues.', label = 'Request a demo', href = '/request-a-demo/' } = Astro.props;
 ---
 <section class="cta-band dark">
-  <div class="container inner">
-    <h2>{title}</h2>
-    <a class="btn btn-primary" href={href}>{label}</a>
+  <BgFx />
+  <div class="container">
+    <h2 class="rv"><span class="grad-text">{title}</span></h2>
+    {lead && <p class="lead rv" style="--d:.1s">{lead}</p>}
+    <div class="btn-row rv" style="--d:.2s">
+      <a class="btn btn-primary" href={href}>{label} <Icon name="arrow" /></a>
+      <a class="btn btn-ghost" href="/contact/">Talk to an engineer</a>
+    </div>
   </div>
 </section>

@@ -1,88 +1,111 @@
 ---
 import Base from '../layouts/Base.astro';
+import BgFx from '../components/BgFx.astro';
+import Icon from '../components/Icon.astro';
+import HeroPipeline from '../components/HeroPipeline.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
+import Countdown from '../components/Countdown.astro';
+import Ticker from '../components/Ticker.astro';
+import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ReviewMock from '../components/ReviewMock.astro';
 import { SITE } from '../site.config.mjs';
 ---
-<Base title="Inkwright Technologies – Cheque and document intelligence for banks" description="On-premises software that reads, validates and routes cheque data for review before it reaches the clearinghouse. Built in Karachi for Pakistan and the Gulf.">
+<Base title="Inkwright Technologies – Cheque and document AI for financial institutions" description="AI that reads, validates and routes cheques and documents for review, deployed inside your bank. Cheque Intelligence, Document AI and Private Enterprise AI from Karachi.">
   <section class="hero dark">
+    <BgFx scan />
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Cheque and document intelligence</p>
-        <h1>Document intelligence for banking operations, inside your walls.</h1>
-        <p class="lead">Inkwright reads the MICR line on every cheque image, checks it against your rules and routes doubtful items to your team before they reach the clearinghouse.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/request-a-demo/">Request a demo</a>
-          <a class="btn btn-secondary" href="/cheque-intelligence/">See how it works</a>
+        <div class="pill rv"><span class="dot"></span>Built for Pakistan’s PECS image clearing</div>
+        <h1 class="rv" style="--d:.06s"><span class="grad-text">AI that reads every cheque and document, inside your walls.</span></h1>
+        <p class="lead rv" style="--d:.14s">Inkwright extracts the MICR line and document fields, checks them against your rules and routes doubtful items to your team, all on your own servers.</p>
+        <div class="btn-row rv" style="--d:.22s">
+          <a class="btn btn-primary" href="/request-a-demo/">Request a demo <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="#products">Explore the products</a>
+        </div>
+        <div class="hero-note rv" style="--d:.3s">
+          <span><Icon name="server" />On-premises</span>
+          <span><Icon name="eye" />Human review built in</span>
+          <span><Icon name="audit" />Full audit trail</span>
         </div>
       </div>
-      <ReviewMock />
+      <div class="rv" style="--d:.18s"><HeroPipeline /></div>
     </div>
   </section>
+
+  <Ticker />
 
   <section class="section">
-    <div class="container grid grid-2" style="align-items:start">
-      <div>
-        <p class="eyebrow">Why now</p>
-        <h2>Image clearing is arriving at every branch.</h2>
-      </div>
-      <div>
-        <p class="lead">Under SBP’s Pakistan Express Clearing System, presenting banks must validate the amount, routing, branch code, instrument number and account number before transmission. Nationwide coverage is due by 30 April 2027.</p>
-        <p>Inkwright gives clearing teams a second check that runs on their own servers.</p>
-        <p class="small">Source: <a href="https://www.sbp.org.pk/circulars/disd-circular-no-2-of-2026" rel="noopener">SBP DISD Circular No. 2 of 2026</a>, Annexure B, clause 5.1.</p>
-      </div>
-    </div>
+    <div class="container"><Countdown /></div>
   </section>
 
-  <section class="section alt">
+  <section class="section dark" id="products">
+    <BgFx orbs={false} />
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">What we do</p>
-        <h2>Read. Route. Record.</h2>
+        <p class="eyebrow">The Inkwright platform</p>
+        <h2><span class="grad-text">Four AI products. One engine for paper-heavy operations.</span></h2>
+        <p class="lead">Start with cheques, then extend the same extraction, validation and review engine to documents, knowledge and workflows.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card"><span class="num">01 · READ</span><h3>Every codeline</h3><p>MICR line, instrument number and bank code from TIFF images at multiple resolutions.</p></div>
-        <div class="card"><span class="num">02 · ROUTE</span><h3>Only the doubtful</h3><p>Confident items pass. Low-confidence items go to a review queue for your operators.</p></div>
-        <div class="card"><span class="num">03 · RECORD</span><h3>Every decision</h3><p>Each correction is logged with user and time, ready for audit.</p></div>
-      </div>
-      <a class="card-link" href="/cheque-intelligence/">Explore Cheque Intelligence →</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container grid grid-2" style="align-items:center">
-      <div>
-        <p class="eyebrow">How we deploy</p>
-        <h2>Your servers. Your data. Your rules.</h2>
-        <p class="lead">Inkwright installs inside your data centre or private cloud, with no internet dependency. Cheque images never leave your network.</p>
-        <a class="card-link" href="/technology/">Technology &amp; Deployment →</a>
-      </div>
-      <ul class="check-list card">
-        <li>On-premises virtual machine or private cloud</li>
-        <li>Works with air-gapped environments</li>
-        <li>Role-based access and a full audit trail</li>
-        <li>Folder, database or REST API integration</li>
-        <li>Direct support from the engineers who built it</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container grid grid-2" style="align-items:center">
-      <div>
-        <p class="eyebrow">Beyond cheques</p>
-        <h2>The same engine for other paper-heavy work.</h2>
-      </div>
-      <div>
-        <p class="lead">Account opening forms, KYC documents and trade paperwork, turned into checked data by project.</p>
-        <a class="card-link" href="/document-automation/">Document Automation →</a>
-      </div>
+      <ProductShowcase />
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <blockquote class="quote">“We build software for the people who run banking operations, and we only publish results we have measured.”<cite>{SITE.founderName}, Founder</cite></blockquote>
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Confident items flow through. Doubtful ones reach a person.</h2>
+        <p class="lead">Every item is extracted, validated and scored. Your operators decide only the cases that need judgement.</p>
+      </div>
+      <FlowDiagram />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Built for operations</p>
+        <h2>Engineering that survives a real clearing day.</h2>
+      </div>
+      <div class="bento">
+        <div class="card w3 dark"><span class="ic"><Icon name="eye" /></span><h3>Review queue, not guesswork</h3><p>Low-confidence reads are never silently passed. They wait for an operator, with the field highlighted.</p>
+          <div class="visual"><div class="mini-queue"><div>B-0042 · item 15<em class="ok">passed</em></div><div>B-0042 · item 16<em class="ok">passed</em></div><div>B-0042 · item 17<em class="rv">review</em></div><div>B-0043 · item 01<em class="run">processing</em></div></div></div>
+        </div>
+        <div class="card w3 dark"><span class="ic"><Icon name="layers" /></span><h3>Queues and parallel workers</h3><p>Batches are split across workers so large volumes keep moving before the cutoff.</p>
+          <div class="visual"><div class="workers"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="card w2"><span class="ic"><Icon name="refresh" /></span><h3>Crash recovery</h3><p>Interrupted batches resume where they stopped, without losing work.</p></div>
+        <div class="card w2"><span class="ic"><Icon name="cheque" /></span><h3>Multiple DPI</h3><p>Consistent reads across scanner settings and image sources.</p></div>
+        <div class="card w2"><span class="ic"><Icon name="audit" /></span><h3>Audit trail</h3><p>Every extraction and correction recorded with user and time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <BgFx />
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Deployment</p>
+        <h2><span class="grad-text">Your servers. Your data. Your rules.</span></h2>
+        <p class="lead">Inkwright installs inside your data centre or private cloud with no internet dependency. Cheque images and documents never leave your network.</p>
+      </div>
+      <Architecture />
+      <div class="grid grid-3" style="margin-top:48px">
+        <div class="card"><span class="ic"><Icon name="server" /></span><h3>On-premises or private cloud</h3><p>Virtual machine, private cloud or air-gapped environment.</p></div>
+        <div class="card"><span class="ic"><Icon name="plug" /></span><h3>Fits your stack</h3><p>Folder drop, database tables or REST API. Scanners stay as they are.</p></div>
+        <div class="card"><span class="ic"><Icon name="shield" /></span><h3>Under your controls</h3><p>Role-based access, audit logs and your own security review.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:center;gap:64px">
+      <blockquote class="quote rv">“We build AI for the people who run banking operations, and we only publish results we have measured.”<cite>{SITE.founderName}, Founder, Inkwright Technologies</cite></blockquote>
+      <div class="grid" style="gap:16px">
+        <div class="card"><span class="num">PRINCIPLE 01</span><h3>Measured, then published</h3><p>No accuracy claims without a documented test on agreed images.</p></div>
+        <div class="card"><span class="num">PRINCIPLE 02</span><h3>Engineer to engineer</h3><p>You work directly with the people who built the product.</p></div>
+      </div>
     </div>
   </section>
 

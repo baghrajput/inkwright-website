@@ -1,16 +1,16 @@
 ---
-import BgFx from './BgFx.astro';
+import NeuralCanvas from './NeuralCanvas.astro';
 import Icon from './Icon.astro';
-const { title = 'See it on specimen cheques in 30 minutes.', lead = 'A live session with the founder. Bring your clearing and IT colleagues.', label = 'Request a demo', href = '/request-a-demo/' } = Astro.props;
+const { title = 'Bring us the workflow that costs you the most time.', lead = 'A 30-minute session with the engineer who builds it. We will tell you honestly whether AI is the right tool for it.', label = 'Request a Demonstration', href = '/request-a-demo/', secondary = 'Talk to an engineer', secondaryHref = '/contact/' } = Astro.props;
 ---
 <section class="cta-band dark">
-  <BgFx />
+  <NeuralCanvas density={0.5} />
   <div class="container">
     <h2 class="rv"><span class="grad-text">{title}</span></h2>
     {lead && <p class="lead rv" style="--d:.1s">{lead}</p>}
     <div class="btn-row rv" style="--d:.2s">
       <a class="btn btn-primary" href={href}>{label} <Icon name="arrow" /></a>
-      <a class="btn btn-ghost" href="/contact/">Talk to an engineer</a>
+      <a class="btn btn-ghost" href={secondaryHref}>{secondary}</a>
     </div>
   </div>
 </section>

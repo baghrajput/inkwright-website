@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import AgentCanvas from '../components/AgentCanvas.astro';
+import PipelineRow from '../components/PipelineRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const uses = [
+  ['eye', 'Exception triage', 'Gathers the evidence for each exception in a queue, from reference data and policies, and drafts a recommended resolution for an operator.'],
+  ['doc', 'Document completeness checks', 'Checks an application or file against a required-documents list and drafts the follow-up request for missing items.'],
+  ['refresh', 'Reconciliation investigation', 'Traces unmatched entries across exports and statements and summarises the likely cause, with the rows it used.'],
+  ['search', 'Compliance research', 'Searches circulars, policies and SOPs for every reference to a topic and returns a cited summary for review.'],
+  ['chart', 'Operations reporting', 'Assembles daily operations MIS from approved data sources and flags figures outside normal ranges.'],
+  ['route', 'Internal request routing', 'Reads internal service requests, classifies them and routes them to the right team with a suggested reply.'],
+];
+const guard = [
+  ['lock', 'Least-privilege tools', 'Agents start with read-only access. Any tool that can change data is added deliberately and gated.'],
+  ['users', 'Human approval before action', 'No record is changed and no message is sent without a named person approving it.'],
+  ['audit', 'Full trace', 'Every plan, tool call, source and approval is logged and can be replayed for review.'],
+  ['server', 'Private by design', 'Models run on your infrastructure or a private endpoint you control. No customer data to public AI by default.'],
+  ['gauge', 'Measured before scaled', 'Each agent is evaluated on agreed test cases before it reaches real work, and monitored after.'],
+  ['shield', 'Fail safe', 'When an agent is unsure or a tool fails, it stops and hands over to a person instead of improvising.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Agentic AI engineering', serviceType: 'AI agent design and development', provider: { '@id': 'https://inkwrighttech.com/#organization' }, areaServed: ['PK', 'AE', 'SA', 'QA', 'OM'], description: 'Design and build of supervised AI agents for enterprise operations, with human approval, least-privilege tools and full tracing.' }];
+---
+<Base title="Agentic AI engineering services for enterprises – Inkwright" description="Supervised AI agents designed around your workflows: read-only tools, human approval before action, full tracing and private deployment. An engineering service, built per engagement." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Agentic AI', path: '/agentic-ai/' }]}>
+  <PageHero status="service" eyebrow="Agentic AI" title="AI agents that do the legwork, and ask before they act." lead="We design and build supervised AI agents around your real workflows. They gather evidence, draft decisions and wait for a person to approve. Every step is traced." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#agentic-enquiry">Discuss an agent project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#how">See the design pattern</a></div>
+  </PageHero>
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">What this is</p>
+        <h2>An engineering service, not a boxed product.</h2>
+        <p class="lead">Agentic AI means AI that can plan a few steps and use tools, such as looking up a record or searching a policy library, to complete a task. In operations, the value is in the legwork. The risk is in letting software act without oversight.</p>
+      </div>
+      <div class="honest" style="margin:0;align-self:center">
+        <Icon name="eye" />
+        <span><b>Honest status.</b> Inkwright does not sell a packaged agent product today. We build supervised agents as engagements, using the same engine and review principles behind our MICR Cheque Intelligence product. The use cases below are services and future capabilities, shown so you can see what is possible.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark deep" id="how">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The design pattern</p>
+        <h2><span class="grad-text">Plan, gather, draft, then a person decides.</span></h2>
+        <p class="lead">An illustrative exception-triage agent. Tools are read-only, and nothing changes in any system until an operator approves.</p>
+      </div>
+      <div class="reveal"><AgentCanvas /></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Where agents help</p>
+        <h2><span class="grad-text">Six workflows worth automating first.</span></h2>
+        <p class="lead">Each is a service we can design and build for you. None is a finished product on a shelf.</p>
+      </div>
+      <div class="grid grid-3">
+        {uses.map(([ic, t, d]) => <div class="card spot"><span class="status service" style="margin-bottom:16px">Service · built per engagement</span><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Guardrails</p>
+        <h2>Autonomy is earned, one permission at a time.</h2>
+      </div>
+      <div class="grid grid-3">
+        {guard.map(([ic, t, d]) => <div class="card"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How an engagement runs</p>
+        <h2><span class="grad-text">From one workflow to a working, supervised agent.</span></h2>
+      </div>
+      <PipelineRow label="Engagement steps" steps={[
+        { ic: 'search', t: 'Discover', d: 'Map one workflow, its data and its risks.' },
+        { ic: 'flow', t: 'Design', d: 'Tools, permissions, approval points and test cases.' },
+        { ic: 'code', t: 'Build', d: 'Agent, tools and review screen on your infrastructure.', tone: 'cyan' },
+        { ic: 'users', t: 'Supervised pilot', d: 'Real work, every action approved by a person.', tone: 'amber' },
+        { ic: 'gauge', t: 'Measure and decide', d: 'Expand, adjust or stop on agreed results.' },
+      ]} caption="Typical shape of an engagement. Scope, timeline and fee are agreed per project." />
+    </div>
+  </section>
+
+  <section class="section white" id="agentic-enquiry">
+    <div class="container split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Tell us about the workflow.</h2>
+        <p class="lead">Describe the task, the systems involved and who approves the outcome today. We will tell you honestly whether an agent is the right tool.</p>
+        <ul class="check-list" style="margin-top:22px"><li>Reply within one working day</li><li>No customer data needed to start</li><li>Engineer to engineer</li></ul>
+      </div>
+      <EnquiryForm path="enterprise" id="agentic-form" interest="Agentic AI" />
+    </div>
+  </section>
+
+  <CtaBand title="Start with one workflow, supervised." lead="The safest way to adopt agentic AI is small, measured and under human control." />
+</Base>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Workflow6 from '../components/Workflow6.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SOLUTIONS, STATUS } from '../site.config.mjs';
+const long = {
+  '/cheque-intelligence/': 'Reads the MICR line from cheque TIFF images, extracts the instrument number and bank code, validates them and routes doubtful items to review. Working software, ready to demonstrate.',
+  '/document-automation/': 'Account opening, KYC, invoices and trade documents into checked, structured data with confidence on every field.',
+  '/agentic-ai/': 'Supervised AI agents that gather evidence with read-only tools, draft a decision and wait for a person to approve.',
+  '/enterprise-ai/': 'Staff ask questions in plain language and get answers from your own policies and SOPs, with citations, on your servers.',
+  '/banking-operations/': 'Clearing, central operations and branch back offices: less keying, tracked exceptions and MIS from the system.',
+  '/integrations/': 'Folder drops, databases, APIs and connectors to core banking, ERP and DMS, plus the internal tools your teams need.',
+};
+---
+<Base title="Solutions – Inkwright Technologies" description="MICR cheque intelligence, intelligent document processing, agentic AI, private enterprise AI, banking automation and custom integrations, each clearly labelled by availability." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }]}>
+  <PageHero eyebrow="Solutions" title="One engine. Six ways to put it to work." lead="Every solution is built on the same extract, validate and review engine, and labelled for exactly what it is today." />
+  <section class="section">
+    <div class="container">
+      <div class="sol-grid">
+        {SOLUTIONS.map((s, i) => (
+          <a class:list={['sol', 'spot', 'reveal', { feature: i === 0 }]} href={s.href} style={`--d:${(i % 3) * 0.08}s`}>
+            <div class="top"><span class="ic"><Icon name={s.icon} /></span><span class={`status ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span></div>
+            <h3>{s.label}</h3>
+            <p>{long[s.href]}</p>
+            <span class="go">Explore <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <div class="legend-row">
+        <span class="status now">Available now</span><span>working software you can see today</span>
+        <span class="status project">Delivered by project</span><span>built on our engine, scoped per client</span>
+        <span class="status pilot">Pilot projects</span><span>proven in a small pilot first</span>
+        <span class="status service">Engineering service</span><span>designed and built to order</span>
+      </div>
+    </div>
+  </section>
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head center"><p class="eyebrow">Under every solution</p><h2><span class="grad-text">The same six-step pipeline.</span></h2></div>
+      <div class="reveal"><Workflow6 id="wf-sol" /></div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

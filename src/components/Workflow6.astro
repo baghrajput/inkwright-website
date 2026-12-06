@@ -1,0 +1,79 @@
+---
+// Animated six-step workflow. Autoplays when in view, pausable, keyboard operable.
+import Icon from './Icon.astro';
+const { id = 'wf6' } = Astro.props;
+const steps = [
+  { t: 'Document Input', ic: 'doc', d: 'Cheque images, PDFs, forms and emails arrive from scanners, shared folders, upload screens or an API.', r: ['source', 'scanner folder · API'], r2: ['formats', 'TIFF · PDF · JPEG'], r3: ['logged', 'received, with time'] },
+  { t: 'AI Extraction', ic: 'eye', d: 'OCR and AI models read the MICR line, printed and handwritten fields, tables and key values, each with a confidence score.', r: ['reads', 'codeline · fields · tables'], r2: ['output', 'value + confidence'], r3: ['models', 'run on your servers'] },
+  { t: 'Validation', ic: 'check', d: 'Every value is checked against formats, reference lists and your business rules before anything moves on.', r: ['format', 'length · digits · dates'], r2: ['reference', 'bank codes · master data'], r3: ['rules', 'your policies'] },
+  { t: 'Decision Engine', ic: 'flow', d: 'Confidence and rule results combine into a route: pass straight through, send to a person, or reject with a reason.', r: ['pass', 'all checks clear'], r2: ['review', 'any doubt'], r3: ['reject', 'with a reason'] },
+  { t: 'Human Review', ic: 'users', d: 'Operators see the item with the doubtful field highlighted. They confirm or correct it, and every action is recorded.', r: ['shows', 'image + doubtful field'], r2: ['action', 'confirm · correct'], r3: ['audit', 'user · time · change'], review: true },
+  { t: 'Enterprise Output', ic: 'server', d: 'Verified data goes to core banking, clearing files, ERP or your database, with a complete audit trail behind it.', r: ['targets', 'core · ERP · DB · files'], r2: ['format', 'CSV · JSON · tables'], r3: ['trail', 'end-to-end'] },
+];
+---
+<div class="wf6" id={id} data-wf6>
+  <div class="wf6-track" role="tablist" aria-label="Workflow steps">
+    <div class="wf6-line" aria-hidden="true"><i></i></div>
+    {steps.map((s, i) => (
+      <button class:list={['wf6-node', { review: s.review }]} role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+        <span class="wf6-dot"><Icon name={s.ic} /></span>
+        <span class="wf6-n">{String(i + 1).padStart(2, '0')}</span>
+        <span class="wf6-t">{s.t}</span>
+      </button>
+    ))}
+  </div>
+  <div class="wf6-panels">
+    {steps.map((s, i) => (
+      <div class:list={['wf6-panel', { review: s.review }]} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} hidden={i !== 0}>
+        <div>
+          <span class="wf6-k">Step {i + 1} of 6</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </div>
+        <div class="wf6-read" aria-hidden="true">
+          {[s.r, s.r2, s.r3].map(([k, v]) => <div><span>{k}</span><b>{v}</b></div>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="wf6-ctrl">
+    <button class="wf6-play" type="button" aria-pressed="false"><span class="ico-pause" aria-hidden="true"></span><span class="lbl">Pause animation</span></button>
+    <span class="small">Select a step to explore it.</span>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-wf6]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('.wf6-node')];
+    const panels = [...root.querySelectorAll('.wf6-panel')];
+    const playBtn = root.querySelector('.wf6-play');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = 0, paused = reduce, inView = false;
+    const set = (i, focus = false) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === cur; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; t.classList.toggle('done', k < cur); });
+      panels.forEach((p, k) => { p.hidden = k !== cur; });
+      root.style.setProperty('--prog', String(cur / (tabs.length - 1)));
+      if (focus) tabs[cur].focus();
+    };
+    const tick = () => { clearTimeout(timer); if (paused || !inView) return; timer = setTimeout(() => { set(cur + 1); tick(); }, 2600); };
+    const setPaused = (p) => {
+      paused = p; playBtn.setAttribute('aria-pressed', String(p));
+      playBtn.querySelector('.lbl').textContent = p ? 'Play animation' : 'Pause animation';
+      playBtn.classList.toggle('is-paused', p); tick();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { set(i); setPaused(true); });
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); set(cur + 1, true); setPaused(true); }
+        if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); set(cur - 1, true); setPaused(true); }
+        if (k === 'Home') { e.preventDefault(); set(0, true); setPaused(true); }
+        if (k === 'End') { e.preventDefault(); set(tabs.length - 1, true); setPaused(true); }
+      });
+    });
+    playBtn.addEventListener('click', () => setPaused(!paused));
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; tick(); }, { threshold: 0.3 }).observe(root);
+    set(0);
+    if (reduce) setPaused(true);
+  });
+</script>

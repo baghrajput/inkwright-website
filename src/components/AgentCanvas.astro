@@ -1,0 +1,65 @@
+---
+// Design concept of a supervised agent workflow. Not a shipped product.
+const nodes = [
+  { id: 'trg', x: 20, y: 210, k: 'Trigger', t: 'New exception in queue', c: 'teal' },
+  { id: 'agt', x: 270, y: 210, k: 'Agent · private model', t: 'Triage and plan', c: 'cyan' },
+  { id: 't1', x: 520, y: 70, k: 'Tool · read-only', t: 'Look up reference data', c: 'teal' },
+  { id: 't2', x: 520, y: 210, k: 'Tool · read-only', t: 'Search policy library', c: 'teal' },
+  { id: 'drf', x: 520, y: 350, k: 'Draft', t: 'Proposed resolution + evidence', c: 'cyan' },
+  { id: 'hum', x: 780, y: 210, k: 'Human approval · required', t: 'Operator decides', c: 'amber' },
+  { id: 'out', x: 780, y: 370, k: 'Action', t: 'Update case system', c: 'teal' },
+];
+const W = 200, H = 76;
+const paths = [
+  'M220 248 H270',
+  'M470 248 C495 248 495 108 520 108',
+  'M470 248 H520',
+  'M470 248 C495 248 495 388 520 388',
+  'M720 388 C750 388 750 248 780 248',
+  'M880 286 V370',
+];
+---
+<div class="agent-wrap">
+  <div class="agent-canvas" role="img" aria-label="Design concept of a supervised AI agent workflow: an exception triggers a triage agent, which uses read-only tools to look up reference data and search policies, drafts a resolution with evidence, and waits for a human operator to approve before any system is updated.">
+    <div class="agent-top"><span class="dots"><i></i><i></i><i></i></span><span class="crumb">agent workflow <em>/</em> exception-triage</span><span class="sim-badge amber">Design concept</span></div>
+    <svg viewBox="0 0 1000 470" class="agent-svg" aria-hidden="true">
+      <defs>
+        <pattern id="agDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.07)" /></pattern>
+        <linearGradient id="agGrad" x1="0" x2="1"><stop stop-color="#2EE6C1" /><stop offset="1" stop-color="#4CC9F0" /></linearGradient>
+      </defs>
+      <rect width="1000" height="470" fill="url(#agDots)" />
+      {paths.map((d, i) => (
+        <g>
+          <path d={d} class="ag-base" />
+          <path d={d} class:list={['ag-flow', { amber: i >= 4 }]} style={`animation-delay:${i * 0.25}s`} />
+          <circle r="4" class:list={['ag-dot', { amber: i >= 4 }]}><animateMotion dur="2.6s" begin={`${i * 0.4}s`} repeatCount="indefinite" path={d} /></circle>
+        </g>
+      ))}
+      {nodes.map((n, i) => (
+        <g class={`ag-node ${n.c}`} style={`animation-delay:${i * 0.55}s`}>
+          <rect x={n.x} y={n.y} width={W} height={H} rx="12" />
+          <rect x={n.x} y={n.y} width={W} height="24" rx="12" class="ag-head" />
+          <rect x={n.x} y={n.y + 12} width={W} height="12" class="ag-head" />
+          <text x={n.x + 12} y={n.y + 16.5} class="ag-k">{n.k.toUpperCase()}</text>
+          <text x={n.x + 12} y={n.y + 52} class="ag-t">{n.t}</text>
+          <circle cx={n.x} cy={n.y + 38} r="4.5" class="ag-port" />
+          <circle cx={n.x + W} cy={n.y + 38} r="4.5" class="ag-port" />
+        </g>
+      ))}
+    </svg>
+    <ol class="agent-mobile">
+      {nodes.map((n) => <li class={n.c}><span>{n.k}</span><b>{n.t}</b></li>)}
+    </ol>
+  </div>
+  <aside class="agent-insp">
+    <b class="c-h">Guardrails · designed in</b>
+    <ul>
+      <li><span class="gk">Tools</span><span class="gv">Read-only by default</span></li>
+      <li><span class="gk">Actions</span><span class="gv amber">Human approval required</span></li>
+      <li><span class="gk">Model</span><span class="gv">Hosted on your infrastructure</span></li>
+      <li><span class="gk">Trace</span><span class="gv">Every step and source logged</span></li>
+      <li><span class="gk">Scope</span><span class="gv">One workflow, measured first</span></li>
+    </ul>
+    <p class="small">Illustrative design pattern for an engagement. Inkwright does not sell a packaged agent product today.</p>
+  </aside>
+</div>

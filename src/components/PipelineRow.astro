@@ -1,0 +1,18 @@
+---
+// Horizontal animated pipeline: nodes joined by flowing connectors. Stacks vertically on mobile.
+import Icon from './Icon.astro';
+const { steps = [], label = 'Workflow', caption } = Astro.props;
+---
+<figure class="prow reveal">
+  <ol class="prow-list" aria-label={label}>
+    {steps.map((s, i) => (
+      <li class:list={['prow-node', s.tone]} style={`--i:${i}`}>
+        <span class="prow-ic"><Icon name={s.ic} /></span>
+        <b>{s.t}</b>
+        {s.d && <small>{s.d}</small>}
+        {i < steps.length - 1 && <span class="prow-link" aria-hidden="true"><i></i></span>}
+      </li>
+    ))}
+  </ol>
+  {caption && <figcaption class="small">{caption}</figcaption>}
+</figure>

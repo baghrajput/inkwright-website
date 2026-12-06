@@ -1,113 +1,262 @@
 ---
 import Base from '../layouts/Base.astro';
-import BgFx from '../components/BgFx.astro';
 import Icon from '../components/Icon.astro';
-import HeroPipeline from '../components/HeroPipeline.astro';
-import FlowDiagram from '../components/FlowDiagram.astro';
-import ProductShowcase from '../components/ProductShowcase.astro';
+import NeuralCanvas from '../components/NeuralCanvas.astro';
+import HeroConsole from '../components/HeroConsole.astro';
+import Workflow6 from '../components/Workflow6.astro';
+import MicrDemo from '../components/MicrDemo.astro';
+import AgentCanvas from '../components/AgentCanvas.astro';
+import IdpVisual from '../components/IdpVisual.astro';
 import Countdown from '../components/Countdown.astro';
-import Ticker from '../components/Ticker.astro';
 import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE } from '../site.config.mjs';
+import { SITE, SOLUTIONS, STATUS } from '../site.config.mjs';
+import { ARTICLES } from '../data/articles.mjs';
+
+const line1 = ['Engineering', 'Intelligence.'];
+const line2 = ['Automating', 'What', 'Matters.'];
+const caps = [
+  ['eye', 'Document understanding', 'OCR and AI models that read codelines, printed and handwritten fields, tables and free text.'],
+  ['check', 'Validation and rules', 'Every value checked against formats, reference data and your own business rules.'],
+  ['users', 'Human-in-the-loop review', 'Doubtful items go to a person with the field highlighted. Nothing is guessed silently.'],
+  ['spark', 'Agent orchestration', 'Supervised AI agents that plan, call approved tools and wait for sign-off before acting.'],
+  ['lock', 'Private AI deployment', 'Models and data on your servers or private cloud, with no dependency on public AI services.'],
+  ['plug', 'Enterprise integration', 'Folder drops, databases, REST APIs and connectors into core banking, ERP and DMS.'],
+];
+const industries = [
+  ['bank', 'Commercial banks', 'Clearing, central operations and branch back offices.'],
+  ['building', 'Islamic banks and windows', 'The same operations workflows, configured to your product rules.'],
+  ['users', 'Microfinance banks', 'Lean, on-premises tools that a small IT team can run.'],
+  ['chart', 'NBFCs, DFIs and leasing', 'Onboarding, KYC and document-heavy credit operations.'],
+  ['shield', 'Insurance and takaful', 'Claims and policy documents read, checked and routed.'],
+  ['handshake', 'Technology partners', 'Vendors and integrators embedding our modules for their clients.'],
+];
+const sol = (href) => SOLUTIONS.find((s) => s.href === href);
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, publisher: { '@id': `${SITE.url}/#organization` } };
 ---
-<Base title="Inkwright Technologies – Cheque and document AI for financial institutions" description="AI that reads, validates and routes cheques and documents for review, deployed inside your bank. Cheque Intelligence, Document AI and Private Enterprise AI from Karachi.">
-  <section class="hero dark">
-    <BgFx scan />
-    <div class="container hero-grid">
+<Base title="Inkwright Technologies – Engineering Intelligence. Automating What Matters." description={SITE.description + ' MICR cheque intelligence, document processing, agentic AI and private enterprise AI, deployed inside your walls.'} schema={[website]}>
+
+  <!-- 2. Hero -->
+  <section class="hero3">
+    <NeuralCanvas />
+    <div class="container">
+      <div class="hero3-inner">
+        <div class="pill fade-up" style="--d:.05s"><span class="dot"></span>Enterprise AI for document-heavy, high-stakes operations</div>
+        <h1>
+          <span class="l1">{line1.map((w, i) => <><span class:list={['w', { g: i === 1 }]} style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
+          <span class="l2">{line2.map((w, i) => <><span class:list={['w', { g: i === 2 }]} style={`--i:${i + 2}`}>{w}</span>{' '}</>)}</span>
+        </h1>
+        <p class="lead fade-up" style="--d:.65s">Inkwright Technologies builds intelligent enterprise solutions that transform complex workflows into faster, smarter and more reliable operations.</p>
+        <div class="btn-row fade-up" style="--d:.8s">
+          <a class="btn btn-primary" href="#solutions">Explore Our Solutions <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="/request-a-demo/">Request a Demonstration</a>
+        </div>
+        <div class="hero-proof fade-up" style="--d:.95s">
+          <span><i></i>MICR Cheque Intelligence · available now</span>
+          <span><i class="c"></i>Document AI · by project</span>
+          <span><i class="v"></i>Agentic AI · engineering service</span>
+          <span><i class="a"></i>Runs on your infrastructure</span>
+        </div>
+      </div>
+      <div class="fade-up" style="--d:1.05s"><HeroConsole /></div>
+    </div>
+  </section>
+
+  <!-- 3. Positioning -->
+  <section class="section white">
+    <div class="container">
+      <div class="position-grid">
+        <div>
+          <p class="eyebrow reveal">Who we are</p>
+          <p class="statement reveal">An applied AI engineering company for operations where a wrong value costs money. <span class="mute">We automate the reading, checking and routing work that slows teams down, and keep people in charge of every doubtful decision.</span></p>
+        </div>
+        <div class="reveal">
+          <p class="lead" style="margin:0">We start from one working product, MICR Cheque Intelligence, and apply the same engine to documents, knowledge and workflows. Everything we deploy runs inside your walls.</p>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="reveal"><b>01 · PRECISION</b><h3>Validated, not guessed</h3><p>Every extracted value is checked and scored. Low confidence means review, never a silent pass.</p></div>
+        <div class="reveal" style="--d:.1s"><b>02 · CONTROL</b><h3>People decide the hard cases</h3><p>Human review is designed in from the start, with a full record of who changed what.</p></div>
+        <div class="reveal" style="--d:.2s"><b>03 · SOVEREIGNTY</b><h3>Your data stays yours</h3><p>On-premises or private cloud. No customer data sent to public AI services by default.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Capabilities -->
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2><span class="grad-text">Six capabilities. One engineering discipline.</span></h2>
+        <p class="lead">The building blocks behind every Inkwright solution, combined to fit the workflow in front of us.</p>
+      </div>
+      <div class="cap-grid">
+        {caps.map(([ic, t, d], i) => <div class="cap spot reveal" style={`--d:${(i % 3) * 0.08}s`}><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p><div class="meter"><i></i></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Core solutions -->
+  <section class="section" id="solutions">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Core solutions</p>
+        <h2>From one proven product to a full automation practice.</h2>
+        <p class="lead">Each solution is labelled for what it is today, so you know exactly what you are buying.</p>
+      </div>
+      <div class="sol-grid">
+        {SOLUTIONS.map((s, i) => (
+          <a class:list={['sol', 'spot', 'reveal', { feature: i === 0 }]} href={s.href} style={`--d:${(i % 3) * 0.08}s`}>
+            <div class="top"><span class="ic"><Icon name={s.icon} /></span><span class={`status ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span></div>
+            <h3>{s.label}</h3>
+            <p>{s.desc}.</p>
+            <span class="go">Explore <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <div class="legend-row reveal">
+        <span class="status now">Available now</span><span>working software you can see today</span>
+        <span class="status project">Delivered by project</span><span>built on our engine, scoped per client</span>
+        <span class="status pilot">Pilot projects</span><span>proven in a small pilot first</span>
+        <span class="status service">Engineering service</span><span>designed and built to order</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Agentic AI -->
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="split" style="margin-bottom:56px">
+        <div>
+          <span class="status service reveal">Engineering service</span>
+          <p class="eyebrow reveal" style="margin-top:20px">Agentic AI</p>
+          <h2 class="reveal"><span class="grad-text">AI agents that do the legwork, and ask before they act.</span></h2>
+        </div>
+        <div>
+          <p class="lead reveal">We design supervised agents around one workflow at a time: they gather evidence with read-only tools, draft a decision and hand it to a person to approve. Every step is traced.</p>
+          <a class="card-link reveal" href={sol('/agentic-ai/').href}>How we build agentic systems</a>
+        </div>
+      </div>
+      <div class="reveal"><AgentCanvas /></div>
+    </div>
+  </section>
+
+  <!-- 7. IDP -->
+  <section class="section dark">
+    <div class="container split rev">
       <div>
-        <div class="pill rv"><span class="dot"></span>Built for Pakistan’s PECS image clearing</div>
-        <h1 class="rv" style="--d:.06s"><span class="grad-text">AI that reads every cheque and document, inside your walls.</span></h1>
-        <p class="lead rv" style="--d:.14s">Inkwright extracts the MICR line and document fields, checks them against your rules and routes doubtful items to your team, all on your own servers.</p>
-        <div class="btn-row rv" style="--d:.22s">
-          <a class="btn btn-primary" href="/request-a-demo/">Request a demo <Icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="#products">Explore the products</a>
-        </div>
-        <div class="hero-note rv" style="--d:.3s">
-          <span><Icon name="server" />On-premises</span>
-          <span><Icon name="eye" />Human review built in</span>
-          <span><Icon name="audit" />Full audit trail</span>
-        </div>
+        <span class="status project reveal">Delivered by project</span>
+        <p class="eyebrow reveal" style="margin-top:20px">Intelligent Document Processing</p>
+        <h2 class="reveal"><span class="grad-text">Forms and scans in. Checked, structured data out.</span></h2>
+        <ul class="feature-list">
+          <li class="reveal"><span><Icon name="doc" /></span><div><b>Account opening, KYC, invoices, trade documents</b><small>Templates and free-form layouts, printed and handwritten.</small></div></li>
+          <li class="reveal"><span><Icon name="check" /></span><div><b>Confidence on every field</b><small>Clear fields pass. Unclear ones go to a person with the region highlighted.</small></div></li>
+          <li class="reveal"><span><Icon name="database" /></span><div><b>Into your systems</b><small>JSON, database tables or your DMS, with an audit trail.</small></div></li>
+        </ul>
+        <a class="btn btn-ghost reveal" href="/document-automation/" style="margin-top:30px">Explore Document Processing <Icon name="arrow" /></a>
       </div>
-      <div class="rv" style="--d:.18s"><HeroPipeline /></div>
+      <div class="reveal"><IdpVisual /></div>
     </div>
   </section>
 
-  <Ticker />
-
+  <!-- 8. Banking automation -->
   <section class="section">
-    <div class="container"><Countdown /></div>
-  </section>
-
-  <section class="section dark" id="products">
-    <BgFx orbs={false} />
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The Inkwright platform</p>
-        <h2><span class="grad-text">Four AI products. One engine for paper-heavy operations.</span></h2>
-        <p class="lead">Start with cheques, then extend the same extraction, validation and review engine to documents, knowledge and workflows.</p>
+      <Countdown />
+      <div class="grid grid-3" style="margin-top:56px">
+        <div class="card spot"><span class="ic"><Icon name="cheque" /></span><h3>Clearing operations</h3><p>Codeline checks before submission, so errors are caught before the clearinghouse returns them.</p></div>
+        <div class="card spot"><span class="ic"><Icon name="layers" /></span><h3>Central operations</h3><p>Form keying, exception queues and reconciliations moved from spreadsheets to tracked workflows.</p></div>
+        <div class="card spot"><span class="ic"><Icon name="chart" /></span><h3>Operations MIS</h3><p>Daily volumes, review rates and turnaround reported from the system, not assembled by hand.</p></div>
       </div>
-      <ProductShowcase />
+      <a class="card-link" href="/banking-operations/" style="margin-top:28px">Banking Automation</a>
     </div>
   </section>
 
-  <section class="section">
+  <!-- 9. MICR showcase -->
+  <section class="section dark deep" id="micr-demo">
+    <span class="hairline"></span>
     <div class="container">
       <div class="section-head">
+        <span class="status now">Available now</span>
+        <p class="eyebrow" style="margin-top:20px">MICR Cheque Intelligence · interactive demonstration</p>
+        <h2><span class="grad-text">Try the flow on a synthetic cheque.</span></h2>
+        <p class="lead">Pick a sample, simulate the TIFF upload and watch the MICR line become validated data, including the cases a person must review.</p>
+      </div>
+      <MicrDemo />
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/cheque-intelligence/">Explore Cheque Intelligence <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="/request-a-demo/">See the real product on specimen cheques</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. How it works -->
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head center">
         <p class="eyebrow">How it works</p>
-        <h2>Confident items flow through. Doubtful ones reach a person.</h2>
-        <p class="lead">Every item is extracted, validated and scored. Your operators decide only the cases that need judgement.</p>
+        <h2><span class="grad-text">Six steps from document to decision.</span></h2>
+        <p class="lead" style="margin:0 auto">The same pipeline runs under every Inkwright solution. Select a step to explore it.</p>
       </div>
-      <FlowDiagram />
+      <div class="reveal"><Workflow6 /></div>
     </div>
   </section>
 
+  <!-- 11. Industries -->
   <section class="section white">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Built for operations</p>
-        <h2>Engineering that survives a real clearing day.</h2>
+        <p class="eyebrow">Industries</p>
+        <h2>Built for financial services first.</h2>
+        <p class="lead">Where paper, rules and audit trails meet. The same engine serves any document-heavy operation.</p>
       </div>
-      <div class="bento">
-        <div class="card w3 dark"><span class="ic"><Icon name="eye" /></span><h3>Review queue, not guesswork</h3><p>Low-confidence reads are never silently passed. They wait for an operator, with the field highlighted.</p>
-          <div class="visual"><div class="mini-queue"><div>B-0042 · item 15<em class="ok">passed</em></div><div>B-0042 · item 16<em class="ok">passed</em></div><div>B-0042 · item 17<em class="rv">review</em></div><div>B-0043 · item 01<em class="run">processing</em></div></div></div>
-        </div>
-        <div class="card w3 dark"><span class="ic"><Icon name="layers" /></span><h3>Queues and parallel workers</h3><p>Batches are split across workers so large volumes keep moving before the cutoff.</p>
-          <div class="visual"><div class="workers"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="card w2"><span class="ic"><Icon name="refresh" /></span><h3>Crash recovery</h3><p>Interrupted batches resume where they stopped, without losing work.</p></div>
-        <div class="card w2"><span class="ic"><Icon name="cheque" /></span><h3>Multiple DPI</h3><p>Consistent reads across scanner settings and image sources.</p></div>
-        <div class="card w2"><span class="ic"><Icon name="audit" /></span><h3>Audit trail</h3><p>Every extraction and correction recorded with user and time.</p></div>
+      <div class="ind-grid">
+        {industries.map(([ic, t, d], i) => <div class="ind reveal" style={`--d:${(i % 3) * 0.08}s`}><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
       </div>
+      <a class="card-link" href="/industries/" style="margin-top:28px">Industries we serve</a>
     </div>
   </section>
 
-  <section class="section dark">
-    <BgFx />
+  <!-- 12. Deployment & security -->
+  <section class="section dark deep">
+    <span class="hairline"></span>
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Deployment</p>
+        <p class="eyebrow">Deployment and security</p>
         <h2><span class="grad-text">Your servers. Your data. Your rules.</span></h2>
-        <p class="lead">Inkwright installs inside your data centre or private cloud with no internet dependency. Cheque images and documents never leave your network.</p>
+        <p class="lead">Inkwright installs inside your data centre or private cloud with no internet dependency. Images and documents never leave your network.</p>
       </div>
       <Architecture />
-      <div class="grid grid-3" style="margin-top:48px">
-        <div class="card"><span class="ic"><Icon name="server" /></span><h3>On-premises or private cloud</h3><p>Virtual machine, private cloud or air-gapped environment.</p></div>
-        <div class="card"><span class="ic"><Icon name="plug" /></span><h3>Fits your stack</h3><p>Folder drop, database tables or REST API. Scanners stay as they are.</p></div>
-        <div class="card"><span class="ic"><Icon name="shield" /></span><h3>Under your controls</h3><p>Role-based access, audit logs and your own security review.</p></div>
+      <div class="grid grid-4" style="margin-top:48px">
+        <div class="card spot"><span class="ic"><Icon name="server" /></span><h3>On-premises</h3><p>Virtual machine, private cloud or air-gapped.</p></div>
+        <div class="card spot"><span class="ic"><Icon name="lock" /></span><h3>Role-based access</h3><p>Operators, supervisors and admins see only what they should.</p></div>
+        <div class="card spot"><span class="ic"><Icon name="audit" /></span><h3>Full audit trail</h3><p>Every read, correction and decision with user and time.</p></div>
+        <div class="card spot"><span class="ic"><Icon name="shield" /></span><h3>Your review</h3><p>Architecture and security documents for your IT and risk teams.</p></div>
+      </div>
+      <div class="btn-row"><a class="btn btn-ghost" href="/security/">Security &amp; Compliance</a><a class="btn btn-ghost" href="/technology/">Technology &amp; Deployment</a></div>
+    </div>
+  </section>
+
+  <!-- 13. Insights -->
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Insights</p>
+        <h2><span class="grad-text">Practical notes for operations and IT leaders.</span></h2>
+      </div>
+      <div class="res-grid">
+        {ARTICLES.map((a, i) => (
+          <a class="res reveal" href={`/insights/${a.slug}/`} style={`--d:${i * 0.08}s`}>
+            <div class={`res-art ${['', 'b', 'c'][i % 3]}`}></div>
+            <div class="res-body"><span class="k">{a.kind} · {a.read}</span><h3>{a.title}</h3><p>{a.summary}</p><span class="go">Read →</span></div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid grid-2" style="align-items:center;gap:64px">
-      <blockquote class="quote rv">“We build AI for the people who run banking operations, and we only publish results we have measured.”<cite>{SITE.founderName}, Founder, Inkwright Technologies</cite></blockquote>
-      <div class="grid" style="gap:16px">
-        <div class="card"><span class="num">PRINCIPLE 01</span><h3>Measured, then published</h3><p>No accuracy claims without a documented test on agreed images.</p></div>
-        <div class="card"><span class="num">PRINCIPLE 02</span><h3>Engineer to engineer</h3><p>You work directly with the people who built the product.</p></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- 14. CTA -->
   <CtaBand />
 </Base>

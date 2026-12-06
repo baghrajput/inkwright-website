@@ -1,33 +1,37 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { NAV } from '../site.config.mjs';
+import { NAV, STATUS } from '../site.config.mjs';
 const path = Astro.url.pathname;
 const isCurrent = (href) => path === href || path === href.replace(/\/$/, '');
 const { solid = false } = Astro.props;
 ---
 <header class:list={['site-header', { solid }]}>
   <div class="container bar">
-    <a class="brand" href="/" aria-label="Inkwright Technologies home"><Logo inverse /></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="brand" href="/" aria-label="Inkwright Technologies home"><Logo uid="lgh" /></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="mt-lines" aria-hidden="true"><i></i><i></i></span><span class="mt-label">Menu</span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav-list">
         {NAV.map((item) =>
           item.items ? (
             <li class="nav-item">
               <button class="nav-trigger" aria-expanded="false">{item.label}</button>
-              <ul class:list={['mega', { narrow: item.narrow }]}>
-                {item.items.map((sub) => (
-                  <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}><span class="ic"><Icon name={sub.icon} /></span><span><b>{sub.label}</b><small>{sub.desc}</small></span></a></li>
-                ))}
-              </ul>
+              <div class:list={['mega', { narrow: item.narrow, wide: item.wide }]}>
+                <ul>
+                  {item.items.map((sub) => (
+                    <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}><span class="ic"><Icon name={sub.icon} /></span><span><b>{sub.label}</b><small>{sub.desc}</small>{sub.status && <em class={`tag-${STATUS[sub.status].cls}`}>{STATUS[sub.status].label}</em>}</span></a></li>
+                  ))}
+                </ul>
+                {item.footer && <a class="mega-foot" href={item.footer.href}>{item.footer.label} <Icon name="arrow" /></a>}
+              </div>
             </li>
           ) : (
             <li class="nav-item"><a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
           )
         )}
       </ul>
-      <a class="btn btn-primary" href="/request-a-demo/">Request a demo</a>
+      <a class="nav-contact" href="/contact/">Contact</a>
+      <a class="btn btn-primary btn-sm" href="/request-a-demo/">Request a Demonstration</a>
     </nav>
   </div>
 </header>
@@ -37,15 +41,24 @@ const { solid = false } = Astro.props;
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('site-nav');
+  const label = toggle?.querySelector('.mt-label');
   toggle?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('nav-open', open);
     header.classList.toggle('scrolled', open || window.scrollY > 24);
   });
   document.querySelectorAll('.nav-trigger').forEach((btn) => btn.addEventListener('click', () => {
-    const open = btn.parentElement.classList.toggle('open');
+    const item = btn.parentElement;
+    const open = !item.classList.contains('open');
+    document.querySelectorAll('.nav-item.open').forEach((i) => { i.classList.remove('open'); i.querySelector('.nav-trigger')?.setAttribute('aria-expanded', 'false'); });
+    item.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
   }));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.nav-item.open').forEach((i) => i.classList.remove('open')); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item')) document.querySelectorAll('.nav-item.open').forEach((i) => { i.classList.remove('open'); i.querySelector('.nav-trigger')?.setAttribute('aria-expanded', 'false'); }); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.nav-item.open').forEach((i) => { i.classList.remove('open'); const t = i.querySelector('.nav-trigger'); t?.setAttribute('aria-expanded', 'false'); t?.focus(); });
+  });
 </script>

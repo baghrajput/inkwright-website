@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ARTICLES } from '../../data/articles.mjs';
+---
+<Base title="Insights – Inkwright Technologies" description="Practical notes on image-based cheque clearing, human-in-the-loop AI and private AI deployment for bank operations and IT leaders." breadcrumb={[{ name: 'Insights', path: '/insights/' }]}>
+  <PageHero eyebrow="Insights" title="Practical notes for operations and IT leaders." lead="Short, honest briefings on the problems we work on. No hype, and no numbers we have not measured." />
+  <section class="section dark">
+    <div class="container">
+      <div class="res-grid">
+        {ARTICLES.map((a, i) => (
+          <a class="res reveal" href={`/insights/${a.slug}/`} style={`--d:${i * 0.08}s`}>
+            <div class={`res-art ${['', 'b', 'c'][i % 3]}`}></div>
+            <div class="res-body"><span class="k">{a.kind} · {a.read}</span><h3>{a.title}</h3><p>{a.summary}</p><span class="go">Read →</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

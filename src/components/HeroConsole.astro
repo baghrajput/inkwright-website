@@ -1,0 +1,44 @@
+---
+// Wide product console shown under the hero. Specimen data, illustrative only.
+---
+<div class="console-wrap" data-tilt>
+  <div class="console" role="img" aria-label="Illustration of the Inkwright review console: a batch queue, a specimen cheque being scanned with its MICR line highlighted, and extracted fields with one routed to human review.">
+    <div class="console-top">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="crumb">inkwright <em>/</em> cheque-intelligence <em>/</em> batch B-0042</span>
+      <span class="sim-badge">Illustration · specimen data</span>
+    </div>
+    <div class="console-body">
+      <aside class="c-queue">
+        <b class="c-h">Batch queue</b>
+        <div class="q ok"><span>item 14</span><em>passed</em></div>
+        <div class="q ok"><span>item 15</span><em>passed</em></div>
+        <div class="q ok"><span>item 16</span><em>passed</em></div>
+        <div class="q cur"><span>item 17</span><em>reading</em></div>
+        <div class="q wait"><span>item 18</span><em>queued</em></div>
+        <div class="q wait"><span>item 19</span><em>queued</em></div>
+        <div class="c-workers"><b class="c-h">Workers</b><div class="workers"><i></i><i></i><i></i><i></i></div></div>
+      </aside>
+      <div class="c-main">
+        <div class="chq">
+          <span class="bank">SPECIMEN BANK LTD</span>
+          <span class="spec">SPECIMEN</span>
+          <i class="l1"></i><i class="l2"></i><i class="amt"></i>
+          <span class="sig"><svg viewBox="0 0 110 22" fill="none" stroke="#7A7262" stroke-width="1.4"><path d="M2 16c8-12 14 6 20-2s8-10 14 0 10 4 16-6 8 8 14 4 12-8 18 0 10 2 24-4"/></svg></span>
+          <div class="micr"><span class="seg s1">0001847</span> <span class="seg s2">977</span> <span class="seg s3">0012345678</span> 01</div>
+          <span class="beam"></span>
+        </div>
+        <div class="pfoot">
+          <div class="pstage"><span>Input</span><span>Extract</span><span>Validate</span><span>Route</span></div>
+          <span class="pverdict">→ HUMAN REVIEW</span>
+        </div>
+      </div>
+      <aside class="c-insp">
+        <b class="c-h">Extracted fields</b>
+        <div class="pf f1"><b>Instrument no.</b><span>0001847</span><div class="bar"><i></i></div></div>
+        <div class="pf f2 warn"><b>Bank code</b><span>977 · not in list</span><div class="bar"><i></i></div></div>
+        <div class="pf f3"><b>Account no.</b><span>0012345678</span><div class="bar"><i></i></div></div>
+      </aside>
+    </div>
+  </div>
+</div>

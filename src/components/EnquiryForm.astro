@@ -1,0 +1,119 @@
+---
+// Multi-path enquiry form with client-side validation and loading, success and error states.
+// Posts to Formspree when SITE.formEndpoint holds a real form id; otherwise offers a pre-filled email.
+import Icon from './Icon.astro';
+import { SITE, SOLUTIONS } from '../site.config.mjs';
+const { path = 'demo', id = 'enquiry-form', interest = '' } = Astro.props;
+const paths = [
+  { v: 'demo', t: 'Product demonstration', d: 'See MICR Cheque Intelligence on specimen cheques' },
+  { v: 'enterprise', t: 'Enterprise solutions', d: 'Scope document, AI or automation work' },
+  { v: 'partnership', t: 'Technology partnership', d: 'Vendors, integrators and resellers' },
+  { v: 'general', t: 'General enquiry', d: 'Anything else' },
+];
+const countries = ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Bahrain', 'Kuwait', 'United Kingdom', 'United States', 'Other'];
+const reqs = ['Cheque / MICR processing', 'Document processing (forms, KYC, invoices)', 'AI agents and workflow automation', 'Private AI on internal documents', 'Banking back-office automation', 'Custom software or integration', 'Partnership or resale', 'Other'];
+---
+<div class="form-shell" id={id}>
+  <form class="form eform" action={SITE.formEndpoint} method="POST" novalidate data-endpoint={SITE.formEndpoint} data-email={SITE.email}>
+    <fieldset class="paths">
+      <legend>What can we help with?</legend>
+      <div class="path-grid">
+        {paths.map((p) => (
+          <label class="path"><input type="radio" name="enquiry_type" value={p.t} checked={p.v === path} /><span><b>{p.t}</b><small>{p.d}</small></span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="two">
+      <label>Full name<input name="name" required autocomplete="name" maxlength="120" /><span class="err" aria-live="polite"></span></label>
+      <label>Business email<input type="email" name="email" required autocomplete="email" maxlength="160" /><span class="err" aria-live="polite"></span></label>
+    </div>
+    <div class="two">
+      <label>Company<input name="company" required autocomplete="organization" maxlength="160" /><span class="err" aria-live="polite"></span></label>
+      <label>Job title<input name="job_title" required autocomplete="organization-title" maxlength="120" /><span class="err" aria-live="polite"></span></label>
+    </div>
+    <div class="two">
+      <label>Country<select name="country" required autocomplete="country-name"><option value="">Select a country</option>{countries.map((c) => <option>{c}</option>)}</select><span class="err" aria-live="polite"></span></label>
+      <label>Business requirement<select name="requirement" required><option value="">Select the closest fit</option>{reqs.map((r) => <option>{r}</option>)}</select><span class="err" aria-live="polite"></span></label>
+    </div>
+    <label>Interested product or service<select name="interest"><option value="">Not sure yet</option>{SOLUTIONS.map((s) => <option selected={s.label === interest}>{s.label}</option>)}</select></label>
+    <label>Message<textarea name="message" required minlength="20" maxlength="4000" placeholder="A few lines on your process, volumes or the problem you want to solve. Please do not include customer data."></textarea><span class="err" aria-live="polite"></span></label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="_subject" value="Website enquiry – Inkwright" />
+    <button class="btn btn-primary eform-submit" type="submit"><span class="lbl">Send enquiry</span><span class="spin" aria-hidden="true"></span><Icon name="arrow" /></button>
+    <p class="note">We use your details only to reply to this enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
+    <div class="eform-status" role="status" aria-live="polite" tabindex="-1"></div>
+  </form>
+  <div class="eform-done" hidden tabindex="-1">
+    <span class="done-ic"><Icon name="check" /></span>
+    <h3>Thank you. Your enquiry is with us.</h3>
+    <p>An engineer will reply within one working day. If it is urgent, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <button type="button" class="btn btn-ghost eform-again">Send another enquiry</button>
+  </div>
+</div>
+<script>
+  const FREE = /@(gmail|yahoo|hotmail|outlook|live|icloud|aol|proton(mail)?)\./i;
+  document.querySelectorAll('.eform').forEach((form) => {
+    const shell = form.closest('.form-shell');
+    const done = shell.querySelector('.eform-done');
+    const status = form.querySelector('.eform-status');
+    const btn = form.querySelector('.eform-submit');
+    const endpoint = form.dataset.endpoint || '';
+    const email = form.dataset.email;
+    const connected = endpoint && !endpoint.includes('[FORM_ID]');
+
+    const msgFor = (el) => {
+      const v = el.validity;
+      if (v.valueMissing) return el.tagName === 'SELECT' ? 'Please choose an option.' : 'This field is required.';
+      if (v.typeMismatch) return 'Please enter a valid email address.';
+      if (v.tooShort) return `Please write at least ${el.minLength} characters.`;
+      return '';
+    };
+    const check = (el) => {
+      const label = el.closest('label');
+      const err = label?.querySelector('.err');
+      let m = msgFor(el);
+      let hint = '';
+      if (!m && el.name === 'email' && FREE.test(el.value)) hint = 'A work email helps us respond faster, but this is fine.';
+      el.setAttribute('aria-invalid', m ? 'true' : 'false');
+      label?.classList.toggle('invalid', !!m);
+      if (err) { err.textContent = m || hint; err.classList.toggle('hint', !m && !!hint); }
+      return !m;
+    };
+    form.querySelectorAll('input[required], select[required], textarea[required], input[type=email]').forEach((el) => {
+      el.addEventListener('blur', () => check(el));
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+    });
+
+    const mailto = (fd) => {
+      const lines = ['enquiry_type', 'name', 'email', 'company', 'job_title', 'country', 'requirement', 'interest'].map((k) => `${k.replace('_', ' ')}: ${fd.get(k) || '-'}`);
+      const body = `${lines.join('\n')}\n\n${fd.get('message') || ''}`;
+      return `mailto:${email}?subject=${encodeURIComponent(`Enquiry: ${fd.get('enquiry_type')} – ${fd.get('company')}`)}&body=${encodeURIComponent(body)}`;
+    };
+    const showError = (html, focus = true) => { status.className = 'eform-status error'; status.innerHTML = html; if (focus) status.focus(); };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'eform-status'; status.textContent = '';
+      const fields = [...form.querySelectorAll('input[required], select[required], textarea[required]')];
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { showError(`Please fix ${bad.length === 1 ? '1 field' : `${bad.length} fields`} highlighted above.`, false); bad[0].focus(); return; }
+      const fd = new FormData(form);
+      if (fd.get('_gotcha')) return;
+      if (!connected) {
+        showError(`Our online form is being connected. Your message has not been sent yet. <a href="${mailto(fd)}">Send it by email instead</a>: we have filled it in for you.`);
+        return;
+      }
+      form.classList.add('loading'); btn.disabled = true; btn.querySelector('.lbl').textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset(); form.hidden = true; done.hidden = false; done.focus();
+      } catch (err) {
+        showError(`We could not send your enquiry just now. Please try again, or <a href="${mailto(fd)}">send it by email</a>.`);
+      } finally {
+        form.classList.remove('loading'); btn.disabled = false; btn.querySelector('.lbl').textContent = 'Send enquiry';
+      }
+    });
+    shell.querySelector('.eform-again')?.addEventListener('click', () => { done.hidden = true; form.hidden = false; form.querySelector('input[name=name]')?.focus(); });
+  });
+</script>

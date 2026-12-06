@@ -2,40 +2,53 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import BgFx from '../components/BgFx.astro';
+import IdpVisual from '../components/IdpVisual.astro';
+import Workflow6 from '../components/Workflow6.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const uses = [
+  ['users', 'Account opening and KYC', 'Application forms and identity documents into checked customer data.'],
+  ['doc', 'Invoices and purchase orders', 'Headers, line items and totals extracted and matched.'],
+  ['globe', 'Trade documents', 'Shipping and trade paperwork read into structured fields.'],
+  ['shield', 'Claims and policies', 'Insurance and takaful documents sorted, read and routed.'],
+  ['bank', 'Credit files', 'Statements and supporting documents checked for completeness.'],
+  ['layers', 'Mixed mailroom batches', 'Documents classified by type first, then read with the right model.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Intelligent Document Processing', serviceType: 'Document data extraction and validation', provider: { '@id': 'https://inkwrighttech.com/#organization' }, description: 'OCR and AI extraction of forms, KYC, invoices and trade documents into validated, structured data with human review. Delivered by project, on-premises or in a private cloud.' }];
 ---
-<Base title="Document AI and intelligent document processing – Inkwright" description="Turn forms, KYC documents, invoices and trade paperwork into checked, structured data, with human review built in. On-premises or private cloud.">
-  <PageHero eyebrow="Document AI" title="Turn forms and scans into structured, checked data." lead="OCR and AI extraction for financial services and document-heavy businesses, with confidence scores and a review step that your staff control.">
-    <div class="btn-row"><a class="btn btn-primary" href="/contact/">Discuss a project <Icon name="arrow" /></a></div>
+<Base title="Intelligent document processing (IDP) for banks and enterprises – Inkwright" description="Turn forms, KYC documents, invoices and trade paperwork into checked, structured data, with confidence on every field and human review built in. On-premises or private cloud." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Intelligent Document Processing', path: '/document-automation/' }]}>
+  <PageHero status="project" eyebrow="Intelligent Document Processing" title="Forms and scans in. Checked, structured data out." lead="OCR and AI extraction for financial services and document-heavy businesses, with confidence on every field and a review step your staff control." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#idp-enquiry">Discuss a document project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#idp-flow">See how it works</a></div>
   </PageHero>
 
-  <section class="section">
-    <div class="container grid grid-2" style="align-items:center;gap:64px">
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container split">
       <div>
-        <span class="status project">By project</span>
-        <h2 style="margin-top:18px">Read, check, then hand over.</h2>
-        <p class="lead">Each field comes with a confidence score. Clear fields pass; unclear ones go to a person. Nothing is guessed silently.</p>
+        <p class="eyebrow">Value</p>
+        <h2><span class="grad-text">Stop retyping what is already on paper.</span></h2>
+        <ul class="feature-list">
+          <li><span><Icon name="eye" /></span><div><b>Reads what your staff read</b><small>Printed and handwritten fields, checkboxes, tables and stamps.</small></div></li>
+          <li><span><Icon name="check" /></span><div><b>Checks before it hands over</b><small>Formats, cross-field rules and master data, with confidence per field.</small></div></li>
+          <li><span><Icon name="users" /></span><div><b>People decide the doubtful ones</b><small>Unclear fields go to review with the region highlighted. Nothing is guessed silently.</small></div></li>
+        </ul>
       </div>
-      <div class="panel mockup" style="min-height:0;background:var(--ink);border-radius:22px;padding:26px" aria-hidden="true">
-        <div class="doc"></div>
-        <div class="row-kv"><span class="k">document_type</span><span class="v ok">account_opening_form</span></div>
-        <div class="row-kv"><span class="k">full_name</span><span class="v ok">[specimen] · 0.95</span></div>
-        <div class="row-kv"><span class="k">date_of_birth</span><span class="v ok">[specimen] · 0.92</span></div>
-        <div class="row-kv"><span class="k">cnic_no</span><span class="v rv">illegible → review</span></div>
-      </div>
+      <div class="reveal"><IdpVisual /></div>
     </div>
   </section>
 
-  <section class="section dark">
-    <BgFx orbs={false} />
+  <section class="section dark" id="idp-flow">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Use cases</p><h2><span class="grad-text">Paper that slows teams down.</span></h2></div>
-      <div class="grid grid-4">
-        <div class="card"><span class="ic"><Icon name="users" /></span><h3>Account opening and KYC</h3><p>Forms and identity documents into checked customer data.</p></div>
-        <div class="card"><span class="ic"><Icon name="doc" /></span><h3>Invoices and purchase orders</h3><p>Line items and totals extracted and matched.</p></div>
-        <div class="card"><span class="ic"><Icon name="globe" /></span><h3>Trade documents</h3><p>Shipping and trade paperwork read into structured fields.</p></div>
-        <div class="card"><span class="ic"><Icon name="shield" /></span><h3>Claims and policies</h3><p>Insurance documents sorted, read and routed.</p></div>
+      <div class="section-head center"><p class="eyebrow">Workflow</p><h2><span class="grad-text">The six-step pipeline, applied to documents.</span></h2></div>
+      <div class="reveal"><Workflow6 id="wf-idp" /></div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Use cases</p><h2>Paper that slows teams down.</h2></div>
+      <div class="grid grid-3">
+        {uses.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
       </div>
     </div>
   </section>
@@ -44,14 +57,21 @@ import CtaBand from '../components/CtaBand.astro';
     <div class="container">
       <div class="section-head"><p class="eyebrow">How a project runs</p><h2>Small steps, measured results.</h2></div>
       <ol class="steps">
-        <li><span class="tag">01</span><h3>Assessment</h3><p>Two weeks on sample documents you provide.</p></li>
-        <li><span class="tag">02</span><h3>Build</h3><p>A fixed-scope build of extraction and review.</p></li>
-        <li class="review"><span class="tag">03</span><h3>Measure</h3><p>Accuracy and review share measured with your team.</p></li>
+        <li><span class="tag">01</span><h3>Assessment</h3><p>Two weeks on sample documents you provide, with sensitive data masked.</p></li>
+        <li><span class="tag">02</span><h3>Build</h3><p>A fixed-scope build of extraction, rules and review.</p></li>
+        <li class="review"><span class="tag">03</span><h3>Measure</h3><p>Field accuracy and review share measured with your team.</p></li>
         <li><span class="tag">04</span><h3>Handover</h3><p>Training, documentation and support.</p></li>
       </ol>
-      <p class="lead" style="margin-top:40px">Runs on your servers or private cloud. For non-sensitive documents, a managed setup can be discussed.</p>
+      <div class="honest"><Icon name="eye" /><span>Document AI is delivered by project on the same engine as MICR Cheque Intelligence. We quote accuracy only after measuring it on your documents.</span></div>
     </div>
   </section>
 
-  <CtaBand title="Have a document problem in mind?" lead="Send us a description and a few sample (non-sensitive) documents." label="Discuss a project" href="/contact/" />
+  <section class="section white" id="idp-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Start a project</p><h2>Have a document problem in mind?</h2><p class="lead">Describe the documents, monthly volume and where the data needs to go. Please do not send customer documents with your first message.</p></div>
+      <EnquiryForm path="enterprise" id="idp-form" interest="Intelligent Document Processing" />
+    </div>
+  </section>
+
+  <CtaBand title="Turn your heaviest paperwork into checked data." />
 </Base>

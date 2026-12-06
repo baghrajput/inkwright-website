@@ -1,26 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const patterns = [
+  ['layers', 'Folder drop', 'Watch a shared folder for image batches and write results beside them. No change to your scanners.'],
+  ['database', 'Database', 'Read from and write to agreed tables that your systems already use.'],
+  ['code', 'REST API', 'Submit documents and fetch results over your internal network, with authentication.'],
+  ['plug', 'Custom connectors', 'Connectors to your DMS, core banking or clearing workflow, scoped and quoted per system.'],
+];
+const builds = [
+  ['eye', 'Review and maker-checker screens', 'Fast, keyboard-first screens for operators and supervisors.'],
+  ['chart', 'Operations dashboards and MIS', 'Daily volumes, turnaround and exceptions from live data.'],
+  ['flow', 'Workflow applications', 'Approvals, queues and escalations that replace email and spreadsheets.'],
+];
 ---
-<Base title="Banking software integration services – Inkwright" description="Connect document and cheque processing to the systems you already run: folder drops, databases, REST APIs and custom connectors.">
-  <PageHero eyebrow="Integrations & custom software" title="Works with the systems you already run." lead="Scanners, capture software, core banking and document management stay as they are. We connect to them." />
-  <section class="section">
+<Base title="Custom software and integration services – Inkwright" description="Connect AI to the systems you already run with folder drops, databases, REST APIs and custom connectors, and build the internal tools operations teams need. On your infrastructure." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Custom Software & Integrations', path: '/integrations/' }]}>
+  <PageHero status="service" eyebrow="Custom Software & Integrations" title="AI that fits the systems you already run." lead="Scanners, capture software, core banking and document management stay as they are. We connect to them, and build the internal tools your teams are missing." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#int-enquiry">Send a technical enquiry <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Integration flow</p><h2><span class="grad-text">In through what you have. Out to where it is needed.</span></h2></div>
+      <PipelineRow label="Integration flow" steps={[
+        { ic: 'cheque', t: 'Your capture', d: 'Scanners, email, upload screens.' },
+        { ic: 'plug', t: 'Connector', d: 'Folder, database or API intake.' },
+        { ic: 'cpu', t: 'Inkwright engine', d: 'Extract, validate, route.', tone: 'cyan' },
+        { ic: 'users', t: 'Review screen', d: 'Doubtful items to people.', tone: 'amber' },
+        { ic: 'server', t: 'Your systems', d: 'Core banking, ERP, DMS, files.' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section white">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Integration patterns</p><h2>Four ways to connect.</h2></div>
-      <div class="rows">
-        <div class="row"><h3>Folder drop</h3><p>Watch a shared folder for image batches and write results beside them.</p></div>
-        <div class="row"><h3>Database</h3><p>Read from and write to agreed tables that your systems already use.</p></div>
-        <div class="row"><h3>REST API</h3><p>Submit images and fetch results over your internal network.</p></div>
-        <div class="row"><h3>Custom connectors</h3><p>Connectors to your DMS, core banking or clearing workflow, scoped and quoted per system.</p></div>
-      </div>
+      <div class="grid grid-4">{patterns.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
-  <section class="section alt">
-    <div class="container grid grid-2">
-      <div><p class="eyebrow">Custom software</p><h2>Internal tools for operations teams.</h2></div>
-      <p class="lead">We build in Python, Django and FastAPI: review screens, MIS dashboards and workflow applications that run on your infrastructure.</p>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Custom software</p><h2><span class="grad-text">Internal tools for operations teams.</span></h2><p class="lead">Built in Python, Django and FastAPI, deployed on your infrastructure, documented and handed over.</p></div>
+      <div class="grid grid-3">{builds.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
-  <CtaBand title="Tell us what you need to connect." label="Send a technical enquiry" href="/cheque-intelligence/#enquiry" />
+
+  <section class="section white" id="int-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Technical enquiry</p><h2>Tell us what you need to connect.</h2><p class="lead">Name the systems, the data that moves between them and any constraints from IT or security. Please do not include credentials or customer data.</p></div>
+      <EnquiryForm path="enterprise" id="int-form" interest="Custom Software & Integrations" />
+    </div>
+  </section>
+  <CtaBand />
 </Base>

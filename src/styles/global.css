@@ -254,7 +254,7 @@ p { margin: 0 0 1em; }
 .flow-wrap svg { width: 100%; height: auto; display: block; }
 .flow-wrap .node rect { fill: #0F2A45; stroke: rgba(255,255,255,.14); }
 .flow-wrap .node.hl rect { stroke: rgba(46,230,193,.55); }
-.flow-wrap .node.rv rect { stroke: rgba(242,176,30,.6); }
+.flow-wrap .node.warn rect { stroke: rgba(242,176,30,.6); }
 .flow-wrap .node text { fill: #FFFFFF; font: 600 15px var(--font-head); }
 .flow-wrap .node text.sub { fill: #8FA3B7; font: 500 11px var(--font-mono); letter-spacing: .08em; }
 .flow-wrap .path { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 2; }

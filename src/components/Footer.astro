@@ -1,33 +1,31 @@
 ---
 import Logo from './Logo.astro';
-import { SITE } from '../site.config.mjs';
+import { SITE, SOLUTIONS } from '../site.config.mjs';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="footer-word" aria-hidden="true">inkwright</div>
+  <div class="footer-word" aria-hidden="true">Inkwright</div>
   <div class="container">
+    <div class="footer-cta">
+      <p class="footer-claim">Engineering intelligence.<br /><span>Automating what matters.</span></p>
+      <div class="btn-row" style="margin:0"><a class="btn btn-primary" href="/request-a-demo/">Request a Demonstration</a><a class="btn btn-ghost" href="/contact/">Contact us</a></div>
+    </div>
     <div class="footer-grid">
       <div>
-        <Logo inverse />
-        <p style="margin-top:18px;max-width:300px">{SITE.tagline} Cheque and document AI for financial institutions.</p>
-        <p>{SITE.location}</p>
+        <Logo uid="lgf" />
+        <p style="margin-top:18px;max-width:320px">Intelligent enterprise solutions for document-heavy, high-stakes operations. Built and supported from {SITE.location}.</p>
       </div>
       <div>
-        <h4>Products</h4>
-        <ul>
-          <li><a href="/cheque-intelligence/">Cheque Intelligence</a></li>
-          <li><a href="/document-automation/">Document AI</a></li>
-          <li><a href="/enterprise-ai/">Private Enterprise AI</a></li>
-          <li><a href="/integrations/">Workflow &amp; Integrations</a></li>
-        </ul>
+        <h4>Solutions</h4>
+        <ul>{SOLUTIONS.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
       </div>
       <div>
         <h4>Platform</h4>
         <ul>
           <li><a href="/technology/">Technology &amp; Deployment</a></li>
           <li><a href="/security/">Security &amp; Compliance</a></li>
-          <li><a href="/banking-operations/">Banking Operations</a></li>
           <li><a href="/industries/">Industries</a></li>
+          <li><a href="/insights/">Insights</a></li>
         </ul>
       </div>
       <div>
@@ -35,7 +33,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/request-a-demo/">Request a demo</a></li>
+          <li><a href="/request-a-demo/">Request a Demonstration</a></li>
           <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
         </ul>
       </div>

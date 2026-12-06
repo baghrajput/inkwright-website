@@ -1,13 +1,16 @@
 ---
-import BgFx from './BgFx.astro';
-const { eyebrow, title, lead } = Astro.props;
+import NeuralCanvas from './NeuralCanvas.astro';
+import { STATUS } from '../site.config.mjs';
+const { eyebrow, title, lead, status, crumb } = Astro.props;
 ---
-<section class="hero page-hero dark">
-  <BgFx />
+<section class="page-hero3">
+  <NeuralCanvas density={0.55} />
   <div class="container">
-    {eyebrow && <p class="eyebrow rv">{eyebrow}</p>}
-    <h1 class="rv" style="--d:.08s"><span class="grad-text">{title}</span></h1>
-    {lead && <p class="lead rv" style="--d:.16s">{lead}</p>}
-    <div class="rv" style="--d:.24s"><slot /></div>
+    {crumb && <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}{crumb.here && <> / <span aria-current="page">{crumb.here}</span></>}</nav>}
+    {status && <span class={`status ${STATUS[status].cls} fade-up`} style="--d:.1s">{STATUS[status].label}</span>}
+    {eyebrow && <p class="eyebrow fade-up" style="--d:.12s">{eyebrow}</p>}
+    <h1 class="fade-up" style="--d:.2s"><span class="grad-text">{title}</span></h1>
+    {lead && <p class="lead fade-up" style="--d:.32s">{lead}</p>}
+    <div class="fade-up" style="--d:.44s"><slot /></div>
   </div>
 </section>

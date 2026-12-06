@@ -3,14 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../site.config.mjs';
 ---
-<Base title="Privacy notice – Inkwright" description="How Inkwright Technologies handles information submitted through this website.">
+<Base title="Privacy notice – Inkwright" description="How Inkwright Technologies handles information submitted through this website." breadcrumb={[{ name: 'Privacy', path: '/privacy/' }]}>
   <PageHero eyebrow="Privacy" title="Privacy notice" />
   <section class="section">
     <div class="container" style="max-width:780px">
       <p class="small">[Draft. Review before launch.]</p>
-      <p>This website collects the details you enter in our contact, demo and enquiry forms: your name, organisation, role, email address, phone number if given, and your message.</p>
+      <p>This website collects the details you enter in our contact, demo and enquiry forms: the enquiry type, your name, business email, company, job title, country, business requirement, the product or service you are interested in, and your message.</p>
       <p>We use these details only to reply to you and to arrange demonstrations. We do not sell or share them for marketing. Form submissions are processed by our form provider on our behalf.</p>
-      <p>We use privacy-friendly analytics that do not use cookies to track you across sites.</p>
+      <p>This website does not use advertising or tracking cookies. If we add analytics, we will use a privacy-friendly service and update this notice.</p>
+      <p>The interactive MICR demonstration runs entirely in your browser on synthetic sample data. Nothing you do in it is uploaded or stored.</p>
       <p>No cheque images or customer data are processed on this website. Our products run on our clients’ own infrastructure.</p>
       <p>To ask about or delete your details, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     </div>

@@ -1,0 +1,27 @@
+---
+// Animated illustration: regions on a specimen form are located and turned into checked fields.
+const fields = [
+  ['document_type', 'account_opening_form', 'ok'],
+  ['full_name', 'Specimen Customer', 'ok'],
+  ['date_of_birth', '01-01-1990', 'ok'],
+  ['id_number', 'smudged → review', 'warn'],
+  ['signature_present', 'true', 'ok'],
+];
+---
+<div class="idp" role="img" aria-label="Illustration: regions on a specimen account opening form are located, read into structured fields with checks, and one smudged field is sent to review.">
+  <div class="idp-doc">
+    <div class="idp-hd"><i></i><span>ACCOUNT OPENING FORM · SPECIMEN</span></div>
+    {fields.map((f, i) => (
+      <div class:list={['idp-row', { warn: f[2] === 'warn' }]} style={`--i:${i}`}><span class="idp-lbl"></span><span class="idp-box"></span></div>
+    ))}
+    <div class="idp-scan"></div>
+  </div>
+  <div class="idp-link" aria-hidden="true"><i></i></div>
+  <div class="idp-out">
+    <b class="c-h">Structured output</b>
+    {fields.map((f, i) => (
+      <div class:list={['idp-f', f[2]]} style={`--i:${i}`}><span>{f[0]}</span><b>{f[1]}</b></div>
+    ))}
+    <p class="small">Illustration on a specimen form.</p>
+  </div>
+</div>

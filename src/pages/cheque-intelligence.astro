@@ -1,44 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
-import BgFx from '../components/BgFx.astro';
 import Icon from '../components/Icon.astro';
+import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroPipeline from '../components/HeroPipeline.astro';
-import FlowDiagram from '../components/FlowDiagram.astro';
+import MicrDemo from '../components/MicrDemo.astro';
+import Workflow6 from '../components/Workflow6.astro';
 import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
 import { SITE } from '../site.config.mjs';
 const caps = [
-  ['cheque', 'TIFF intake', 'Single images or batches, by upload, folder or API.'],
-  ['code', 'MICR line extraction', 'The full codeline read from the cheque image.'],
-  ['check', 'Instrument number', 'Extracted for matching and duplicate checks.'],
-  ['bank', 'SBP bank code', 'Extracted and checked against the bank code list.'],
-  ['layers', 'Multiple DPI', 'Consistent reads across scanner settings.'],
-  ['eye', 'Review workflow', 'Low-confidence items queued for an operator.'],
-  ['chart', 'Batches and workers', 'Parallel workers fed by a processing queue.'],
-  ['refresh', 'Crash recovery', 'Interrupted batches resume without losing work.'],
+  ['cheque', 'TIFF intake', 'Single images or batches, by upload, watched folder or API.'],
+  ['code', 'MICR line extraction', 'The full codeline read from the cheque image, character by character.'],
+  ['check', 'Instrument number', 'Extracted for matching, duplicate and format checks.'],
+  ['bank', 'SBP bank code', 'Extracted and checked against the bank code reference list.'],
+  ['layers', 'Multiple DPI', 'Consistent reads across scanner settings and image sources.'],
+  ['eye', 'Review workflow', 'Low-confidence or failed items queued for an operator, field highlighted.'],
+  ['chart', 'Batches and workers', 'Parallel workers fed by a processing queue for peak volumes.'],
+  ['refresh', 'Crash recovery', 'Interrupted batches resume where they stopped, without losing work.'],
 ];
+const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Inkwright MICR Cheque Intelligence', applicationCategory: 'BusinessApplication', operatingSystem: 'On-premises server (Linux or Windows)', description: 'MICR line extraction, validation and human review for cheque images, deployed on-premises for banks preparing for image-based clearing.', publisher: { '@id': `${SITE.url}/#organization` } }];
 ---
-<Base title="Cheque MICR OCR and validation software for banks – Inkwright" description="Read MICR lines, instrument numbers and bank codes from cheque images, validate them and route exceptions for review. On-premises, built for PECS.">
-  <section class="hero dark">
-    <BgFx scan />
+<Base title="MICR cheque OCR and validation software for banks – Inkwright" description="Read the MICR line, instrument number and SBP bank code from cheque TIFF images, validate them and route exceptions for human review. On-premises, built for PECS image clearing." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'MICR Cheque Intelligence', path: '/cheque-intelligence/' }]}>
+  <section class="hero dark" style="background:radial-gradient(120% 90% at 70% 0%, #0B1E33 0%, #050D18 60%)">
+    <NeuralCanvas density={0.6} />
     <div class="container hero-grid">
       <div>
-        <span class="status now rv">Available now</span>
-        <p class="eyebrow rv" style="margin-top:22px">Cheque Intelligence</p>
-        <h1 class="rv" style="--d:.06s"><span class="grad-text">Validate every cheque before it reaches the clearinghouse.</span></h1>
-        <p class="lead rv" style="--d:.14s">MICR extraction, rule checks and a review queue for clearing teams, deployed on your own servers.</p>
-        <div class="btn-row rv" style="--d:.22s">
-          <a class="btn btn-primary" href="/request-a-demo/">Request a demo <Icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="#enquiry">Technical enquiry</a>
+        <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/solutions/">Solutions</a></nav>
+        <span class="status now fade-up" style="--d:.1s">Available now</span>
+        <p class="eyebrow fade-up" style="margin-top:22px;--d:.15s">MICR Cheque Intelligence</p>
+        <h1 class="fade-up" style="--d:.22s"><span class="grad-text">Validate every cheque before it reaches the clearinghouse.</span></h1>
+        <p class="lead fade-up" style="--d:.32s">MICR extraction, rule checks and a review queue for clearing teams, deployed on your own servers and built for PECS image clearing.</p>
+        <div class="btn-row fade-up" style="--d:.42s">
+          <a class="btn btn-primary" href="#micr-demo">Try the simulated demo <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="/request-a-demo/">Request a Demonstration</a>
+        </div>
+        <div class="hero-note fade-up" style="--d:.52s">
+          <span><Icon name="server" />On-premises</span>
+          <span><Icon name="eye" />Human review built in</span>
+          <span><Icon name="audit" />Full audit trail</span>
         </div>
       </div>
-      <div class="rv" style="--d:.18s"><HeroPipeline /></div>
+      <div class="fade-up" style="--d:.3s"><HeroPipeline /></div>
+    </div>
+  </section>
+
+  <section class="section dark deep" id="micr-demo">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Interactive demonstration</p>
+        <h2><span class="grad-text">From TIFF to validated result, step by step.</span></h2>
+        <p class="lead">Choose a synthetic cheque and run it. Sample B and Sample C show what happens when the system is not sure: it stops and asks a person.</p>
+      </div>
+      <MicrDemo />
     </div>
   </section>
 
   <section class="section">
-    <div class="container grid grid-2" style="align-items:start;gap:64px">
-      <div class="section-head" style="margin:0"><p class="eyebrow">The problem</p><h2>Image clearing moves the checking to you.</h2></div>
+    <div class="container split" style="align-items:start">
+      <div class="section-head" style="margin:0"><p class="eyebrow">The problem</p><h2>Image clearing moves the checking to you.</h2><p class="lead">Under PECS, codeline errors become the presenting bank's problem before the cutoff, not the clearinghouse's problem after it.</p><a class="card-link" href="/insights/image-clearing-back-office/">Read the briefing</a></div>
       <div class="grid" style="gap:16px">
         <div class="card"><span class="num">PRESENTING BANK</span><h3>Validate before transmission</h3><p>Amount, routing, branch code, instrument number and account number must be checked first (clause 5.1).</p></div>
         <div class="card"><span class="num">CLEARINGHOUSE</span><h3>Errors come back as rejects</h3><p>Validation failures are returned to the presenting bank with a reason, close to the cutoff.</p></div>
@@ -49,24 +70,23 @@ const caps = [
   </section>
 
   <section class="section dark">
-    <BgFx orbs={false} />
     <div class="container">
       <div class="section-head"><p class="eyebrow">Capabilities</p><h2><span class="grad-text">Built for real back-office volumes.</span></h2></div>
       <div class="grid grid-4">
-        {caps.map(([ic, t, d]) => <div class="card"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
+        {caps.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section dark deep">
+    <span class="hairline"></span>
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Workflow</p><h2>Five steps between capture and submission.</h2><p class="lead">Confident reads pass straight through. Doubtful ones are routed to a person, and every decision is logged.</p></div>
-      <FlowDiagram />
+      <div class="section-head center"><p class="eyebrow">Workflow</p><h2><span class="grad-text">Six steps between capture and clearing.</span></h2><p class="lead" style="margin:0 auto">Confident reads pass straight through. Doubtful ones are routed to a person, and every decision is logged.</p></div>
+      <div class="reveal"><Workflow6 id="wf-micr" /></div>
     </div>
   </section>
 
   <section class="section dark">
-    <BgFx />
     <div class="container">
       <div class="section-head"><p class="eyebrow">Architecture</p><h2><span class="grad-text">Everything runs inside your network.</span></h2></div>
       <Architecture />
@@ -79,40 +99,29 @@ const caps = [
   </section>
 
   <section class="section">
-    <div class="container grid grid-2" style="align-items:center;gap:64px">
+    <div class="container split">
       <div>
         <p class="eyebrow">Performance</p>
         <h2>Measured, then published.</h2>
         <p class="lead">We publish read rates and throughput only from documented tests on agreed image sets. The fastest way to see real numbers is a pilot on your own images, inside your bank.</p>
-        <a class="btn btn-dark" href="/request-a-demo/" style="margin-top:12px">Discuss a pilot <Icon name="arrow" /></a>
+        <a class="btn btn-dark" href="#enquiry" style="margin-top:12px">Discuss a pilot <Icon name="arrow" /></a>
       </div>
       <div class="card" style="aspect-ratio:16/10;display:grid;place-items:center;text-align:center;background:var(--ink);border:0">
-        <div><span class="ic" style="margin:0 auto 16px"><Icon name="eye" /></span><p style="color:var(--on-ink);margin:0">Three-minute product walkthrough<br />on specimen cheques. Coming soon.</p></div>
+        <div><span class="ic" style="margin:0 auto 16px;color:var(--glow)"><Icon name="eye" /></span><p style="color:var(--on-ink);margin:0">Three-minute product walkthrough<br />on specimen cheques. Coming soon.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section white" id="enquiry">
-    <div class="container grid grid-2" style="align-items:start;gap:64px">
+    <div class="container split" style="align-items:start">
       <div>
-        <p class="eyebrow">Technical enquiry</p>
-        <h2>Ask the engineers.</h2>
-        <p class="lead">Questions about deployment, integration or security? We reply within one working day.</p>
+        <p class="eyebrow">Demonstration and technical enquiry</p>
+        <h2>See the real product, or ask the engineers.</h2>
+        <p class="lead">Book a live session on specimen cheques, or send a question about deployment, integration or security. We reply within one working day.</p>
       </div>
-      <form class="form" action={SITE.formEndpoint} method="POST">
-        <input type="hidden" name="_subject" value="Technical enquiry – Cheque Intelligence" />
-        <div class="two"><label>Name<input name="name" required autocomplete="name" /></label><label>Bank or company<input name="organisation" required autocomplete="organization" /></label></div>
-        <div class="two"><label>Role<input name="role" required /></label><label>Work email<input type="email" name="email" required autocomplete="email" /></label></div>
-        <div class="two">
-          <label>Environment<select name="environment"><option>On-premises</option><option>Private cloud</option><option>Not sure yet</option></select></label>
-          <label>Daily cheque volume<select name="volume"><option>Under 5,000</option><option>5,000 to 20,000</option><option>Over 20,000</option><option>Not sure</option></select></label>
-        </div>
-        <label>Your question<textarea name="message" required></textarea></label>
-        <button class="btn btn-primary" type="submit">Send technical enquiry <Icon name="arrow" /></button>
-        <p class="note">We use your details only to answer this enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
-      </form>
+      <EnquiryForm path="demo" id="micr-form" interest="MICR Cheque Intelligence" />
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand title="Ready before your next clearing cutoff." lead="A 30-minute live session on specimen cheques with the engineer who built it." />
 </Base>

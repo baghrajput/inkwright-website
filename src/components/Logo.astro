@@ -1,13 +1,24 @@
 ---
-const { inverse = false } = Astro.props;
-const ink = inverse ? '#F7F5F0' : '#0B1F33';
-const fold = inverse ? '#9FB3C6' : '#24476B';
+// Inkwright mark: a pen nib whose breather hole is an active node, the slit a signal path.
+const { inverse = true, mark = false } = Astro.props;
+const ink = inverse ? '#F4F7FA' : '#0B1F33';
+const uid = Astro.props.uid || (mark ? 'lgm' : 'lg');
 ---
-<svg class="logo" viewBox="0 0 196 36" role="img" aria-label="Inkwright Technologies" xmlns="http://www.w3.org/2000/svg">
-  <path d="M2 2h18l7 7v25H2z" fill={ink} />
-  <path d="M20 2v7h7" fill={fold} />
-  <rect x="7" y="21" width="3" height="7" fill="#12A88A" />
-  <rect x="12.5" y="17" width="3" height="11" fill="#12A88A" />
-  <rect x="18" y="23" width="3" height="5" fill="#12A88A" />
-  <text x="38" y="26" fill={ink} font-family="'Inter Tight', Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0.4">inkwright</text>
-</svg>
+{mark ? (
+  <svg class="logo-mark" viewBox="0 0 40 40" role="img" aria-label="Inkwright" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id={uid} x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2EE6C1"/><stop offset="1" stop-color="#4CC9F0"/></linearGradient></defs>
+    <path d="M12.5 4h15a2.5 2.5 0 0 1 2.5 2.5v9.2L20 36 10 15.7V6.5A2.5 2.5 0 0 1 12.5 4z" fill={`url(#${uid})`} />
+    <path d="M20 20.5V33" stroke="#050D18" stroke-width="2" stroke-linecap="round" />
+    <circle cx="20" cy="16" r="4.2" fill="#050D18" /><circle class="logo-node" cx="20" cy="16" r="1.9" fill="#F2B01E" />
+    <path d="M15 4v4.5M25 4v4.5" stroke="#050D18" stroke-width="1.6" stroke-linecap="round" opacity=".55" />
+  </svg>
+) : (
+  <svg class="logo" viewBox="0 0 196 40" role="img" aria-label="Inkwright Technologies" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id={uid} x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2EE6C1"/><stop offset="1" stop-color="#4CC9F0"/></linearGradient></defs>
+    <path d="M12.5 4h15a2.5 2.5 0 0 1 2.5 2.5v9.2L20 36 10 15.7V6.5A2.5 2.5 0 0 1 12.5 4z" fill={`url(#${uid})`} />
+    <path d="M20 20.5V33" stroke="#050D18" stroke-width="2" stroke-linecap="round" />
+    <circle cx="20" cy="16" r="4.2" fill="#050D18" /><circle class="logo-node" cx="20" cy="16" r="1.9" fill="#F2B01E" />
+    <path d="M15 4v4.5M25 4v4.5" stroke="#050D18" stroke-width="1.6" stroke-linecap="round" opacity=".55" />
+    <text x="44" y="27.5" fill={ink} font-family="'Inter Tight', Arial, sans-serif" font-size="23" font-weight="650" letter-spacing="-0.3">Inkwright</text>
+  </svg>
+)}

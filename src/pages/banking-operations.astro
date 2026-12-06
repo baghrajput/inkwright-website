@@ -1,32 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Countdown from '../components/Countdown.astro';
+import FlowDiagram from '../components/FlowDiagram.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const areas = [
+  ['cheque', 'Clearing', 'Codeline extraction and validation before submission, with a review queue for doubtful items.', '/cheque-intelligence/', 'now'],
+  ['layers', 'Central operations', 'Form keying, exception queues and maker-checker steps moved into tracked workflows.', '/document-automation/', 'project'],
+  ['building', 'Branch back office', 'Account opening and service request documents read and checked at source.', '/document-automation/', 'project'],
+  ['chart', 'Operations MIS', 'Volumes, review rates and turnaround reported from the system, not rebuilt by hand.', '/integrations/', 'service'],
+];
+const problems = [
+  ['Codeline errors', 'Cheque data errors caught before submission, not after the clearinghouse returns them.'],
+  ['Manual keying', 'Data typed from scanned forms by hand, often with no second check.'],
+  ['Untracked exceptions', 'Exception queues with no record of who decided what, and when.'],
+  ['Hand-built reports', 'Daily MIS assembled from spreadsheets at the end of a long day.'],
+];
 ---
-<Base title="Banking operations automation – Inkwright" description="Fewer exceptions and less manual keying in bank back offices: cheque clearing, form processing and reconciliation support, deployed on-premises.">
-  <PageHero eyebrow="Banking operations" title="Fewer exceptions in back-office operations." lead="We automate the reading and checking work that slows down clearing, central operations and branch back offices." />
-  <section class="section">
+<Base title="Banking operations automation – Inkwright" description="Fewer exceptions and less manual keying in bank back offices: cheque clearing validation, document processing, tracked exception queues and operations MIS, deployed on-premises." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Banking Automation', path: '/banking-operations/' }]}>
+  <PageHero status="project" eyebrow="Banking Automation" title="Fewer exceptions. Less keying. Every decision on record." lead="We automate the reading and checking work that slows down clearing, central operations and branch back offices, and keep your people in charge of the judgement calls." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#bank-enquiry">Talk to us about your operations <Icon name="arrow" /></a><a class="btn btn-ghost" href="/cheque-intelligence/#micr-demo">Try the MICR demo</a></div>
+  </PageHero>
+
+  <section class="section"><div class="container"><Countdown /></div></section>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Problems we solve</p><h2>Where operations teams lose time.</h2></div>
+      <div class="section-head"><p class="eyebrow">Where we help</p><h2><span class="grad-text">Four areas of the back office.</span></h2></div>
       <div class="grid grid-4">
-        <div class="card"><h3>Codeline errors</h3><p>Cheque data errors caught before submission, not after rejection.</p></div>
-        <div class="card"><h3>Manual keying</h3><p>Data typed from scanned forms by hand, with no second check.</p></div>
-        <div class="card"><h3>Untracked exceptions</h3><p>Exception queues with no record of who decided what.</p></div>
-        <div class="card"><h3>Hand-built reports</h3><p>Daily MIS assembled from spreadsheets at the end of the day.</p></div>
+        {areas.map(([ic, t, d, href, st]) => <a class="card spot" href={href} style="text-decoration:none"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p><span class="card-link">Learn more</span></a>)}
       </div>
     </div>
   </section>
-  <section class="section alt">
+
+  <section class="section dark">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">How we work</p><h2>From first call to rollout.</h2></div>
-      <ol class="steps" style="grid-template-columns:repeat(4,1fr)">
-        <li><span class="tag">1</span><h3>Discovery</h3><p>A call with your operations lead to map the problem.</p></li>
-        <li><span class="tag">2</span><h3>Proposal</h3><p>A scoped, fixed-fee proposal with success criteria.</p></li>
-        <li><span class="tag">3</span><h3>Pilot</h3><p>Run on your premises, on your data, measured together.</p></li>
-        <li><span class="tag">4</span><h3>Rollout</h3><p>Deployment, training and ongoing support.</p></li>
-      </ol>
-      <p style="margin-top:40px"><a class="card-link" href="/cheque-intelligence/">Cheque Intelligence →</a> &nbsp; <a class="card-link" href="/document-automation/">Document Automation →</a></p>
+      <div class="section-head"><p class="eyebrow">Workflow</p><h2><span class="grad-text">Confident items flow. Doubtful ones reach a person.</span></h2><p class="lead">The routing pattern behind every banking workflow we automate.</p></div>
+      <FlowDiagram />
     </div>
   </section>
-  <CtaBand title="Tell us where your team loses time." label="Talk to us" href="/contact/" />
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Problems we solve</p><h2>Where operations teams lose time.</h2></div>
+      <div class="grid grid-4">{problems.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+      <div class="section-head" style="margin:80px 0 32px"><p class="eyebrow">How we work</p><h2>From first call to rollout.</h2></div>
+      <ol class="steps">
+        <li><span class="tag">01</span><h3>Discovery</h3><p>A call with your operations lead to map the problem.</p></li>
+        <li><span class="tag">02</span><h3>Proposal</h3><p>A scoped, fixed-fee proposal with success criteria.</p></li>
+        <li class="review"><span class="tag">03</span><h3>Pilot</h3><p>On your premises, on your data, measured together.</p></li>
+        <li><span class="tag">04</span><h3>Rollout</h3><p>Deployment, training and ongoing support.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="bank-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Start a conversation</p><h2>Tell us where your team loses time.</h2><p class="lead">A 30-minute call with the engineer who builds it. No sales script.</p></div>
+      <EnquiryForm path="enterprise" id="bank-form" interest="Banking Automation" />
+    </div>
+  </section>
+  <CtaBand />
 </Base>

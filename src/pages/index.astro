@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
-import HeroCheque from '../components/HeroCheque.astro';
 import MicrDemo from '../components/MicrDemo.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import Countdown from '../components/Countdown.astro';
@@ -43,34 +42,70 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 <Base title="Inkwright Technologies – Engineering Intelligence. Automating What Matters." description={SITE.description + ' MICR cheque intelligence, document processing, agentic AI and private enterprise AI, deployed inside your walls.'} schema={[website]}>
 
   <!-- 2. Hero -->
-  <section class="hero3">
-    <NeuralCanvas streams={7} />
-    <div class="hero-img" aria-hidden="true"></div>
+  <section class="hero3 hero-ed">
+    <canvas class="hx-dots" aria-hidden="true"></canvas>
+    <div class="hx-orb" aria-hidden="true"></div>
+    <div class="hx-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="container">
-      <div class="hero3-inner hero-split">
-        <div class="hero-copy">
-          <div class="pill fade-up" style="--d:.05s"><span class="dot"></span>Enterprise AI for document-heavy, high-stakes operations</div>
-          <h1>
-            <span class="l1">{line1.map((w, i) => <><span class:list={['w', { g: i === 1 }]} style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
-            <span class="l2 g2">{line2.map((w, i) => <><span class="w" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}</span>
-          </h1>
-          <p class="lead fade-up" style="--d:.65s">We build intelligent AI systems, document automation and enterprise software that solve complex business challenges.</p>
-          <div class="btn-row fade-up" style="--d:.8s">
-            <a class="btn btn-primary" href="/request-a-demo/">Request a Demo <Icon name="arrow" /></a>
-            <a class="btn btn-ghost" href="#solutions">Explore Our Solutions</a>
-          </div>
-          <a class="hero-film fade-up" style="--d:.9s" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR product film · 1:09</a>
-          <div class="hero-proof fade-up" style="--d:.95s">
-            <span><i></i>MICR Cheque Intelligence · available now</span>
-            <span><i class="a"></i>On-premises and secure</span>
-            <span><i class="v"></i>Human review built in</span>
-          </div>
+      <div class="hx">
+        <a class="hx-badge fade-up" style="--d:.05s" href="/cheque-intelligence/"><i></i>Available now · MICR Cheque Intelligence</a>
+        <h1 class="hx-h">
+          <span class="hx-l">{['Engineering', 'intelligence.'].map((w, i) => <><span class="hx-w" style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
+          <span class="hx-l">{['Automating'].map((w, i) => <><span class="hx-w" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}<em class="hx-w hx-hi" style="--i:3">what matters.</em></span>
+        </h1>
+        <p class="lead hx-lead fade-up" style="--d:.75s">We build intelligent AI systems, document automation and enterprise software that solve complex business challenges, deployed inside your own network.</p>
+        <div class="btn-row hx-btns fade-up" style="--d:.9s">
+          <a class="btn btn-primary" href="/request-a-demo/">Request a Demo <Icon name="arrow" /></a>
+          <a class="btn btn-ghost" href="#solutions">Explore Our Solutions</a>
         </div>
-        <div class="fade-up" style="--d:.4s"><HeroCheque /></div>
+        <div class="hx-meta fade-up" style="--d:1s">
+          <a class="hero-film" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR product film · 1:09</a>
+          <span><i class="a"></i>On-premises and secure</span>
+          <span><i class="v"></i>Human review built in</span>
+        </div>
       </div>
+      <a class="hx-scroll fade-up" style="--d:1.2s" href="#film" aria-label="Scroll to the product film"><span>Scroll</span><i></i></a>
       <div class="fade-up" style="--d:1.05s"><HeroConsole /></div>
     </div>
   </section>
+
+
+  <script>
+    // Hero particles: warm and cool points slowly orbiting the headline, drifting toward the pointer.
+    const cv = document.querySelector<HTMLCanvasElement>('.hx-dots');
+    if (cv) {
+      const g = cv.getContext('2d')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), mx = 0, my = 0, tx = 0, ty = 0, vis = true;
+      type P = { r: number; a: number; s: number; z: number; tw: number; c: string; sz: number };
+      let ps: P[] = [];
+      const cols = ['255,181,71', '255,181,71', '255,160,40', '255,206,120', '0,212,232', '118,84,237'];
+      const make = () => {
+        const n = Math.round(Math.min(190, (W * H) / 7000));
+        ps = Array.from({ length: n }, () => ({ r: 60 + Math.pow(Math.random(), .7) * Math.max(W, H) * .62, a: Math.random() * Math.PI * 2, s: (Math.random() * .6 + .2) * (Math.random() < .5 ? 1 : -1) * .0009, z: Math.random(), tw: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)], sz: Math.random() * 1.1 + .5 }));
+      };
+      const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); make(); };
+      const draw = (t: number) => {
+        g.clearRect(0, 0, W, H);
+        mx += (tx - mx) * .05; my += (ty - my) * .05;
+        const cx = W / 2, cy = H * .42;
+        for (const p of ps) {
+          if (!reduce) p.a += p.s;
+          const k = .35 + p.z * .65;
+          const x = cx + Math.cos(p.a) * p.r * 1.25 + mx * 26 * k, y = cy + Math.sin(p.a) * p.r * .62 + my * 18 * k;
+          const al = (.25 + .75 * (.5 + .5 * Math.sin(t * .0015 + p.tw))) * k;
+          const rad = p.sz * (1 + p.z);
+          g.beginPath(); g.fillStyle = `rgba(${p.c},${al * .16})`; g.arc(x, y, rad * 3, 0, 7); g.fill();
+          g.beginPath(); g.fillStyle = `rgba(${p.c},${al})`; g.arc(x, y, rad, 0, 7); g.fill();
+        }
+        if (!reduce && vis) requestAnimationFrame(draw);
+      };
+      size(); addEventListener('resize', size);
+      addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+      new IntersectionObserver((e) => { const was = vis; vis = e[0].isIntersecting; if (vis && !was && !reduce) requestAnimationFrame(draw); }).observe(cv);
+      requestAnimationFrame(draw);
+    }
+  </script>
 
   <CineFilm />
 

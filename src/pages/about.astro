@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import { HERO_CHIPS } from '../data/herochips.mjs';
 import Icon from '../components/Icon.astro';
 import FounderCard from '../components/FounderCard.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -15,7 +16,7 @@ const diff = [
 ];
 ---
 <Base title="About Inkwright Technologies – Enterprise AI and intelligent automation" description="Inkwright Technologies is a founder-led enterprise AI and intelligent automation company in Karachi. Our vision, mission, story and the engineering principles behind every system we build." breadcrumb={[{ name: 'About', path: '/about/' }]}>
-  <PageHero eyebrow="About Inkwright" title="We engineer intelligent systems that solve complex business problems." lead="Inkwright Technologies is an enterprise AI and intelligent automation company, founded in Karachi to serve banks, financial institutions and enterprises across Pakistan and the Gulf." />
+  <PageHero chips={HERO_CHIPS['about']} eyebrow="About Inkwright" title="We engineer intelligent systems that solve complex business problems." lead="Inkwright Technologies is an enterprise AI and intelligent automation company, founded in Karachi to serve banks, financial institutions and enterprises across Pakistan and the Gulf." />
 
   <section class="section white">
     <div class="container position-grid">

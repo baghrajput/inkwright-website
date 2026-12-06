@@ -12,6 +12,7 @@ import CtaBand from '../components/CtaBand.astro';
 import ScrollStory from '../components/ScrollStory.astro';
 import Playground from '../components/Playground.astro';
 import FounderCard from '../components/FounderCard.astro';
+import Ticker from '../components/Ticker.astro';
 import { SITE, SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 
@@ -64,6 +65,8 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       <div class="fade-up" style="--d:1.05s"><HeroConsole /></div>
     </div>
   </section>
+
+  <Ticker />
 
   <!-- 3. Positioning -->
   <section class="section white">

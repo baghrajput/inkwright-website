@@ -1,16 +1,20 @@
 ---
 import NeuralCanvas from './NeuralCanvas.astro';
+import HeroStage from './HeroStage.astro';
 import { STATUS } from '../site.config.mjs';
-const { eyebrow, title, lead, status, crumb } = Astro.props;
+const { eyebrow, title, lead, status, crumb, chips, stageLabel } = Astro.props;
 ---
-<section class="page-hero3">
+<section class:list={['page-hero3', { staged: chips }]}>
   <NeuralCanvas density={0.55} streams={4} />
-  <div class="container">
+  <div class:list={['container', { 'ph-split': chips }]}>
+    <div class="ph-text">
     {crumb && <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}{crumb.here && <> / <span aria-current="page">{crumb.here}</span></>}</nav>}
     {status && <span class={`status ${STATUS[status].cls} fade-up`} style="--d:.1s">{STATUS[status].label}</span>}
     {eyebrow && <p class="eyebrow fade-up" style="--d:.12s">{eyebrow}</p>}
     <h1 class="fade-up" style="--d:.2s"><span class="grad-text">{title}</span></h1>
     {lead && <p class="lead fade-up" style="--d:.32s">{lead}</p>}
     <div class="fade-up" style="--d:.44s"><slot /></div>
+    </div>
+    {chips && <HeroStage chips={chips} label={stageLabel} />}
   </div>
 </section>

@@ -1,0 +1,23 @@
+---
+// Floating status stage for page heroes: a pulsing core with glass status chips that
+// arrive one by one at different depths and flip from "working" to their final state.
+// Content is illustrative; each page passes its own chips.
+const { chips = [], label = 'Illustration' } = Astro.props;
+const pos = ['p1', 'p2', 'p3', 'p4'];
+---
+<div class="hst" aria-hidden="true">
+  <div class="hst-frame">
+    <div class="hst-grid"></div>
+    <div class="hst-beam"></div>
+    <div class="hst-core"><i></i><i></i><i></i><span></span></div>
+    <svg class="hst-wires" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 L18 20" /><path d="M50 50 L84 38" /><path d="M50 50 L22 80" /><path d="M50 50 L80 82" /></svg>
+    <span class="hst-tag">{label}</span>
+  </div>
+  {chips.slice(0, 4).map((c, i) => (
+    <div class={`hst-chip ${pos[i]}`} style={`--i:${i}`}>
+      <span class="k">{c.k}</span>
+      <b>{c.t}</b>
+      <span class:list={['st', c.tone || 'ok']}><span class="a">{c.from || 'Processing'}</span><span class="b">{c.s}</span></span>
+    </div>
+  ))}
+</div>

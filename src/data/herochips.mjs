@@ -1,0 +1,12 @@
+// Illustrative status chips shown in page heroes. Synthetic, not live data.
+const c = (k, t, s, tone = 'ok', from = 'Processing') => ({ k, t, s, tone, from });
+export const HERO_CHIPS = {
+  'document-automation': [c('Intake', 'Account opening form · 4 pages', 'Classified'), c('Extraction', '27 fields · confidence scored', 'Extracted'), c('Validation', 'ID number smudged', 'Sent to review', 'rv', 'Checking'), c('Output', 'JSON to your DMS', 'Delivered')],
+  'ai-chatbots-rag': [c('Question', 'Documents for a joint account?', 'Understood'), c('Retrieval', '3 passages · policy manual', 'Found', 'ok', 'Searching'), c('Answer', 'Grounded, with citations', 'Cited', 'ok', 'Drafting'), c('Guardrail', 'No source → says so', 'Declined', 'rv', 'Checking')],
+  'agentic-ai': [c('Trigger', 'New exception in queue', 'Picked up'), c('Tools · read-only', 'Policy and case lookup', 'Evidence ready', 'ok', 'Gathering'), c('Draft', 'Proposed resolution', 'Drafted', 'ok', 'Reasoning'), c('Human approval', 'Operator decides', 'Approval required', 'rv', 'Waiting')],
+  'enterprise-ai': [c('Model', 'Local LLM · your GPU', 'Running', 'ok', 'Loading'), c('PII shield', 'IBAN and ID → tokens', 'Protected', 'ok', 'Scanning'), c('Network', 'No outbound calls', 'Isolated', 'ok', 'Checking'), c('Audit', 'Every prompt logged', 'Recorded', 'ok', 'Writing')],
+  'ai-data-engineering': [c('Pipeline', 'Daily transactions', 'Ingested', 'ok', 'Loading'), c('Model', 'Demand forecast · 30 days', 'Trained', 'ok', 'Training'), c('Drift check', 'Within tolerance', 'Monitored', 'ok', 'Checking'), c('API', 'Forecasts to dashboards', 'Served', 'ok', 'Publishing')],
+  'banking-operations': [c('Clearing', 'Codeline check · batch 42', 'Validated', 'ok', 'Checking'), c('Exceptions', '3 items need a person', 'Queued for review', 'rv', 'Sorting'), c('MIS', 'Daily volumes and turnaround', 'Reported', 'ok', 'Compiling'), c('Audit', 'Who changed what, when', 'Logged', 'ok', 'Writing')],
+  'integrations': [c('Core banking', 'APIs and services', 'Connected', 'ok', 'Connecting'), c('Files', 'Watched folders · SFTP', 'Watching', 'ok', 'Starting'), c('Database', 'SQL Server · PostgreSQL', 'Synced', 'ok', 'Syncing'), c('DMS', 'Archive with audit trail', 'Delivered', 'ok', 'Sending')],
+  'about': [c('Product', 'MICR Cheque Intelligence', 'Available now', 'ok', 'Loading'), c('Practices', 'Six AI practices', 'By project', 'ok', 'Loading'), c('Deployment', 'Inside your network', 'On-premises', 'ok', 'Checking'), c('Markets', 'Pakistan and the Gulf', 'Serving', 'ok', 'Loading')],
+};

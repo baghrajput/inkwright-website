@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import { HERO_CHIPS } from '../data/herochips.mjs';
 import Icon from '../components/Icon.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import PipelineRow from '../components/PipelineRow.astro';
@@ -25,7 +26,7 @@ const guard = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Agentic AI engineering', serviceType: 'AI agent design and development', provider: { '@id': 'https://inkwrighttech.com/#organization' }, areaServed: ['PK', 'AE', 'SA', 'QA', 'OM'], description: 'Design and build of supervised AI agents for enterprise operations, with human approval, least-privilege tools and full tracing.' }];
 ---
 <Base title="Agentic AI engineering services for enterprises – Inkwright" description="Supervised AI agents designed around your workflows: read-only tools, human approval before action, full tracing and private deployment. An engineering service, built per engagement." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Agentic AI', path: '/agentic-ai/' }]}>
-  <PageHero status="service" eyebrow="Agentic AI" title="AI agents that do the legwork, and ask before they act." lead="We design and build supervised AI agents around your real workflows. They gather evidence, draft decisions and wait for a person to approve. Every step is traced." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+  <PageHero chips={HERO_CHIPS['agentic-ai']} status="service" eyebrow="Agentic AI" title="AI agents that do the legwork, and ask before they act." lead="We design and build supervised AI agents around your real workflows. They gather evidence, draft decisions and wait for a person to approve. Every step is traced." crumb={{ label: 'Solutions', href: '/solutions/' }}>
     <div class="btn-row"><a class="btn btn-primary" href="#agentic-enquiry">Discuss an agent project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#how">See the design pattern</a></div>
   </PageHero>
 

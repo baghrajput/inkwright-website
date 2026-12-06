@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import { HERO_CHIPS } from '../data/herochips.mjs';
 import Icon from '../components/Icon.astro';
 import PiiShield from '../components/PiiShield.astro';
 import PipelineRow from '../components/PipelineRow.astro';
@@ -16,7 +17,7 @@ const offers = [
 ];
 ---
 <Base title="Private and enterprise AI: local LLMs on your infrastructure – Inkwright" description="Local LLM deployments, private AI infrastructure and secure internal AI applications, with PII protected at the model boundary. Delivered as pilot projects." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Private & Enterprise AI', path: '/enterprise-ai/' }]}>
-  <PageHero status="pilot" eyebrow="Private & Enterprise AI" title="Modern AI, on infrastructure you control." lead="Local language models, private AI infrastructure and secure internal applications for organisations whose data cannot go to a public AI service." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+  <PageHero chips={HERO_CHIPS['enterprise-ai']} status="pilot" eyebrow="Private & Enterprise AI" title="Modern AI, on infrastructure you control." lead="Local language models, private AI infrastructure and secure internal applications for organisations whose data cannot go to a public AI service." crumb={{ label: 'Solutions', href: '/solutions/' }}>
     <div class="btn-row"><a class="btn btn-primary" href="#eai-enquiry">Discuss a pilot project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#pii">See PII protection</a></div>
   </PageHero>
 

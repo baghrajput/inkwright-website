@@ -24,7 +24,7 @@ const cases = [
 ];
 const schema = [{ '@context': 'https://schema.org', '@type': 'Person', name: SITE.founderName, jobTitle: 'Founder and AI Engineer', worksFor: { '@id': `${SITE.url}/#organization` }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institute of Business Administration (IBA), Karachi' }, image: `${SITE.url}/media/dileep-singh.jpg`, sameAs: [SITE.linkedin], knowsAbout: ['Artificial intelligence', 'Machine learning', 'Generative AI', 'Retrieval-augmented generation', 'Computer vision', 'OCR', 'Banking automation'] }];
 ---
-<Base title="Dileep Singh, Founder – Inkwright Technologies" description="Dileep Singh is an AI and machine learning engineer and the founder of Inkwright Technologies. He has shipped 20+ production AI systems in banking, across generative AI, RAG, voice agents, computer vision and machine learning." ogType="profile" schema={schema} breadcrumb={[{ name: 'Founder', path: '/founder/' }]}>
+<Base title="Dileep Singh, Founder – Inkwright Technologies" description="Dileep Singh is an AI engineer specialising in agentic AI and LLM systems, and the founder of Inkwright Technologies. Building data and AI systems since 2022, Dileep has shipped 20+ production AI systems in banking: AI agents, RAG, voice AI, computer vision and machine learning." ogType="profile" schema={schema} breadcrumb={[{ name: 'Founder', path: '/founder/' }]}>
   <section class="page-hero3">
     <NeuralCanvas density={0.55} streams={4} />
     <div class="container fhero">
@@ -32,13 +32,19 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Person', name: SIT
         <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about/">Company</a></nav>
         <p class="eyebrow fade-up" style="--d:.1s">Founder</p>
         <h1 class="fade-up" style="--d:.18s"><span class="grad-text">Dileep Singh</span></h1>
-        <p class="lead fade-up" style="--d:.28s;font-size:1.3rem;color:#fff">AI and machine learning engineer. Founder of Inkwright Technologies.</p>
-        <p class="lead fade-up" style="--d:.36s">Dileep builds AI systems that have to work under real constraints: on-premises inference, customer data that must never leak, core-banking integrations and operations teams who need answers they can trust.</p>
+        <p class="lead fade-up" style="--d:.28s;font-size:1.3rem;color:#fff">AI engineer · Agentic AI and LLM systems · Founder of Inkwright Technologies</p>
+        <p class="lead fade-up" style="--d:.36s">Dileep designs AI agents that take real actions inside regulated systems, and the guardrails that make them safe to run. Building data and AI systems since 2022, across trade, fintech and one of Pakistan's largest commercial banks, Dileep has shipped more than 20 production AI systems, including a voice banking agent that carries out live transactions through LLM function calling.</p>
         <div class="btn-row fade-up" style="--d:.46s"><a class="btn btn-primary" href="/contact/">Talk to Dileep <Icon name="arrow" /></a><a class="btn btn-ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a></div>
       </div>
       <div class="fc-photo fade-up" style="--d:.3s">
         <picture><source srcset="/media/dileep-singh.webp" type="image/webp" /><img src="/media/dileep-singh.jpg" width="640" height="800" alt="Portrait of Dileep Singh" fetchpriority="high" /></picture>
         <span class="fc-badge"><Icon name="spark" />Founder · Karachi</span>
+        <div class="fchips" aria-hidden="true">
+          <div class="hst-chip p1" style="--i:0"><span class="k">Agentic AI</span><b>Voice banking agent · live transactions</b><span class="st ok"><span class="a">Loading</span><span class="b">Shipped</span></span></div>
+          <div class="hst-chip p2" style="--i:1"><span class="k">RAG</span><b>500+ documents · grounded answers</b><span class="st ok"><span class="a">Loading</span><span class="b">Shipped</span></span></div>
+          <div class="hst-chip p3" style="--i:2"><span class="k">Privacy</span><b>PII tokenised before any LLM</b><span class="st ok"><span class="a">Loading</span><span class="b">Designed</span></span></div>
+          <div class="hst-chip p4" style="--i:3"><span class="k">Computer vision</span><b>KYC face match · 20 min → under 2 s</b><span class="st ok"><span class="a">Loading</span><span class="b">Shipped</span></span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -47,16 +53,16 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Person', name: SIT
     <div class="container position-grid">
       <div>
         <p class="eyebrow reveal">Professional introduction</p>
-        <p class="statement reveal">Production AI, not prototypes. <span class="mute">Over two years at the head office of one of Pakistan's largest commercial banks, Dileep shipped more than 20 live systems spanning generative AI and RAG, LLM voice agents, predictive models, computer vision and intelligent automation.</span></p>
+        <p class="statement reveal">Agents that act, safely. <span class="mute">At the head office of one of Pakistan's largest commercial banks, Dileep shipped more than 20 live systems: AI agents that call real banking services, RAG assistants, predictive models, computer vision and intelligent automation, used every day by real customers and staff.</span></p>
       </div>
       <div class="reveal">
-        <p class="lead" style="margin:0">He owns systems end to end: problem framing, model selection, core-banking integration, privacy design, deployment and latency budgets. Inkwright brings that engineering discipline to banks, financial institutions and enterprises across Pakistan and the Gulf.</p>
+        <p class="lead" style="margin:0">Dileep owns systems end to end: problem framing, model selection, agent and tool design, core-banking integration, privacy architecture, deployment and latency budgets. Inkwright brings that engineering discipline to banks, financial institutions and enterprises across Pakistan and the Gulf.</p>
       </div>
     </div>
     <div class="container">
       <div class="fc-stats" style="margin-top:56px">
-        <div><b>20+</b><span>production AI systems shipped in banking</span></div>
-        <div><b>2+ years</b><span>building AI inside a regulated bank</span></div>
+        <div><b>20+</b><span>production AI systems shipped, including AI agents</span></div>
+        <div><b>Since 2022</b><span>building data and AI systems, across 3 organisations</span></div>
         <div><b>BSc CS</b><span>IBA University, Karachi, 2020 to 2024</span></div>
       </div>
     </div>

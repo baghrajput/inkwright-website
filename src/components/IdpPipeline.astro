@@ -1,0 +1,24 @@
+---
+// Vertical AI processing pipeline for documents. Steps light up in sequence when in view.
+import Icon from './Icon.astro';
+const steps = [
+  ['doc', 'Document capture', 'Ingestion from scanners, folders, email and APIs'],
+  ['search', 'OCR and extraction', 'Printed and handwritten text recognised'],
+  ['layers', 'Classification', 'Document type identified: form, invoice, ID'],
+  ['route', 'Field extraction', 'Key fields located, each with a confidence score'],
+  ['check', 'Validation', 'Formats, cross-field rules and master data checks'],
+  ['database', 'Structuring', 'Clean JSON or tables for your systems'],
+];
+---
+<div class="ipp" data-inview>
+  <div class="ipp-head"><span><Icon name="cpu" /></span>AI processing pipeline</div>
+  <ol>
+    {steps.map(([ic, t, d], i) => (
+      <li style={`--i:${i}`}>
+        <span class="ipp-ic"><Icon name={ic} /></span>
+        <div><b>{t}</b><small>{d}</small></div>
+        <i class="ipp-spark" aria-hidden="true"><Icon name="spark" /></i>
+      </li>
+    ))}
+  </ol>
+</div>

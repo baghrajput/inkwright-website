@@ -1,0 +1,37 @@
+---
+// Animated five-stage architecture with a deployment layer underneath.
+import Icon from './Icon.astro';
+const { title = 'End-to-end cheque intelligence', sub = 'The pipeline behind MICR Cheque Intelligence, and the base it runs on.' } = Astro.props;
+const stages = [
+  ['doc', 'Input', 'TIFF / image / multi-DPI'],
+  ['cpu', 'AI processing', 'OCR + MICR extraction'],
+  ['shield', 'Validation', 'Business rules + cross-checks'],
+  ['user', 'Human review', 'Review-required cases'],
+  ['check', 'Output', 'Validated data + audit trail'],
+];
+const base = [
+  ['server', 'On-premises deployment', 'where supported'],
+  ['plug', 'Enterprise integrations', 'files, databases, APIs'],
+  ['layers', 'Scalable processing', 'queues and parallel workers'],
+  ['audit', 'Auditability', 'every action recorded'],
+];
+---
+<div class="af" data-inview>
+  <div class="af-head"><span class="af-mark"><Icon name="spark" /></span><div><b>{title}</b><small>{sub}</small></div></div>
+  <ol class="af-row">
+    {stages.map(([ic, t, d], i) => (
+      <>
+        <li class="af-node" style={`--i:${i}`}>
+          <span class="af-ic"><Icon name={ic} /></span>
+          <b><em>{i + 1}.</em> {t}</b>
+          <small>{d}</small>
+        </li>
+        {i < stages.length - 1 && <li class="af-link" aria-hidden="true" style={`--i:${i}`}><i></i></li>}
+      </>
+    ))}
+  </ol>
+  <div class="af-drop" aria-hidden="true"><i></i></div>
+  <div class="af-base">
+    {base.map(([ic, t, d], i) => <div class="af-b" style={`--i:${i}`}><Icon name={ic} /><div><b>{t}</b><small>{d}</small></div></div>)}
+  </div>
+</div>

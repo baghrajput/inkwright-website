@@ -3,14 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 const colors = [
-  ['Midnight', '#050D18', 'Primary background', '#050D18'],
-  ['Ink', '#0B1F33', 'Text on light, deep panels', '#0B1F33'],
-  ['Signal Teal', '#2EE6C1', 'Intelligence, primary accent', '#2EE6C1'],
-  ['Data Cyan', '#4CC9F0', 'Secondary accent, gradients', '#4CC9F0'],
-  ['Inkwright Teal', '#12A88A', 'Buttons and links on light', '#12A88A'],
-  ['Review Amber', '#F2B01E', 'Human review and the node only', '#F2B01E'],
-  ['Paper', '#F6F5F1', 'Light sections', '#F6F5F1'],
-  ['Slate', '#4A5866', 'Secondary text on light', '#4A5866'],
+  ['Midnight', '#050B18', 'Primary background', '#050B18'],
+  ['Dark Navy', '#0B1730', 'Deep panels, text on light', '#0B1730'],
+  ['Electric Blue', '#087BFA', 'Primary action, links, the mark', '#087BFA'],
+  ['Cyan', '#00D4E8', 'Signals, data, highlights', '#00D4E8'],
+  ['Violet', '#7654ED', 'Ambient light, gradients', '#7654ED'],
+  ['Card Surface', '#17243A', 'Cards on dark', '#17243A'],
+  ['Snow', '#F4F7FC', 'Light sections, text on dark', '#F4F7FC'],
+  ['Muted', '#A7B4C8', 'Secondary text on dark', '#A7B4C8'],
+  ['Review Amber', '#F2B01E', 'Human review and the logo node only', '#F2B01E'],
 ];
 const files = [
   ['Horizontal logo, dark background', 'inkwright-technologies-horizontal-on-dark', 'dk'],
@@ -22,7 +23,7 @@ const files = [
 ];
 ---
 <Base title="Brand guidelines – Inkwright Technologies" description="The Inkwright Technologies logo, symbol, colour palette, typography and usage rules, with downloadable SVG and PNG files." breadcrumb={[{ name: 'Brand', path: '/brand/' }]}>
-  <PageHero eyebrow="Brand" title="The Inkwright identity." lead="Logo, symbol, colours and typography, with files for partners, press and events." />
+  <PageHero bg="fibre" eyebrow="Brand" title="The Inkwright identity." lead="Logo, symbol, colours and typography, with files for partners, press and events." />
 
   <section class="section white">
     <div class="container split">
@@ -31,7 +32,7 @@ const files = [
         <h2>A pen nib with a live node.</h2>
         <p class="lead">The nib stands for ink: documents, cheques, the written record of business. Its breather hole is an amber node, the moment information becomes intelligence, and its slit is the signal path that carries it. Precise, engineered and unique to the Inkwright name.</p>
         <ul class="check-list" style="margin-top:18px">
-          <li>Teal-to-cyan gradient: intelligence and data</li>
+          <li>Cyan to electric blue to violet: data becoming intelligence</li>
           <li>Amber node: the single point of human attention</li>
           <li>Two marks at the shoulder: connected systems</li>
         </ul>
@@ -56,7 +57,7 @@ const files = [
 
   <section class="section white">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Colour</p><h2>A dark, precise palette with one warm signal.</h2><p class="lead">Use amber sparingly: it marks the logo node and moments that need a person's attention.</p></div>
+      <div class="section-head"><p class="eyebrow">Colour</p><h2>Midnight, electric blue, cyan and violet.</h2><p class="lead">Use amber sparingly: it marks the logo node and moments that need a person's attention.</p></div>
       <div class="swatches">
         {colors.map(([n, hex, use, c]) => <div class="sw"><i style={`background:${c}`}></i><div><b>{n}</b><code>{hex}</code><br /><span class="small">{use}</span></div></div>)}
       </div>
@@ -67,11 +68,11 @@ const files = [
     <div class="container">
       <div class="section-head"><p class="eyebrow">Typography</p><h2>Three typefaces, three jobs.</h2></div>
       <div class="type-spec">
-        <div><span>Inter Tight · 600 to 700</span><p style="font:700 2.4rem/1.05 var(--font-head);letter-spacing:-0.04em;margin:0">Headlines and the wordmark</p></div>
+        <div><span>Manrope · 700 to 800</span><p style="font:700 2.4rem/1.05 var(--font-head);letter-spacing:-0.04em;margin:0">Headlines and the wordmark</p></div>
         <div><span>Inter · 400 to 600</span><p style="font:400 1.15rem/1.6 var(--font-body);margin:0">Body text, interface labels and long-form reading. Clear at every size.</p></div>
         <div><span>IBM Plex Mono · 500 to 600</span><p style="font:600 13px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--teal-dark)">System labels · status · data</p></div>
       </div>
-      <p class="small" style="margin-top:16px">All three are free, open-licence Google Fonts.</p>
+      <p class="small" style="margin-top:16px">All three are free, open-licence Google Fonts: Manrope, Inter and IBM Plex Mono.</p>
     </div>
   </section>
 

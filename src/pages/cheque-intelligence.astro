@@ -7,6 +7,7 @@ import MicrDemo from '../components/MicrDemo.astro';
 import ProductFilm from '../components/ProductFilm.astro';
 import Workflow6 from '../components/Workflow6.astro';
 import Architecture from '../components/Architecture.astro';
+import ArchFlow from '../components/ArchFlow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { SITE } from '../site.config.mjs';
@@ -23,7 +24,7 @@ const caps = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Inkwright MICR Cheque Intelligence', applicationCategory: 'BusinessApplication', operatingSystem: 'On-premises server (Linux or Windows)', description: 'MICR line extraction, validation and human review for cheque images, deployed on-premises for banks preparing for image-based clearing.', publisher: { '@id': `${SITE.url}/#organization` } }];
 ---
 <Base title="MICR cheque OCR and validation software for banks – Inkwright" description="Read the MICR line, instrument number and SBP bank code from cheque TIFF images, validate them and route exceptions for human review. On-premises, built for PECS image clearing." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'MICR Cheque Intelligence', path: '/cheque-intelligence/' }]}>
-  <section class="hero dark" style="background:radial-gradient(120% 90% at 70% 0%, #0B1E33 0%, #050D18 60%)">
+  <section class="hero dark" style="background:radial-gradient(120% 90% at 70% 0%, #0B1E33 0%, #050B18 60%)">
     <NeuralCanvas density={0.6} streams={5} />
     <div class="container hero-grid">
       <div>
@@ -102,7 +103,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
   <section class="section dark">
     <div class="container">
       <div class="section-head"><p class="eyebrow">Architecture</p><h2><span class="grad-text">Everything runs inside your network.</span></h2></div>
-      <Architecture />
+      <ArchFlow />
       <div class="grid grid-3" style="margin-top:48px">
         <div class="card"><span class="ic"><Icon name="server" /></span><h3>Where it runs</h3><ul class="check-list"><li>On-premises virtual machine</li><li>Your private cloud</li><li>Air-gapped environments</li></ul><p class="small" style="margin-top:12px">No public SaaS for live cheque data.</p></div>
         <div class="card"><span class="ic"><Icon name="plug" /></span><h3>How it connects</h3><ul class="check-list"><li>Folder drop</li><li>Database tables</li><li>REST API</li><li>Custom connectors</li></ul></div>

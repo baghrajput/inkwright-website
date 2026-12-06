@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
+import HeroCheque from '../components/HeroCheque.astro';
 import MicrDemo from '../components/MicrDemo.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import Countdown from '../components/Countdown.astro';
 import Architecture from '../components/Architecture.astro';
+import ArchFlow from '../components/ArchFlow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ScrollStory from '../components/ScrollStory.astro';
 import Playground from '../components/Playground.astro';
@@ -43,24 +45,28 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   <!-- 2. Hero -->
   <section class="hero3">
     <NeuralCanvas streams={7} />
+    <div class="hero-img" aria-hidden="true"></div>
     <div class="container">
-      <div class="hero3-inner">
-        <div class="pill fade-up" style="--d:.05s"><span class="dot"></span>Enterprise AI for document-heavy, high-stakes operations</div>
-        <h1>
-          <span class="l1">{line1.map((w, i) => <><span class:list={['w', { g: i === 1 }]} style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
-          <span class="l2">{line2.map((w, i) => <><span class:list={['w', { g: i === 2 }]} style={`--i:${i + 2}`}>{w}</span>{' '}</>)}</span>
-        </h1>
-        <p class="lead fade-up" style="--d:.65s">Inkwright Technologies builds intelligent enterprise solutions that transform complex workflows into faster, smarter and more reliable operations.</p>
-        <div class="btn-row fade-up" style="--d:.8s">
-          <a class="btn btn-primary" href="#solutions">Explore Our Solutions <Icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR film</a>
+      <div class="hero3-inner hero-split">
+        <div class="hero-copy">
+          <div class="pill fade-up" style="--d:.05s"><span class="dot"></span>Enterprise AI for document-heavy, high-stakes operations</div>
+          <h1>
+            <span class="l1">{line1.map((w, i) => <><span class:list={['w', { g: i === 1 }]} style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
+            <span class="l2 g2">{line2.map((w, i) => <><span class="w" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}</span>
+          </h1>
+          <p class="lead fade-up" style="--d:.65s">We build intelligent AI systems, document automation and enterprise software that solve complex business challenges.</p>
+          <div class="btn-row fade-up" style="--d:.8s">
+            <a class="btn btn-primary" href="/request-a-demo/">Request a Demo <Icon name="arrow" /></a>
+            <a class="btn btn-ghost" href="#solutions">Explore Our Solutions</a>
+          </div>
+          <a class="hero-film fade-up" style="--d:.9s" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR product film · 1:09</a>
+          <div class="hero-proof fade-up" style="--d:.95s">
+            <span><i></i>MICR Cheque Intelligence · available now</span>
+            <span><i class="a"></i>On-premises and secure</span>
+            <span><i class="v"></i>Human review built in</span>
+          </div>
         </div>
-        <div class="hero-proof fade-up" style="--d:.95s">
-          <span><i></i>MICR Cheque Intelligence · available now</span>
-          <span><i class="c"></i>Document AI · by project</span>
-          <span><i class="v"></i>Agentic AI · engineering service</span>
-          <span><i class="a"></i>Runs on your infrastructure</span>
-        </div>
+        <div class="fade-up" style="--d:.4s"><HeroCheque /></div>
       </div>
       <div class="fade-up" style="--d:1.05s"><HeroConsole /></div>
     </div>
@@ -155,6 +161,17 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
+  <!-- Image band -->
+  <section class="img-band" data-tilt aria-labelledby="band-h">
+    <div class="img-band-bg" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow">Built for regulated institutions</p>
+      <h2 id="band-h">Your documents.<br />Your data centre.<br /><span class="grad-text">Your rules.</span></h2>
+      <p class="lead">Inkwright systems install inside your network, keep sensitive values away from any outside model and record every decision for audit.</p>
+      <a class="btn btn-ghost" href="/security/">Security &amp; Deployment <Icon name="arrow" /></a>
+    </div>
+  </section>
+
   <!-- 9. MICR showcase -->
   <section class="section dark deep" id="micr-demo">
     <span class="hairline"></span>
@@ -221,7 +238,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
         <h2><span class="grad-text">Your servers. Your data. Your rules.</span></h2>
         <p class="lead">Inkwright installs inside your data centre or private cloud with no internet dependency. Images and documents never leave your network.</p>
       </div>
-      <Architecture />
+      <ArchFlow />
       <div class="grid grid-4" style="margin-top:48px">
         <div class="card spot"><span class="ic"><Icon name="server" /></span><h3>On-premises</h3><p>Virtual machine, private cloud or air-gapped.</p></div>
         <div class="card spot"><span class="ic"><Icon name="lock" /></span><h3>Role-based access</h3><p>Operators, supervisors and admins see only what they should.</p></div>

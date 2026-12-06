@@ -1,0 +1,87 @@
+---
+// Simulated document review dashboard on a synthetic specimen invoice.
+import Icon from './Icon.astro';
+const fields = [
+  ['doc', 'Invoice number', 'INV-SPEC-0427', '0.99', 'inv'],
+  ['clock', 'Invoice date', '06-12-2026', '0.98', 'date'],
+  ['clock', 'Due date', '05-01-2027', '0.97', 'due'],
+  ['building', 'Vendor', 'Specimen Trading Co.', '0.97', 'vendor'],
+  ['user', 'Bill to', 'Sample Buyer (Pvt) Ltd', '0.96', 'bill'],
+  ['layers', 'Line items', '4 items', '0.95', 'lines'],
+  ['chart', 'Subtotal', 'PKR 412,500', '0.98', 'sub'],
+  ['gauge', 'Total due', 'PKR 421,500', '0.99', 'total'],
+];
+const lines = [['Document scanning setup', '1', '150,000'], ['Extraction model configuration', '1', '120,000'], ['Review screen and training', '1', '90,000'], ['Support, 3 months', '1', '52,500']];
+---
+<div class="drv" data-inview data-drv>
+  <div class="drv-top">
+    <span class="drv-crumb">Document intelligence <em>›</em> Invoices <em>›</em> <b>Review</b></span>
+    <span class="drv-sim">Simulation · synthetic specimen invoice</span>
+  </div>
+  <div class="drv-tabs" aria-hidden="true"><span class="on">Extracted data</span><span>Source document</span><span>Audit trail</span></div>
+  <div class="drv-grid">
+    <div class="drv-doc" aria-label="Synthetic specimen invoice" role="img">
+      <div class="inv">
+        <div class="inv-h"><b><i></i>SPECIMEN TRADING CO.</b><span>INVOICE</span></div>
+        <div class="inv-meta">
+          <div><small>From</small>Specimen Trading Co.<br />Plot 0, Sample Road<br />Karachi</div>
+          <div class="r"><p data-hl="inv"><small>Invoice no.</small>INV-SPEC-0427</p><p data-hl="date"><small>Date</small>06-12-2026</p><p data-hl="due"><small>Due</small>05-01-2027</p></div>
+        </div>
+        <div class="inv-bill" data-hl="bill"><small>Bill to</small>Sample Buyer (Pvt) Ltd · Accounts Payable</div>
+        <table data-hl="lines"><thead><tr><th>Description</th><th>Qty</th><th>PKR</th></tr></thead><tbody>{lines.map(([d, q, a]) => <tr><td>{d}</td><td>{q}</td><td>{a}</td></tr>)}</tbody></table>
+        <div class="inv-tot"><p data-hl="sub"><span>Subtotal</span><b>412,500</b></p><p class="due" data-hl="total"><span>Total due</span><b>PKR 421,500</b></p></div>
+        <div class="inv-wm">SPECIMEN</div>
+      </div>
+    </div>
+    <div class="drv-fields">
+      <div class="drv-h"><b>Extracted data</b><span>{fields.length} fields</span></div>
+      <ul>
+        {fields.map(([ic, k, v, c, id], i) => (
+          <li style={`--i:${i}`} data-f={id} tabindex="0" class:list={[{ flag: id === 'total' }]}>
+            <Icon name={ic} /><span>{k}</span><b>{v}</b><em>{c}</em><i>{id === 'total' ? '!' : '✓'}</i>
+          </li>
+        ))}
+      </ul>
+      <div class="drv-anom"><span class="t">Anomaly detection <i>1 flag</i></span><p><b>Total due</b> PKR 421,500 does not match the line items (PKR 412,500).</p></div>
+    </div>
+    <div class="drv-side">
+      <div class="drv-card">
+        <b class="drv-st">Validation checks</b>
+        <div class="drv-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" /><circle class="v" cx="18" cy="18" r="15.5" /></svg><span><b>8/9</b><small>passed</small></span></div>
+        <ul class="drv-leg"><li><i class="ok"></i>Passed <b>8</b></li><li><i class="wn"></i>Warnings <b>0</b></li><li><i class="bd"></i>Failed <b>1</b></li></ul>
+      </div>
+      <div class="drv-card">
+        <b class="drv-st">Activity timeline</b>
+        <ol class="drv-tl">
+          <li style="--i:0"><b>Document received</b><small>10:41:58 · watched folder</small></li>
+          <li style="--i:1"><b>Data extracted</b><small>10:42:03 · 8 fields</small></li>
+          <li style="--i:2"><b>Validation checks</b><small>8 passed, 1 failed</small></li>
+          <li style="--i:3" class="bad"><b>Anomaly detected</b><small>Total vs line items</small></li>
+          <li style="--i:4" class="rv"><b>Sent to review</b><small>Accounts payable queue</small></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="drv-foot">
+    <div class="drv-note"><b>Review required</b><small>One field needs a person. Everything else is ready.</small></div>
+    <div class="drv-actions">
+      <button type="button" class="btn btn-ghost drv-rv">Send to review</button>
+      <button type="button" class="btn btn-primary drv-ok">Approve and export</button>
+    </div>
+    <p class="drv-toast" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-drv]').forEach((root) => {
+    const toast = root.querySelector('.drv-toast');
+    const say = (t) => { toast.textContent = t; toast.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.toggle('show', false), 3200); };
+    root.querySelector('.drv-rv').addEventListener('click', () => say('Simulated: sent to the accounts payable review queue with the total highlighted.'));
+    root.querySelector('.drv-ok').addEventListener('click', () => say('Simulated: blocked. The flagged total must be reviewed before export.'));
+    const hl = (id, on) => root.querySelectorAll(`[data-hl="${id}"]`).forEach((el) => el.classList.toggle('hl', on));
+    root.querySelectorAll('.drv-fields li').forEach((li) => {
+      const id = li.dataset.f;
+      ['mouseenter', 'focus'].forEach((ev) => li.addEventListener(ev, () => hl(id, true)));
+      ['mouseleave', 'blur'].forEach((ev) => li.addEventListener(ev, () => hl(id, false)));
+    });
+  });
+</script>

@@ -2,9 +2,10 @@
 import NeuralCanvas from './NeuralCanvas.astro';
 import HeroStage from './HeroStage.astro';
 import { STATUS } from '../site.config.mjs';
-const { eyebrow, title, lead, status, crumb, chips, stageLabel } = Astro.props;
+const { eyebrow, title, lead, status, crumb, chips, stageLabel, bg = 'secure' } = Astro.props;
 ---
 <section class:list={['page-hero3', { staged: chips }]}>
+  {bg && <div class={`ph-img ph-${bg}`} aria-hidden="true"></div>}
   <NeuralCanvas density={0.55} streams={4} />
   <div class:list={['container', { 'ph-split': chips }]}>
     <div class="ph-text">

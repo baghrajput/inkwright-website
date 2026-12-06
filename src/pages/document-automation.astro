@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import IdpPipeline from '../components/IdpPipeline.astro';
+import DocReview from '../components/DocReview.astro';
 import { HERO_CHIPS } from '../data/herochips.mjs';
 import Icon from '../components/Icon.astro';
 import IdpVisual from '../components/IdpVisual.astro';
@@ -18,7 +20,7 @@ const uses = [
 const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Intelligent Document Processing', serviceType: 'Document data extraction and validation', provider: { '@id': 'https://inkwrighttech.com/#organization' }, description: 'OCR and AI extraction of forms, KYC, invoices and trade documents into validated, structured data with human review. Delivered by project, on-premises or in a private cloud.' }];
 ---
 <Base title="OCR and intelligent document processing (IDP) – Inkwright" description="Turn forms, KYC documents, invoices and trade paperwork into checked, structured data, with confidence on every field and human review built in. On-premises or private cloud." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'OCR & Intelligent Document Processing', path: '/document-automation/' }]}>
-  <PageHero chips={HERO_CHIPS['document-automation']} status="project" eyebrow="OCR & Intelligent Document Processing" title="Forms and scans in. Checked, structured data out." lead="OCR and AI extraction for financial services and document-heavy businesses, with confidence on every field and a review step your staff control." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+  <PageHero bg="secure" chips={HERO_CHIPS['document-automation']} status="project" eyebrow="OCR & Intelligent Document Processing" title="Forms and scans in. Checked, structured data out." lead="OCR and AI extraction for financial services and document-heavy businesses, with confidence on every field and a review step your staff control." crumb={{ label: 'Solutions', href: '/solutions/' }}>
     <div class="btn-row"><a class="btn btn-primary" href="#idp-enquiry">Discuss a document project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#idp-flow">See how it works</a></div>
   </PageHero>
 
@@ -39,9 +41,22 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'I
   </section>
 
   <section class="section dark" id="idp-flow">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2><span class="grad-text">Six stages from paper to structured data.</span></h2>
+        <p class="lead">Every document moves through the same pipeline. Each field carries a confidence score, and anything the system is unsure of goes to a person instead of being guessed.</p>
+        <ul class="check-list" style="margin-top:20px"><li>Scanners, watched folders, email and APIs</li><li>Printed and handwritten text, tables and checkboxes</li><li>Output as JSON or straight into your systems</li></ul>
+      </div>
+      <IdpPipeline />
+    </div>
+  </section>
+
+  <section class="section dark deep blueprint" id="idp-review">
+    <span class="hairline"></span>
     <div class="container">
-      <div class="section-head center"><p class="eyebrow">Workflow</p><h2><span class="grad-text">The six-step pipeline, applied to documents.</span></h2></div>
-      <div class="reveal"><Workflow6 id="wf-idp" /></div>
+      <div class="section-head"><p class="eyebrow">Review dashboard · simulation</p><h2><span class="grad-text">See what your reviewers would see.</span></h2><p class="lead">A specimen invoice after extraction. Hover a field to see where it came from. One total does not add up, so the invoice is held for a person instead of being exported.</p></div>
+      <DocReview />
     </div>
   </section>
 

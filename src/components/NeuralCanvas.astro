@@ -21,7 +21,7 @@ const { density = 1, streams = 0, className = '' } = Astro.props;
     const laneY = (L, x, t) => L.y + Math.sin(x * L.k + L.ph + t * L.w) * L.a + Math.sin(x * L.k * 2.3 + L.ph) * L.a * 0.25;
     const mouse = { x: -9999, y: -9999 };
     const LINK = 140;
-    const colors = { teal: '46,230,193', cyan: '76,201,240', amber: '242,176,30' };
+    const colors = { teal: '0,212,232', cyan: '118,84,237', amber: '157,135,255' };
 
     function resize() {
       const r = canvas.getBoundingClientRect();

@@ -51,26 +51,33 @@ const s = samples.A;
     </div>
 
     <div class="demo-right" aria-live="polite">
+      <ol class="drail" aria-hidden="true">
+        {['TIFF upload', 'Image processing', 'MICR line', 'Instrument no.', 'SBP bank code', 'Validation', 'Human review', 'Output'].map((t, i) => <li data-r={i}><i>{i + 1}</i><span>{t}</span></li>)}
+      </ol>
       <ol class="dsteps">
-        <li class="ds" data-step="1"><span class="ds-dot"></span><div><b>Upload received</b><p><span data-k="file">{s.file}</span> queued in a simulated batch.</p></div></li>
-        <li class="ds" data-step="2"><span class="ds-dot"></span><div><b>MICR line extracted</b><p class="ds-code" data-k="codeline">{`${s.ins} ${s.bank}${s.branch} ${s.acct} ${s.tx}`}</p></div></li>
-        <li class="ds" data-step="3"><span class="ds-dot"></span><div><b>Fields parsed</b>
+        <li class="ds" data-step="1"><span class="ds-dot"></span><div><b>TIFF upload received</b><p><span data-k="file">{s.file}</span> queued in a simulated batch.</p></div></li>
+        <li class="ds" data-step="2"><span class="ds-dot"></span><div><b>Image processing</b><p>Orientation, contrast and resolution checked so the codeline can be read (simulated).</p></div></li>
+        <li class="ds" data-step="3"><span class="ds-dot"></span><div><b>MICR line detected</b><p class="ds-code" data-k="codeline">{`${s.ins} ${s.bank}${s.branch} ${s.acct} ${s.tx}`}</p></div></li>
+        <li class="ds" data-step="4"><span class="ds-dot"></span><div><b>Instrument number extracted</b>
           <div class="dfields">
             <div data-f="ins"><span>Instrument number</span><b data-k="ins">{s.ins}</b><i class="conf" data-k="conf-ins">high confidence</i></div>
-            <div data-f="bank"><span>Bank code</span><b data-k="bank">{s.bank}</b><i class="conf">high confidence</i></div>
+          </div></div></li>
+        <li class="ds" data-step="5"><span class="ds-dot"></span><div><b>SBP bank code extracted</b>
+          <div class="dfields">
+            <div data-f="bank"><span>SBP bank code</span><b data-k="bank">{s.bank}</b><i class="conf">high confidence</i></div>
             <div data-f="branch"><span>Branch code</span><b data-k="branch">{s.branch}</b><i class="conf">high confidence</i></div>
             <div data-f="acct"><span>Account number</span><b data-k="acct">{s.acct}</b><i class="conf">high confidence</i></div>
           </div></div></li>
-        <li class="ds" data-step="4"><span class="ds-dot"></span><div><b>Validation</b>
+        <li class="ds" data-step="6"><span class="ds-dot"></span><div><b>Validation</b>
           <ul class="dchecks">
             <li data-c="fmt" class="ok">Instrument number format</li>
             <li data-c="ref" class="ok">Bank code in reference list</li>
             <li data-c="branch" class="ok">Branch code format</li>
             <li data-c="conf" class="ok">Character confidence</li>
           </ul></div></li>
-        <li class="ds" data-step="5"><span class="ds-dot"></span><div><b>Decision</b><p><span class="verdict v-ok" data-k="verdict">Auto-pass</span> <span class="small" data-k="reason">All checks passed.</span></p>
+        <li class="ds" data-step="7"><span class="ds-dot"></span><div><b>Human review</b><p><span class="verdict v-ok" data-k="verdict">Auto-pass</span> <span class="small" data-k="reason">All checks passed.</span></p>
           <button type="button" class="btn btn-sm btn-amber demo-resolve" hidden>Resolve as operator (simulated)</button></div></li>
-        <li class="ds" data-step="6"><span class="ds-dot"></span><div><b>Final result</b><pre class="djson" data-k="json"></pre></div></li>
+        <li class="ds" data-step="8"><span class="ds-dot"></span><div><b>Final structured output</b><pre class="djson" data-k="json"></pre></div></li>
       </ol>
       <p class="demo-ref small">Demo reference list (fictional codes standing in for the SBP bank code list): <b>901</b>, <b>903</b>, <b>907</b>. Field order and confidence labels are illustrative. Real accuracy is measured only in a pilot on agreed images.</p>
     </div>
@@ -85,6 +92,7 @@ const s = samples.A;
     const $$ = (sel) => [...root.querySelectorAll(sel)];
     const radios = $$('.demo-sample');
     const steps = $$('.ds');
+    const rail = $$('.drail li');
     const runBtn = $('.demo-run'), resetBtn = $('.demo-reset'), resolveBtn = $('.demo-resolve');
     let key = 'A', timers = [], resolved = false;
 
@@ -142,6 +150,7 @@ const s = samples.A;
       clear(); resolved = false;
       root.classList.remove('running', 'ran');
       steps.forEach((st) => st.classList.remove('on', 'active'));
+      rail.forEach((r) => r.classList.remove('on', 'active', 'done'));
       $$('.dchq-micr .seg').forEach((el) => el.classList.remove('hl'));
       runBtn.disabled = false; runBtn.textContent = 'Run simulated processing';
       render();
@@ -151,15 +160,16 @@ const s = samples.A;
       reset();
       root.classList.add('running');
       runBtn.disabled = true; runBtn.textContent = 'Processing…';
-      const gap = reduce ? 0 : 850;
+      const gap = reduce ? 0 : 720;
       const segs = $$('.dchq-micr .seg');
       steps.forEach((st, i) => {
         timers.push(setTimeout(() => {
           steps.forEach((x) => x.classList.remove('active'));
           st.classList.add('on', 'active');
-          if (i === 1) segs.forEach((g, j) => timers.push(setTimeout(() => g.classList.add('hl'), reduce ? 0 : j * 120)));
+          rail.forEach((r, k) => { r.classList.toggle('on', k <= i); r.classList.toggle('active', k === i); });
+          if (i === 2) segs.forEach((g, j) => timers.push(setTimeout(() => g.classList.add('hl'), reduce ? 0 : j * 120)));
           if (i === steps.length - 1) {
-            timers.push(setTimeout(() => { st.classList.remove('active'); root.classList.remove('running'); root.classList.add('ran'); runBtn.disabled = false; runBtn.textContent = 'Run again'; }, reduce ? 0 : 500));
+            timers.push(setTimeout(() => { st.classList.remove('active'); rail.forEach((r) => r.classList.remove('active')); root.classList.remove('running'); root.classList.add('ran'); runBtn.disabled = false; runBtn.textContent = 'Run again'; }, reduce ? 0 : 500));
           }
         }, gap * i + (reduce ? 0 : 300)));
       });
@@ -179,7 +189,7 @@ const s = samples.A;
     }
     runBtn.addEventListener('click', run);
     resetBtn.addEventListener('click', reset);
-    resolveBtn.addEventListener('click', () => { resolved = true; render(); steps[steps.length - 1].classList.add('flash'); setTimeout(() => steps[steps.length - 1].classList.remove('flash'), 900); });
+    resolveBtn.addEventListener('click', () => { resolved = true; render(); if (rail[6]) rail[6].classList.add('done'); steps[steps.length - 1].classList.add('flash'); setTimeout(() => steps[steps.length - 1].classList.remove('flash'), 900); });
     root.classList.add('ready');
     reset();
   });

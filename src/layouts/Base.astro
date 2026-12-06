@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/v3.css';
+import '../styles/v4.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../site.config.mjs';
@@ -61,6 +62,7 @@ const ld = [org, ...(crumbs ? [crumbs] : []), ...schema];
     <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
   </head>
   <body>
+    <div class="scroll-prog" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <Header solid={headerSolid} />
     <main id="main"><slot /></main>

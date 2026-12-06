@@ -1,0 +1,62 @@
+---
+// Tabbed playground of simulated demonstrations: pick a use case, see it work.
+import Icon from './Icon.astro';
+import RagDemo from './RagDemo.astro';
+import PiiShield from './PiiShield.astro';
+import IdpVisual from './IdpVisual.astro';
+import ForecastViz from './ForecastViz.astro';
+const tabs = [
+  ['ask', 'chat', 'Ask your documents', 'A knowledge assistant that answers from your policies, with citations, and says so when it does not know.', '/ai-chatbots-rag/'],
+  ['read', 'doc', 'Read a form', 'Regions on a form become checked, structured fields. The smudged one goes to a person.', '/document-automation/'],
+  ['protect', 'lock', 'Protect sensitive data', 'Account numbers and IDs are tokenised before any language model sees them.', '/enterprise-ai/'],
+  ['forecast', 'chart', 'Forecast demand', 'History in, forecast and uncertainty band out, for cash, volumes or staffing.', '/ai-data-engineering/'],
+];
+---
+<div class="pg" data-pg>
+  <div class="pg-tabs" role="tablist" aria-label="Demonstrations">
+    {tabs.map(([id, ic, t, d], i) => (
+      <button class="pg-tab" role="tab" id={`pg-tab-${id}`} aria-controls={`pg-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+        <span class="ic"><Icon name={ic} /></span>
+        <span class="pg-t"><b>{t}</b><small>{d}</small></span>
+        <i class="pg-bar"></i>
+      </button>
+    ))}
+  </div>
+  <div class="pg-stage">
+    <div class="pg-chrome" aria-hidden="true"><span></span><span></span><span></span><em>inkwright · playground</em><b>Simulated · synthetic data</b></div>
+    {tabs.map(([id, , t, , href], i) => (
+      <div class="pg-panel" role="tabpanel" id={`pg-${id}`} aria-labelledby={`pg-tab-${id}`} hidden={i !== 0}>
+        {id === 'ask' && <RagDemo />}
+        {id === 'read' && <IdpVisual />}
+        {id === 'protect' && <PiiShield />}
+        {id === 'forecast' && <ForecastViz />}
+        <a class="card-link" href={href}>More on {t.toLowerCase()}</a>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-pg]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('.pg-tab')];
+    const show = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        const p = root.querySelector('#' + t.getAttribute('aria-controls'));
+        p.hidden = !on;
+        if (on) { p.classList.remove('pg-enter'); void p.offsetWidth; p.classList.add('pg-enter'); p.querySelectorAll('[data-inview], .idp').forEach((el) => { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }); }
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key; let j = -1;
+        if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % tabs.length;
+        if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') j = 0; if (k === 'End') j = tabs.length - 1;
+        if (j >= 0) { e.preventDefault(); show(tabs[j], true); }
+      });
+    });
+  });
+</script>

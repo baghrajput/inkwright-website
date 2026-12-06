@@ -1,0 +1,81 @@
+---
+// Pinned scroll narrative: one synthetic cheque travels through capture, reading, validation and decision.
+// The visual on the left changes as each chapter on the right scrolls into the centre of the screen.
+const chapters = [
+  ['01', 'Capture', 'A cheque image arrives.', 'Scanned at the branch or in central clearing, the TIFF image lands in a watched folder or arrives through an API. Nothing leaves your network.'],
+  ['02', 'Read', 'The MICR line is found and read.', 'The model locates the codeline at the bottom of the cheque and reads the instrument number, bank code, branch and account fields, each with a confidence score.'],
+  ['03', 'Validate', 'Every value is checked, not trusted.', 'Formats, lengths and the bank code are checked against reference lists. A value the model is unsure of is flagged instead of guessed.'],
+  ['04', 'Decide', 'Clear cheques pass. Doubtful ones go to a person.', 'Clean items move on to your clearing workflow. The uncertain item goes to a reviewer with the region highlighted, and every step is written to the audit log.'],
+];
+---
+<div class="ss" data-ss>
+  <div class="ss-sticky">
+    <div class="ss-stage" data-step="1" role="img" aria-label="Illustration: a synthetic specimen cheque is captured, its MICR line is read into fields, the values are validated with one sent to review, and the results are routed and logged.">
+      <div class="ss-grid" aria-hidden="true"></div>
+      <div class="ss-cheque">
+        <div class="ss-ch-top"><span class="ss-bank"><i></i>SPECIMEN BANK LTD</span><span class="ss-date">DATE 06-12-2026</span></div>
+        <div class="ss-ch-line"><span>PAY</span><b>Specimen Payee</b></div>
+        <div class="ss-ch-line"><span>RUPEES</span><b>Fifty thousand only</b><em>PKR 50,000/-</em></div>
+        <div class="ss-ch-sign"><i></i>Authorised signature</div>
+        <div class="ss-micr"><span class="m m1">⑈0001847⑈</span><span class="m m2">901⑆0123⑆</span><span class="m m3">00123456<u>7</u>8⑈</span><span class="m m4">01</span></div>
+        <div class="ss-watermark">SPECIMEN</div>
+        <div class="ss-scan"></div>
+      </div>
+      <div class="ss-panel ss-fields">
+        <b class="ss-ph">Read from MICR line</b>
+        <div class="ss-row" style="--i:0"><span>instrument_no</span><b>0001847</b><em>0.99</em></div>
+        <div class="ss-row" style="--i:1"><span>bank_code</span><b>901</b><em>0.99</em></div>
+        <div class="ss-row" style="--i:2"><span>branch_code</span><b>0123</b><em>0.98</em></div>
+        <div class="ss-row warn" style="--i:3"><span>account_no</span><b>0012345678</b><em>0.61</em></div>
+        <div class="ss-row" style="--i:4"><span>txn_code</span><b>01</b><em>0.99</em></div>
+      </div>
+      <div class="ss-panel ss-checks">
+        <b class="ss-ph">Validation</b>
+        <div class="ss-ck" style="--i:0"><i>✓</i>Instrument format</div>
+        <div class="ss-ck" style="--i:1"><i>✓</i>Bank code in reference list</div>
+        <div class="ss-ck" style="--i:2"><i>✓</i>Branch code length</div>
+        <div class="ss-ck warn" style="--i:3"><i>!</i>Account digit uncertain</div>
+      </div>
+      <div class="ss-panel ss-route">
+        <div class="ss-q ok"><span>Clearing workflow</span><b>4 fields passed</b></div>
+        <div class="ss-q rv"><span>Review queue</span><b>1 field · region highlighted</b></div>
+        <div class="ss-log"><span>10:42:07 read by worker-2</span><span>10:42:07 validation: 1 flag</span><span>10:42:31 corrected by reviewer</span></div>
+      </div>
+      <span class="ss-fig">Fig 1 · Synthetic specimen cheque. Illustration of the MICR Cheque Intelligence flow.</span>
+    </div>
+    <ol class="ss-rail" aria-hidden="true">{chapters.map(([n, t]) => <li><b>{n}</b>{t}</li>)}</ol>
+  </div>
+  <div class="ss-chapters">
+    {chapters.map(([n, t, h, d], i) => (
+      <article class="ss-ch" data-step={i + 1}>
+        <span class="ss-n">{n} · {t}</span>
+        <h3>{h}</h3>
+        <p>{d}</p>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-ss]').forEach((root) => {
+    const stage = root.querySelector('.ss-stage');
+    const rail = root.querySelectorAll('.ss-rail li');
+    const chs = root.querySelectorAll('.ss-ch');
+    const set = (n) => {
+      stage.dataset.step = n;
+      chs.forEach((c) => c.classList.toggle('on', c.dataset.step === n));
+      rail.forEach((li, i) => { li.classList.toggle('on', String(i + 1) === n); li.classList.toggle('done', i + 1 < +n); });
+    };
+    set('1');
+    const mq = window.matchMedia('(max-width: 960px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Desktop: the chapter in the middle of the screen drives the pinned visual.
+    const io = new IntersectionObserver((es) => { if (mq.matches) return; es.forEach((e) => e.isIntersecting && set(e.target.dataset.step)); }, { rootMargin: '-45% 0px -45% 0px' });
+    chs.forEach((c) => io.observe(c));
+    // Small screens: the visual plays through the four steps on its own while it is visible.
+    let timer = 0;
+    const play = () => { if (timer || reduce) return; timer = setInterval(() => set(String((+stage.dataset.step % 4) + 1)), 2600); };
+    const pause = () => { clearInterval(timer); timer = 0; };
+    new IntersectionObserver(([e]) => { if (!mq.matches) return pause(); e.isIntersecting ? play() : pause(); }, { threshold: 0.4 }).observe(stage);
+    if (reduce) set('4');
+  });
+</script>

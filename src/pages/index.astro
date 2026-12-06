@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
-import Workflow6 from '../components/Workflow6.astro';
 import MicrDemo from '../components/MicrDemo.astro';
 import ProductFilm from '../components/ProductFilm.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
-import IdpVisual from '../components/IdpVisual.astro';
 import Countdown from '../components/Countdown.astro';
 import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ScrollStory from '../components/ScrollStory.astro';
+import Playground from '../components/Playground.astro';
 import FounderCard from '../components/FounderCard.astro';
 import { SITE, SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
 import { ARTICLES } from '../data/articles.mjs';
@@ -41,7 +41,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 
   <!-- 2. Hero -->
   <section class="hero3">
-    <NeuralCanvas />
+    <NeuralCanvas streams={7} />
     <div class="container">
       <div class="hero3-inner">
         <div class="pill fade-up" style="--d:.05s"><span class="dot"></span>Enterprise AI for document-heavy, high-stakes operations</div>
@@ -85,18 +85,16 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
-  <!-- 4. Capabilities -->
-  <section class="section dark deep">
+  <!-- Scroll story -->
+  <section class="section dark deep blueprint" id="how-it-works">
     <span class="hairline"></span>
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Capabilities</p>
-        <h2><span class="grad-text">Six capabilities. One engineering discipline.</span></h2>
-        <p class="lead">The building blocks behind every Inkwright solution, combined to fit the workflow in front of us.</p>
+        <p class="eyebrow">How it works · MICR Cheque Intelligence</p>
+        <h2><span class="grad-text">From a cheque image to a decision you can audit.</span></h2>
+        <p class="lead">Follow one synthetic cheque through the flagship product. The same read, validate and review discipline runs under every Inkwright solution.</p>
       </div>
-      <div class="cap-grid">
-        {caps.map(([ic, t, d], i) => <div class="cap spot reveal" style={`--d:${(i % 3) * 0.08}s`}><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p><div class="meter"><i></i></div></div>)}
-      </div>
+      <ScrollStory />
     </div>
   </section>
 
@@ -127,40 +125,15 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
-  <!-- 6. Agentic AI -->
-  <section class="section dark deep">
-    <span class="hairline"></span>
+  <!-- Playground -->
+  <section class="section dark" id="playground">
     <div class="container">
-      <div class="split" style="margin-bottom:56px">
-        <div>
-          <span class="status service reveal">Engineering service</span>
-          <p class="eyebrow reveal" style="margin-top:20px">Agentic AI</p>
-          <h2 class="reveal"><span class="grad-text">AI agents that do the legwork, and ask before they act.</span></h2>
-        </div>
-        <div>
-          <p class="lead reveal">We design supervised agents around one workflow at a time: they gather evidence with read-only tools, draft a decision and hand it to a person to approve. Every step is traced.</p>
-          <a class="card-link reveal" href={sol('/agentic-ai/').href}>How we build agentic systems</a>
-        </div>
+      <div class="section-head">
+        <p class="eyebrow">Playground</p>
+        <h2><span class="grad-text">Don't take our word for it. Try it.</span></h2>
+        <p class="lead">Four simulated demonstrations of the practices behind Inkwright, running on synthetic data in your browser.</p>
       </div>
-      <div class="reveal"><AgentCanvas /></div>
-    </div>
-  </section>
-
-  <!-- 7. IDP -->
-  <section class="section dark">
-    <div class="container split rev">
-      <div>
-        <span class="status project reveal">Delivered by project</span>
-        <p class="eyebrow reveal" style="margin-top:20px">Intelligent Document Processing</p>
-        <h2 class="reveal"><span class="grad-text">Forms and scans in. Checked, structured data out.</span></h2>
-        <ul class="feature-list">
-          <li class="reveal"><span><Icon name="doc" /></span><div><b>Account opening, KYC, invoices, trade documents</b><small>Templates and free-form layouts, printed and handwritten.</small></div></li>
-          <li class="reveal"><span><Icon name="check" /></span><div><b>Confidence on every field</b><small>Clear fields pass. Unclear ones go to a person with the region highlighted.</small></div></li>
-          <li class="reveal"><span><Icon name="database" /></span><div><b>Into your systems</b><small>JSON, database tables or your DMS, with an audit trail.</small></div></li>
-        </ul>
-        <a class="btn btn-ghost reveal" href="/document-automation/" style="margin-top:30px">Explore Document Processing <Icon name="arrow" /></a>
-      </div>
-      <div class="reveal"><IdpVisual /></div>
+      <Playground />
     </div>
   </section>
 
@@ -202,24 +175,31 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
-  <!-- 10. How it works -->
-  <section class="section dark">
-    <div class="container">
-      <div class="section-head center">
-        <p class="eyebrow">How it works</p>
-        <h2><span class="grad-text">Six steps from document to decision.</span></h2>
-        <p class="lead" style="margin:0 auto">The same pipeline runs under every Inkwright solution. Select a step to explore it.</p>
-      </div>
-      <div class="reveal"><Workflow6 /></div>
-    </div>
-  </section>
-
-  <!-- 11. Industries -->
   <!-- Founder -->
   <section class="section white">
     <div class="container"><FounderCard /></div>
   </section>
 
+  <!-- 6. Agentic AI -->
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="split" style="margin-bottom:56px">
+        <div>
+          <span class="status service reveal">Engineering service</span>
+          <p class="eyebrow reveal" style="margin-top:20px">Agentic AI</p>
+          <h2 class="reveal"><span class="grad-text">AI agents that do the legwork, and ask before they act.</span></h2>
+        </div>
+        <div>
+          <p class="lead reveal">We design supervised agents around one workflow at a time: they gather evidence with read-only tools, draft a decision and hand it to a person to approve. Every step is traced.</p>
+          <a class="card-link reveal" href={sol('/agentic-ai/').href}>How we build agentic systems</a>
+        </div>
+      </div>
+      <div class="reveal"><AgentCanvas /></div>
+    </div>
+  </section>
+
+  <!-- Industries -->
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -235,7 +215,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   </section>
 
   <!-- 12. Deployment & security -->
-  <section class="section dark deep">
+  <section class="section dark deep blueprint">
     <span class="hairline"></span>
     <div class="container">
       <div class="section-head">
@@ -250,16 +230,16 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
         <div class="card spot"><span class="ic"><Icon name="audit" /></span><h3>Full audit trail</h3><p>Every read, correction and decision with user and time.</p></div>
         <div class="card spot"><span class="ic"><Icon name="shield" /></span><h3>Your review</h3><p>Architecture and security documents for your IT and risk teams.</p></div>
       </div>
-      <div class="btn-row"><a class="btn btn-ghost" href="/security/">Security &amp; Compliance</a><a class="btn btn-ghost" href="/technology/">Technology &amp; Deployment</a></div>
+      <div class="btn-row"><a class="btn btn-ghost" href="/security/">Security &amp; Deployment</a><a class="btn btn-ghost" href="/technology/">Technology &amp; Architecture</a></div>
     </div>
   </section>
 
   <!-- 13. Insights -->
-  <section class="section dark">
+  <section class="section white">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Insights</p>
-        <h2><span class="grad-text">Practical notes for operations and IT leaders.</span></h2>
+        <h2>Practical notes for operations and IT leaders.</h2>
       </div>
       <div class="res-grid">
         {ARTICLES.map((a, i) => (

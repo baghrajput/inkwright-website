@@ -24,7 +24,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplicatio
 ---
 <Base title="MICR cheque OCR and validation software for banks – Inkwright" description="Read the MICR line, instrument number and SBP bank code from cheque TIFF images, validate them and route exceptions for human review. On-premises, built for PECS image clearing." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'MICR Cheque Intelligence', path: '/cheque-intelligence/' }]}>
   <section class="hero dark" style="background:radial-gradient(120% 90% at 70% 0%, #0B1E33 0%, #050D18 60%)">
-    <NeuralCanvas density={0.6} />
+    <NeuralCanvas density={0.6} streams={5} />
     <div class="container hero-grid">
       <div>
         <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/solutions/">Solutions</a></nav>

@@ -4,7 +4,7 @@ import { STATUS } from '../site.config.mjs';
 const { eyebrow, title, lead, status, crumb } = Astro.props;
 ---
 <section class="page-hero3">
-  <NeuralCanvas density={0.55} />
+  <NeuralCanvas density={0.55} streams={4} />
   <div class="container">
     {crumb && <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}{crumb.here && <> / <span aria-current="page">{crumb.here}</span></>}</nav>}
     {status && <span class={`status ${STATUS[status].cls} fade-up`} style="--d:.1s">{STATUS[status].label}</span>}

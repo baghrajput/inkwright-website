@@ -3,10 +3,10 @@ export const SITE = {
   name: 'Inkwright Technologies',
   tagline: 'Document intelligence, inside your walls.',
   url: 'https://inkwrighttech.com',
-  email: '[hello@inkwrighttech.com]',
-  linkedin: '[https://www.linkedin.com/company/inkwright]',
+  email: 'baghirajput2326@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/dileep-singh-6a713b263/',
   location: 'Karachi, Pakistan',
-  founderName: '[Founder name]',
+  founderName: 'Dileep Singh',
   // Create a free form at formspree.io (or Tally) and paste its endpoint here.
   formEndpoint: 'https://formspree.io/f/[FORM_ID]',
 };

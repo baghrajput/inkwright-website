@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import RagDemo from '../components/RagDemo.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const offers = [
   ['chat', 'Enterprise AI chatbots', 'Assistants for staff or customers that answer from approved content and hand over to a person when needed.'],
@@ -61,6 +62,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
       <div class="honest" style="margin:0;align-self:center"><Icon name="eye" /><span><b>Delivered by project.</b> Each assistant is designed and built for your documents and rules. The demo above is simulated and pre-written.</span></div>
     </div>
   </section>
+
+  <ServiceDepth k="ai-chatbots-rag" name="a knowledge assistant" />
 
   <section class="section" id="rag-enquiry">
     <div class="container split" style="align-items:start">

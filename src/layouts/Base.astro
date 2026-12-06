@@ -85,6 +85,18 @@ const ld = [org, ...(crumbs ? [crumbs] : []), ...schema];
         els.forEach((el) => io.observe(el));
       } else { els.forEach((el) => el.classList.add('in')); }
 
+      // Count-up numbers: animate [data-count] from 0 when they scroll into view.
+      const counts = document.querySelectorAll('[data-count]');
+      if (!reduce && 'IntersectionObserver' in window && counts.length) {
+        const co = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (!e.isIntersecting) return; co.unobserve(e.target);
+          const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+          const tick = (t) => { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); };
+          el.textContent = '0'; requestAnimationFrame(tick);
+        }), { threshold: 0.4 });
+        counts.forEach((el) => co.observe(el));
+      }
+
       // Scroll-lit statements: words light up one by one as the paragraph moves up the screen.
       const wordEls = [...document.querySelectorAll('[data-words]')];
       if (!reduce && wordEls.length) {

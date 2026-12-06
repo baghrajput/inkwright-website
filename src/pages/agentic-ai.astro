@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const uses = [
   ['eye', 'Exception triage', 'Gathers the evidence for each exception in a queue, from reference data and policies, and drafts a recommended resolution for an operator.'],
@@ -96,6 +97,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
       ]} caption="Typical shape of an engagement. Scope, timeline and fee are agreed per project." />
     </div>
   </section>
+
+  <ServiceDepth k="agentic-ai" name="an AI agent" />
 
   <section class="section white" id="agentic-enquiry">
     <div class="container split" style="align-items:start">

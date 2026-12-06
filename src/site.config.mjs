@@ -25,13 +25,14 @@ export const STATUS = {
 
 export const PRODUCT = { label: 'MICR Cheque Intelligence', short: 'Cheque Intelligence', href: '/cheque-intelligence/', icon: 'cheque', status: 'now', desc: 'MICR extraction, validation and review for clearing teams' };
 
-// The six service categories. Status shows what each is today.
+// The seven service categories. Status shows what each is today.
 export const SOLUTIONS = [
   { label: 'Banking AI & Financial Automation', short: 'Banking AI', href: '/banking-operations/', icon: 'bank', status: 'project', desc: 'Cheque intelligence, validation and banking operations automation' },
   { label: 'OCR & Intelligent Document Processing', short: 'Document AI', href: '/document-automation/', icon: 'doc', status: 'project', desc: 'Classification, extraction and verification of forms, KYC and invoices' },
   { label: 'AI Chatbots & Knowledge Assistants', short: 'Chatbots & RAG', href: '/ai-chatbots-rag/', icon: 'chat', status: 'project', desc: 'RAG assistants, private knowledge search and document Q&A' },
   { label: 'Agentic AI & Intelligent Workflows', short: 'Agentic AI', href: '/agentic-ai/', icon: 'spark', status: 'service', desc: 'Supervised agents, tool use and human approval workflows' },
   { label: 'Private & Enterprise AI', short: 'Private AI', href: '/enterprise-ai/', icon: 'lock', status: 'pilot', desc: 'Local LLMs, private AI infrastructure and secure internal AI apps' },
+  { label: 'AI Voice Banking Agent & Virtual Call Centre', short: 'Voice AI', href: '/voice-banking-agent/', icon: 'mic', status: 'project', desc: 'Voice agents that answer calls, verify callers and complete banking requests, in English and Urdu' },
   { label: 'AI & Data Engineering', short: 'Data Engineering', href: '/ai-data-engineering/', icon: 'chart', status: 'project', desc: 'Machine learning, forecasting, data pipelines and integrations' },
 ];
 

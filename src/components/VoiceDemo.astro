@@ -1,0 +1,160 @@
+---
+// Simulated voice banking call. Specimen data only, pre-written, no real system behind it.
+---
+<div class="vd" data-vd>
+  <div class="vd-top">
+    <div class="vd-tabs" role="tablist" aria-label="Choose a call">
+      <button role="tab" class="on" data-s="0">Funds transfer</button>
+      <button role="tab" data-s="1">Balance · Urdu</button>
+      <button role="tab" data-s="2">Block a card</button>
+      <button role="tab" data-s="3">Hand over to a person</button>
+    </div>
+    <span class="vd-sim">Simulation · specimen data</span>
+  </div>
+  <div class="vd-grid">
+    <div class="vd-call">
+      <div class="vd-head">
+        <span class="vd-av" aria-hidden="true"><i></i></span>
+        <div><b>Inbound call · Specimen customer</b><small><span class="vd-live"></span><span data-vd-state>Connecting</span> · <span data-vd-time>00:00</span></small></div>
+        <span class="vd-lang" data-vd-lang>EN</span>
+      </div>
+      <canvas class="vd-wave" width="760" height="120" aria-hidden="true"></canvas>
+      <div class="vd-who"><span class="c">● Customer</span><span class="a">● Inkwright voice agent</span></div>
+      <div class="vd-tx" data-vd-tx aria-live="polite"></div>
+    </div>
+    <div class="vd-brain">
+      <p class="vd-bt">What the agent is doing</p>
+      <ol class="vd-steps">
+        <li data-st="0"><span class="n">1</span><div><b>Speech recognised</b><small data-v>Waiting for the caller</small></div></li>
+        <li data-st="1"><span class="n">2</span><div><b>Intent detected</b><small data-v>–</small></div></li>
+        <li data-st="2"><span class="n">3</span><div><b>Identity check</b><small data-v>–</small></div></li>
+        <li data-st="3"><span class="n">4</span><div><b>Banking function</b><small data-v>–</small></div></li>
+        <li data-st="4"><span class="n">5</span><div><b>Spoken confirmation</b><small data-v>–</small></div></li>
+        <li data-st="5"><span class="n">6</span><div><b>Outcome</b><small data-v>–</small></div></li>
+      </ol>
+      <div class="vd-res" data-vd-res hidden>
+        <span class="vd-res-k" data-r-k>Transaction</span>
+        <b data-r-t>–</b>
+        <small data-r-s>–</small>
+      </div>
+    </div>
+  </div>
+  <p class="vd-note">A pre-written simulation with specimen names and amounts. It shows how a supervised voice agent works; it is not connected to any bank.</p>
+</div>
+
+<script>
+  type Ev = [string, string, string?];
+  const SC: { lang: string; ev: Ev[]; res: [string, string, string] }[] = [
+    { lang: 'EN', res: ['Transfer · simulated', 'PKR 5,000 to Sample Beneficiary', 'Ref SPEC-48213 · completed after spoken "yes"'], ev: [
+      ['c', 'Hi, I want to send five thousand rupees to my brother.'],
+      ['s', '0', 'English · "send five thousand rupees…"'], ['s', '1', 'funds_transfer · amount PKR 5,000'],
+      ['a', 'Sure. For your security, I have sent a one-time code to your registered mobile. Please say the code.'],
+      ['c', 'Four, seven, two, nine, one, six.'], ['s', '2', 'One-time code matched (simulated)'],
+      ['a', 'Thank you. I found one saved beneficiary called Sample Beneficiary. Shall I send PKR 5,000 to Sample Beneficiary from your current account?'],
+      ['s', '3', 'transfer(to: saved beneficiary, PKR 5,000) · prepared, not sent'],
+      ['c', 'Yes, please.'], ['s', '4', 'Caller said "yes" · confirmed'],
+      ['a', 'Done. PKR 5,000 has been sent. Your reference is SPEC 4 8 2 1 3. Is there anything else?'], ['s', '5', 'Completed · reference read back'], ['r'],
+    ] },
+    { lang: 'UR', res: ['Balance enquiry · simulated', 'PKR 84,250.00 available', 'Read back in Urdu · no transaction made'], ev: [
+      ['c', 'Assalam o alaikum, mera account balance kitna hai?', '(Hello, what is my account balance?)'],
+      ['s', '0', 'Urdu · "mera account balance kitna hai"'], ['s', '1', 'balance_enquiry'],
+      ['a', 'Wa alaikum assalam. Tasdeeq ke liye apni date of birth bata dein.', '(Please tell me your date of birth to verify.)'],
+      ['c', 'Pandrah March, unees sau nawway.', '(15 March 1990, specimen)'], ['s', '2', 'Date of birth matched (simulated)'],
+      ['s', '3', 'get_balance(current account) · read-only'], ['s', '4', 'Not needed for a read-only request'],
+      ['a', 'Aap ke current account mein chauraasi hazaar do sau pachaas rupay available hain.', '(Your current account has PKR 84,250 available.)'],
+      ['s', '5', 'Answered in Urdu'], ['r'],
+    ] },
+    { lang: 'EN', res: ['Card service · simulated', 'Debit card ending 0042 blocked', 'Replacement offered · SMS confirmation sent'], ev: [
+      ['c', 'I think I lost my debit card. Can you block it?'],
+      ['s', '0', 'English · "lost my debit card… block it"'], ['s', '1', 'card_block · urgent'],
+      ['a', 'I can do that right away. Please say the last four digits of the card.'],
+      ['c', 'Zero, zero, four, two.'], ['s', '2', 'Card found on caller\'s profile (simulated)'],
+      ['s', '3', 'block_card(card ending 0042) · prepared'],
+      ['a', 'I will block the debit card ending 0042. Once blocked, it cannot be used again. Shall I go ahead?'],
+      ['c', 'Yes, block it.'], ['s', '4', 'Caller said "yes" · confirmed'],
+      ['a', 'Your card is now blocked and you will receive an SMS. Would you like a replacement card?'], ['s', '5', 'Card blocked · replacement offered'], ['r'],
+    ] },
+    { lang: 'EN', res: ['Handover · simulated', 'Transferred to a human agent', 'Transcript and intent already on the agent\'s screen'], ev: [
+      ['c', 'There is a transaction on my statement I do not recognise. I want to dispute it.'],
+      ['s', '0', 'English · "transaction… dispute it"'], ['s', '1', 'dispute · sensitive, needs a person'],
+      ['s', '2', 'Skipped: handled by the human agent'], ['s', '3', 'None: the agent does not act on disputes'],
+      ['a', 'I am sorry to hear that. Disputes are handled by our team, so I am connecting you to an agent now. They will already have the details of this call.'],
+      ['s', '4', 'Not needed'], ['s', '5', 'Handed to a human agent with transcript'], ['r'],
+    ] },
+  ];
+
+  const root = document.querySelector<HTMLElement>('[data-vd]');
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tx = root.querySelector<HTMLElement>('[data-vd-tx]')!;
+    const stateEl = root.querySelector<HTMLElement>('[data-vd-state]')!;
+    const timeEl = root.querySelector<HTMLElement>('[data-vd-time]')!;
+    const langEl = root.querySelector<HTMLElement>('[data-vd-lang]')!;
+    const res = root.querySelector<HTMLElement>('[data-vd-res]')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-st]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.vd-tabs button')];
+    const cv = root.querySelector<HTMLCanvasElement>('.vd-wave')!;
+    const g = cv.getContext('2d')!;
+    let who = '', run = 0, t0 = 0, cur = 0, started = false, userPicked = false;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+
+    // Waveform
+    const bars = 64; const amp = new Array(bars).fill(0.05);
+    const draw = () => {
+      const W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+      const col = who === 'c' ? ['#00D4E8', '#087BFA'] : who === 'a' ? ['#9D87FF', '#7654ED'] : ['#3A4C6E', '#2A3A58'];
+      const bw = W / bars;
+      for (let i = 0; i < bars; i++) {
+        const target = who ? 0.15 + Math.random() * 0.85 * Math.sin((i / bars) * Math.PI) : 0.04 + Math.random() * 0.03;
+        amp[i] += (target - amp[i]) * 0.25;
+        const h = Math.max(3, amp[i] * H * 0.9);
+        const gr = g.createLinearGradient(0, H / 2 - h / 2, 0, H / 2 + h / 2); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]);
+        g.fillStyle = gr; g.beginPath(); (g as any).roundRect ? (g as any).roundRect(i * bw + 2, H / 2 - h / 2, bw - 4, h, 3) : g.rect(i * bw + 2, H / 2 - h / 2, bw - 4, h); g.fill();
+      }
+      if (t0) { const s = Math.floor((Date.now() - t0) / 1000); timeEl.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+
+    const reset = (i: number) => {
+      tx.innerHTML = ''; res.hidden = true; who = '';
+      steps.forEach((s) => { s.className = ''; s.querySelector('[data-v]')!.textContent = s.dataset.st === '0' ? 'Waiting for the caller' : '–'; });
+      langEl.textContent = SC[i].lang; t0 = Date.now(); stateEl.textContent = 'Connected';
+    };
+    const say = async (w: string, text: string, gloss: string | undefined, id: number) => {
+      const b = document.createElement('div'); b.className = `vd-b ${w}`;
+      const p = document.createElement('p'); b.appendChild(p);
+      if (gloss) { const s = document.createElement('small'); s.textContent = gloss; b.appendChild(s); }
+      tx.appendChild(b); requestAnimationFrame(() => b.classList.add('in'));
+      who = w; stateEl.textContent = w === 'c' ? 'Customer speaking' : 'Agent speaking';
+      const words = text.split(' ');
+      for (let k = 0; k < words.length; k++) { if (id !== run) return; p.textContent = words.slice(0, k + 1).join(' '); tx.scrollTop = tx.scrollHeight; await sleep(110); }
+      who = ''; stateEl.textContent = 'Listening'; await sleep(450);
+    };
+    const play = async (i: number) => {
+      const id = ++run; cur = i; reset(i);
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', String(k === i)); });
+      await sleep(500);
+      for (const [k, a, b] of SC[i].ev) {
+        if (id !== run) return;
+        if (k === 'c' || k === 'a') await say(k, a, b, id);
+        else if (k === 's') {
+          const st = steps[+a]; steps.forEach((s) => s.classList.remove('now'));
+          st.classList.add('done', 'now'); st.querySelector('[data-v]')!.textContent = b!;
+          if (/Skipped|None|Not needed/.test(b!)) st.classList.add('skip');
+          await sleep(650);
+        } else if (k === 'r') {
+          const [rk, rt, rs] = SC[i].res;
+          res.querySelector('[data-r-k]')!.textContent = rk; res.querySelector('[data-r-t]')!.textContent = rt; res.querySelector('[data-r-s]')!.textContent = rs;
+          res.hidden = false; res.classList.toggle('ho', i === 3); stateEl.textContent = i === 3 ? 'Transferred' : 'Call complete';
+        }
+      }
+      if (id !== run) return;
+      await sleep(4200);
+      if (id === run && !userPicked) play((i + 1) % SC.length);
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { userPicked = true; play(k); }));
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting && !started) { started = true; play(0); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(root);
+  }
+</script>

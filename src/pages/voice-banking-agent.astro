@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { HERO_CHIPS } from '../data/herochips.mjs';
+import Icon from '../components/Icon.astro';
+import VoiceDemo from '../components/VoiceDemo.astro';
+import PipelineRow from '../components/PipelineRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const why = [
+  ['clock', 'Answers at any hour', 'Routine calls are handled day and night, without a queue.'],
+  ['globe', 'English and Urdu', 'Understands how customers really speak, including mixed English and Urdu.'],
+  ['lock', 'Checks before it acts', 'Identity is verified and every transaction is read back and confirmed by voice.'],
+  ['users', 'People for the hard calls', 'Disputes, complaints and anything unclear go to a human agent with the transcript.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'AI Voice Banking Agent and Virtual Call Centre', serviceType: 'Conversational voice AI for banking', provider: { '@id': 'https://inkwrighttech.com/#organization' }, areaServed: ['PK', 'AE', 'SA', 'QA', 'OM'], description: 'Voice agents for phone banking and contact centres that understand English and Urdu, verify callers, complete routine banking requests with spoken confirmation and hand complex calls to a person.' }];
+---
+<Base title="AI voice banking agent and virtual call centre – Inkwright" description="A voice agent for phone banking and contact centres. Understands English and Urdu, verifies the caller, completes balance, transfer, bill and card requests with spoken confirmation, and hands complex calls to a person. Deployed on your infrastructure." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'AI Voice Banking Agent', path: '/voice-banking-agent/' }]}>
+  <PageHero bg="corridor" chips={HERO_CHIPS['voice-banking-agent']} status="project" eyebrow="AI Voice Banking Agent & Virtual Call Centre" title="A voice agent that answers, verifies and completes the request." lead="Customers call and speak naturally in English or Urdu. The agent checks who they are, carries out routine banking requests after a spoken confirmation, and passes anything complex to a person." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#voice-demo">Listen to a simulated call <Icon name="arrow" /></a><a class="btn btn-ghost" href="#voice-enquiry">Discuss a project</a></div>
+  </PageHero>
+
+  <section class="section dark deep" id="voice-demo">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Interactive demonstration</p><h2><span class="grad-text">Watch a call, step by step.</span></h2><p class="lead">On the left, the conversation as it happens. On the right, what the agent is doing: understanding, checking identity, preparing the banking action and waiting for the caller's "yes". Pick a call type to see another scenario.</p></div>
+      <VoiceDemo />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Why a voice agent</p><h2>Shorter queues, without cutting corners.</h2></div>
+      <div class="grid grid-4">{why.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Architecture</p><h2><span class="grad-text">From a spoken request to a confirmed action.</span></h2></div>
+      <PipelineRow label="Voice agent architecture" steps={[
+        { ic: 'phone', t: 'Caller', d: 'Your phone line or contact-centre platform.' },
+        { ic: 'mic', t: 'Speech to text', d: 'Self-hosted, English and Urdu.' },
+        { ic: 'route', t: 'Intent routing', d: 'Rules first, then a local model, then retrieval.', tone: 'cyan' },
+        { ic: 'bank', t: 'Banking functions', d: 'Limited, logged calls your bank approves.' },
+        { ic: 'shield', t: 'Confirm and reply', d: 'Read back, spoken "yes", then act.', tone: 'amber' },
+      ]} caption="Typical design. Identifiers are tokenised before any language model sees the text, and every call is logged." />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Proven experience</p>
+        <h2>Built from production experience in banking.</h2>
+        <p class="lead">Our founder has built a bilingual, real-time voice banking assistant that handles balance enquiries, statements, bill payments and interbank transfers through LLM function calling into core-banking systems, with self-hosted speech recognition so customer audio stays in-house.</p>
+        <a class="card-link" href="/founder/">Founder profile</a>
+      </div>
+      <div class="honest" style="margin:0;align-self:center"><Icon name="eye" /><span><b>Delivered by project.</b> Each voice agent is designed for your call types, systems and risk rules. The demo above is a pre-written simulation with specimen data.</span></div>
+    </div>
+  </section>
+
+  <ServiceDepth k="voice-banking-agent" name="a voice agent" />
+
+  <section class="section" id="voice-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Start a project</p><h2>Which calls take most of your agents' time?</h2><p class="lead">Tell us your call volumes, the most common requests and the languages your customers use.</p></div>
+      <EnquiryForm path="enterprise" id="voice-form" interest={'AI Voice Banking Agent & Virtual Call Centre'} />
+    </div>
+  </section>
+  <CtaBand title="Let routine calls answer themselves." lead="Start with one call type, supervised and measured." />
+</Base>

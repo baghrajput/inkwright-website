@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import PiiShield from '../components/PiiShield.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const offers = [
   ['server', 'Local LLM deployments', 'Open models such as Llama, Mistral and Qwen running on your own servers or GPUs, with no data leaving your network.'],
@@ -61,6 +62,8 @@ const offers = [
       <div class="honest"><Icon name="eye" /><span>Private & Enterprise AI is offered as pilot projects. Read our <a href="/insights/on-premises-ai-checklist/">private AI checklist for IT and security teams</a>, or see <a href="/ai-chatbots-rag/">AI Chatbots &amp; Knowledge Assistants</a>.</span></div>
     </div>
   </section>
+
+  <ServiceDepth k="enterprise-ai" name="private AI" />
 
   <section class="section white" id="eai-enquiry">
     <div class="container split" style="align-items:start">

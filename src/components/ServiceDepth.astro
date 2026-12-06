@@ -1,0 +1,87 @@
+---
+// Shared "substance" block for service pages: at a glance, use cases, process,
+// deliverables, deployment, stack and FAQ. Content lives in src/data/services.mjs.
+import Icon from './Icon.astro';
+import { SERVICES } from '../data/services.mjs';
+const { k, name = 'this service' } = Astro.props;
+const d = SERVICES[k];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const stack = [...d.stack, ...d.stack];
+---
+<section class="section dark deep sd-glance-wrap">
+  <span class="hairline"></span>
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">At a glance</p><h2><span class="grad-text">The essentials, on one screen.</span></h2></div>
+    <div class="sd-glance" data-inview>
+      {d.glance.map(([kk, v], i) => (
+        <div class="sd-g" style={`--i:${i}`}>
+          <span class="sd-k">{kk}</span>
+          <b>{v}</b>
+          <span class="sd-scan" aria-hidden="true"></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{d.useCases && (
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Use cases</p><h2>Where {name} pays off first.</h2></div>
+      <div class="grid grid-3">{d.useCases.map(([ic, t, x]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{x}</p></div>)}</div>
+    </div>
+  </section>
+)}
+
+{d.process && (
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">How it works</p><h2><span class="grad-text">Five steps, each one measured.</span></h2></div>
+      <ol class="sd-proc" data-inview>
+        <span class="sd-rail" aria-hidden="true"><i></i></span>
+        {d.process.map(([t, x], i) => (
+          <li style={`--i:${i}`}><span class="sd-dot">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{x}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<section class="section white">
+  <div class="container sd-split">
+    <div>
+      <p class="eyebrow">What you receive</p>
+      <h2>Deliverables, in writing.</h2>
+      <ul class="sd-deliv" data-inview>
+        {d.deliverables.map((x, i) => <li style={`--i:${i}`}><span class="sd-tick"><Icon name="check" /></span>{x}</li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Deployment options</p>
+      <h2>Runs where your data lives.</h2>
+      <div class="sd-dep">
+        {d.deployment.map(([ic, t, x]) => <div class="card spot sd-depc"><span class="ic"><Icon name={ic} /></span><div><h3>{t}</h3><p>{x}</p></div></div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker sd-stack">
+  <div class="label">Technology we use for {name}</div>
+  <div class="track" aria-hidden="true">{stack.map((t) => <span>{t}</span>)}</div>
+</div>
+
+<section class="section">
+  <div class="container sd-faq-wrap">
+    <div class="section-head"><p class="eyebrow">Questions</p><h2>Asked by banks and enterprises.</h2><p class="lead">Straight answers to what IT, risk and operations teams usually ask us first.</p></div>
+    <div class="sd-faq">
+      {d.faq.map(([q, a], i) => (
+        <details class="sd-q" open={i === 0}>
+          <summary><span>{q}</span><i aria-hidden="true"></i></summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

@@ -5,6 +5,7 @@ import { HERO_CHIPS } from '../data/herochips.mjs';
 import Icon from '../components/Icon.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const patterns = [
   ['layers', 'Folder drop', 'Watch a shared folder for image batches and write results beside them. No change to your scanners.'],
@@ -50,6 +51,8 @@ const builds = [
       <div class="grid grid-3">{builds.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
+
+  <ServiceDepth k="integrations" name="integration work" />
 
   <section class="section white" id="int-enquiry">
     <div class="container split" style="align-items:start">

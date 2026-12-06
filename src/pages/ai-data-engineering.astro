@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import ForecastViz from '../components/ForecastViz.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ServiceDepth from '../components/ServiceDepth.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const offers = [
   ['chart', 'Machine learning', 'Classification and scoring models, from churn and risk to anomaly detection, built on your data.'],
@@ -72,6 +73,8 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'A
       <div class="honest" style="margin:0;align-self:center"><Icon name="eye" /><span><b>Delivered by project.</b> We scope each engagement around one decision your team makes repeatedly, and agree how success will be measured before we build.</span></div>
     </div>
   </section>
+
+  <ServiceDepth k="ai-data-engineering" name="data and AI" />
 
   <section class="section" id="data-enquiry">
     <div class="container split" style="align-items:start">

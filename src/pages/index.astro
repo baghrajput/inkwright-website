@@ -4,7 +4,6 @@ import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
 import MicrDemo from '../components/MicrDemo.astro';
-import ProductFilm from '../components/ProductFilm.astro';
 import AgentCanvas from '../components/AgentCanvas.astro';
 import Countdown from '../components/Countdown.astro';
 import Architecture from '../components/Architecture.astro';
@@ -13,6 +12,7 @@ import ScrollStory from '../components/ScrollStory.astro';
 import Playground from '../components/Playground.astro';
 import FounderCard from '../components/FounderCard.astro';
 import Ticker from '../components/Ticker.astro';
+import CineFilm from '../components/CineFilm.astro';
 import { SITE, SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 
@@ -53,7 +53,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
         <p class="lead fade-up" style="--d:.65s">Inkwright Technologies builds intelligent enterprise solutions that transform complex workflows into faster, smarter and more reliable operations.</p>
         <div class="btn-row fade-up" style="--d:.8s">
           <a class="btn btn-primary" href="#solutions">Explore Our Solutions <Icon name="arrow" /></a>
-          <a class="btn btn-ghost" href="/request-a-demo/">Request a Demonstration</a>
+          <a class="btn btn-ghost" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR film</a>
         </div>
         <div class="hero-proof fade-up" style="--d:.95s">
           <span><i></i>MICR Cheque Intelligence · available now</span>
@@ -66,6 +66,8 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
+  <CineFilm />
+
   <Ticker />
 
   <!-- 3. Positioning -->
@@ -74,7 +76,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       <div class="position-grid">
         <div>
           <p class="eyebrow reveal">Who we are</p>
-          <p class="statement reveal">An applied AI engineering company for operations where a wrong value costs money. <span class="mute">We automate the reading, checking and routing work that slows teams down, and keep people in charge of every doubtful decision.</span></p>
+          <p class="statement reveal" data-words>An applied AI engineering company for operations where a wrong value costs money. <span class="mute">We automate the reading, checking and routing work that slows teams down, and keep people in charge of every doubtful decision.</span></p>
         </div>
         <div class="reveal">
           <p class="lead" style="margin:0">We start from one working product, MICR Cheque Intelligence, and apply the same engine to documents, knowledge and workflows. Everything we deploy runs inside your walls.</p>
@@ -160,14 +162,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
       <div class="section-head">
         <span class="status now">Available now</span>
         <p class="eyebrow" style="margin-top:20px">MICR Cheque Intelligence · interactive demonstration</p>
-        <h2><span class="grad-text">Watch it. Then try it yourself.</span></h2>
-      </div>
-      <div class="split" style="margin-bottom:64px">
-        <div>
-          <p class="lead">A 70-second film of MICR Cheque Intelligence: from cheque image to instrument number and SBP bank code, with uncertain cheques sent to review instead of guessed.</p>
-          <ul class="check-list" style="margin-top:18px"><li>MICR line detection and reading</li><li>Instrument number and SBP bank code</li><li>High-volume batches, teams in parallel</li><li>Uncertain cheques go to review</li></ul>
-        </div>
-        <ProductFilm />
+        <h2><span class="grad-text">You watched it. Now run it yourself.</span></h2>
       </div>
       <p class="lead" style="margin-bottom:28px">Now run a synthetic cheque through the flow below, including the cases a person must review.</p>
       <MicrDemo />

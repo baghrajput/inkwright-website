@@ -85,6 +85,38 @@ const ld = [org, ...(crumbs ? [crumbs] : []), ...schema];
         els.forEach((el) => io.observe(el));
       } else { els.forEach((el) => el.classList.add('in')); }
 
+      // Scroll-lit statements: words light up one by one as the paragraph moves up the screen.
+      const wordEls = [...document.querySelectorAll('[data-words]')];
+      if (!reduce && wordEls.length) {
+        const groups = wordEls.map((el) => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+          nodes.forEach((n) => {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((t) => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+              const sp = document.createElement('span'); sp.className = 'wd'; sp.textContent = t; frag.appendChild(sp);
+            });
+            n.parentNode.replaceChild(frag, n);
+          });
+          return { el, words: [...el.querySelectorAll('.wd')] };
+        });
+        let wt = false;
+        const light = () => {
+          wt = false;
+          const vh = window.innerHeight;
+          groups.forEach(({ el, words }) => {
+            const r = el.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (vh * 0.88 - r.top) / (vh * 0.88 - vh * 0.3 + r.height * 0.6)));
+            const n = Math.round(p * words.length);
+            words.forEach((w, i) => w.classList.toggle('lit', i < n));
+          });
+        };
+        light();
+        window.addEventListener('scroll', () => { if (!wt) { wt = true; requestAnimationFrame(light); } }, { passive: true });
+      }
+
       // Subtle parallax and scroll-linked tilt (disabled for reduced motion).
       const par = [...document.querySelectorAll('[data-parallax]')];
       const tilt = [...document.querySelectorAll('[data-tilt]')];

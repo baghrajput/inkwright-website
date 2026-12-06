@@ -1,0 +1,71 @@
+---
+// Cinematic product film block. A silent teaser loops while in view; the frame grows to full
+// width as the visitor scrolls; "Watch the full film" swaps in the 69-second film with sound.
+import Icon from './Icon.astro';
+---
+<section class="cine" id="film" data-cine aria-labelledby="cine-h">
+  <div class="cine-pin">
+    <div class="container cine-head">
+      <span class="status now">Available now · flagship product</span>
+      <h2 id="cine-h"><span class="grad-text">Watch MICR Cheque Intelligence read a cheque.</span></h2>
+    </div>
+    <div class="cine-stage">
+      <div class="cine-frame">
+        <video class="cine-teaser" muted loop playsinline preload="none" poster="/media/micr-teaser-poster.jpg" width="1280" height="720" aria-hidden="true" tabindex="-1">
+          <source src="/media/micr-teaser.mp4" type="video/mp4" />
+        </video>
+        <video class="cine-full" controls playsinline preload="none" poster="/media/micr-film-poster.jpg" width="1280" height="720" hidden aria-label="Inkwright MICR cheque processing film, 69 seconds">
+          <source src="/media/micr-film.mp4" type="video/mp4" />
+          <a href="/media/micr-film.mp4">Download the film</a>.
+        </video>
+        <div class="cine-hud" aria-hidden="true"><span><i></i>Preview</span><span>MICR · 1280×720 · 1:09</span></div>
+        <div class="cine-ui">
+          <button type="button" class="cine-play"><span aria-hidden="true"></span><b>Watch the full film</b><small>1 min 9 s · with sound</small></button>
+        </div>
+        <div class="cine-vignette" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="container cine-foot">
+      <p>From cheque image to instrument number and SBP bank code. Uncertain cheques go to review instead of being guessed. Animated sequences are illustrations; no customer data is shown.</p>
+      <a class="btn btn-ghost" href="#micr-demo">Try the live demo <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('[data-cine]').forEach((sec) => {
+    const teaser = sec.querySelector('.cine-teaser');
+    const full = sec.querySelector('.cine-full');
+    const ui = sec.querySelector('.cine-ui');
+    const btn = sec.querySelector('.cine-play');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let started = false;
+    // Loop the silent teaser only while the frame is on screen.
+    if (!reduce) {
+      new IntersectionObserver(([e]) => {
+        if (started) return;
+        if (e.isIntersecting) { teaser.play().catch(() => {}); } else { teaser.pause(); }
+      }, { threshold: 0.25 }).observe(teaser);
+    }
+    btn.addEventListener('click', () => {
+      started = true;
+      teaser.pause(); teaser.hidden = true; ui.hidden = true;
+      sec.classList.add('playing');
+      full.hidden = false; full.play().catch(() => {}); full.focus();
+    });
+    // Scroll-driven growth of the frame while the section is pinned.
+    const wide = window.matchMedia('(min-width: 961px)');
+    if (reduce) { sec.style.setProperty('--p', '1'); return; }
+    let tick = false;
+    const update = () => {
+      tick = false;
+      if (!wide.matches) { sec.style.setProperty('--p', '1'); return; }
+      const r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      const span = Math.max(1, r.height - vh);
+      const p = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / (span + vh * 0.55)));
+      sec.style.setProperty('--p', p.toFixed(3));
+    };
+    update();
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+  });
+</script>

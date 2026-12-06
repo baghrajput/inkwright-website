@@ -650,3 +650,43 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) { .hx-h { font-size: clamp(2.6rem, 12vw, 3.6rem); letter-spacing: -0.045em; } .hx-frame, .hx-scroll { display: none; } .hx-meta { font-size: 13px; } .hero-ed { padding-top: 110px; } }
 @media (prefers-reduced-motion: reduce) { .hx-w { opacity: 1; transform: none; filter: none; animation: none; } .hx-hi::after { transform: none; animation: none; } .hx-orb::after, .hx-scroll i::after { animation: none; } }
 @media (max-width: 760px) { .hx-badge { font-size: 10px; letter-spacing: .08em; padding: 7px 12px; } .hx-h { margin-top: 26px; } }
+
+/* ===== Round 9: thin, one-screen editorial heroes everywhere ===== */
+.hero-ed { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 110px 0 40px; }
+.hero-ed > .container { width: 100%; }
+.hx-h { font-weight: 500; letter-spacing: -0.05em; }
+.hx-h .hx-hi { font-weight: 500; }
+.hx-film { display: inline-flex; margin-top: 24px; }
+.hx-scroll { margin-top: 34px; }
+.ph-ed { position: relative; overflow: hidden; padding: clamp(130px, 17vh, 170px) 0 clamp(64px, 9vh, 96px); text-align: center; background: radial-gradient(60% 60% at 50% 40%, rgba(255,170,60,.06), transparent 70%), radial-gradient(120% 80% at 50% 0%, #0A1530 0%, #050B18 60%, #03060E 100%); }
+.ph-ed .ph-img { opacity: .5; -webkit-mask-image: radial-gradient(70% 80% at 50% 45%, #000 20%, transparent 85%); mask-image: radial-gradient(70% 80% at 50% 45%, #000 20%, transparent 85%); }
+.ph-ed .ph-img::after { background: radial-gradient(55% 60% at 50% 45%, rgba(5,11,24,.9), rgba(5,11,24,.55) 100%); }
+.ph-ed > .container { position: relative; z-index: 1; }
+.ph-hx { max-width: 1040px; }
+.ph-hx .crumbs { justify-content: center; display: flex; gap: 6px; margin-bottom: 20px; }
+.ph-h { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; margin: 26px 0 22px; }
+.ph-hx .hx-lead { font-size: clamp(1rem, 1.25vw, 1.15rem); max-width: 42em; }
+.hx-btns-wrap .btn-row { justify-content: center; margin-top: 28px; }
+.hx-btns-wrap:empty { display: none; }
+@media (max-width: 760px) { .ph-h { font-size: clamp(2.1rem, 9.5vw, 2.8rem); } .ph-ed { padding: 112px 0 56px; } }
+
+/* Film: no pinned scroll, amber theme */
+.cine { height: auto; background: radial-gradient(60% 55% at 50% 60%, rgba(255,160,50,.10), transparent 70%), #02060C; }
+.cine::before { background: radial-gradient(50% 45% at 50% 60%, rgba(255,170,60,.10), transparent 70%), radial-gradient(40% 40% at 20% 20%, rgba(118,84,237,.06), transparent 70%); }
+.cine-pin { position: relative; height: auto; padding: clamp(70px, 10vh, 110px) 0; gap: 34px; }
+.cine-head, .cine-foot { opacity: 1 !important; transform: none !important; }
+.cine-head h2 { font-weight: 500; letter-spacing: -0.045em; max-width: 18ch; margin-top: 22px; }
+.cine-frame { transform: none !important; width: min(92vw, 1120px); border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,181,71,.35), 0 50px 140px -40px rgba(255,160,50,.35), 0 40px 120px -20px rgba(0,0,0,.9); }
+.cine-play { border-color: rgba(255,181,71,.55); }
+.cine-play:hover { background: rgba(255,160,50,.18); border-color: #FFB547; }
+.cine-play span { border-color: rgba(255,181,71,.9); animation: none; box-shadow: 0 0 30px rgba(255,170,60,.35); }
+.cine-play span::after { border-left-color: #FFB547; }
+.cine-play:focus-visible span { outline-color: #FFB547; }
+/* Warm highlight on dark headings, to match the hero */
+.dark .grad-text, .cine .grad-text, .img-band .grad-text, .cta-band .grad-text, .page-hero3 .grad-text { background: linear-gradient(92deg, #FFFFFF 0%, #FFE6BD 40%, #FFB547 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dark h2, .img-band h2, .cta-band h2 { font-weight: 600; }
+.hero-film .play-ic { border-left-color: #FFB547; }
+.ph-hx .crumbs { align-items: center; }
+.ph-st { margin-left: 12px; padding: 3px 10px; border-radius: 999px; font: 600 10.5px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #A7B4C8; border: 1px solid rgba(167,180,200,.25); }
+.ph-st.now { color: #2BD47D; border-color: rgba(43,212,125,.4); }
+.cine-head h2 { max-width: 24ch; } .cine-head h2 .hx-hi { display: inline; }

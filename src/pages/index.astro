@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroDots from '../components/HeroDots.astro';
 import Icon from '../components/Icon.astro';
 import NeuralCanvas from '../components/NeuralCanvas.astro';
 import HeroConsole from '../components/HeroConsole.astro';
@@ -43,7 +44,7 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
 
   <!-- 2. Hero -->
   <section class="hero3 hero-ed">
-    <canvas class="hx-dots" aria-hidden="true"></canvas>
+    <HeroDots />
     <div class="hx-orb" aria-hidden="true"></div>
     <div class="hx-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="container">
@@ -53,96 +54,22 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
           <span class="hx-l">{['Engineering', 'intelligence.'].map((w, i) => <><span class="hx-w" style={`--i:${i}`}>{w}</span>{' '}</>)}</span>
           <span class="hx-l">{['Automating'].map((w, i) => <><span class="hx-w" style={`--i:${i + 2}`}>{w}</span>{' '}</>)}<em class="hx-w hx-hi" style="--i:3">what matters.</em></span>
         </h1>
-        <p class="lead hx-lead fade-up" style="--d:.75s">We build intelligent AI systems, document automation and enterprise software that solve complex business challenges, deployed inside your own network.</p>
+        <p class="lead hx-lead fade-up" style="--d:.75s">We build intelligent AI systems, document automation and enterprise software that solve complex business challenges.</p>
         <div class="btn-row hx-btns fade-up" style="--d:.9s">
           <a class="btn btn-primary" href="/request-a-demo/">Request a Demo <Icon name="arrow" /></a>
           <a class="btn btn-ghost" href="#solutions">Explore Our Solutions</a>
         </div>
-        <div class="hx-meta fade-up" style="--d:1s">
-          <a class="hero-film" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR product film · 1:09</a>
-          <span><i class="a"></i>On-premises and secure</span>
-          <span><i class="v"></i>Human review built in</span>
-        </div>
+        <a class="hero-film hx-film fade-up" style="--d:1s" href="#film"><span class="play-ic" aria-hidden="true"></span>Watch the MICR product film · 1:09</a>
       </div>
       <a class="hx-scroll fade-up" style="--d:1.2s" href="#film" aria-label="Scroll to the product film"><span>Scroll</span><i></i></a>
-      <div class="fade-up" style="--d:1.05s"><HeroConsole /></div>
     </div>
   </section>
 
 
-  <script>
-    // Hero particles: warm and cool points slowly orbiting the headline, drifting toward the pointer.
-    const cv = document.querySelector<HTMLCanvasElement>('.hx-dots');
-    if (cv) {
-      const g = cv.getContext('2d')!;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), mx = 0, my = 0, tx = 0, ty = 0, vis = true;
-      type P = { r: number; a: number; s: number; z: number; tw: number; c: string; sz: number };
-      let ps: P[] = [];
-      const cols = ['255,181,71', '255,181,71', '255,160,40', '255,206,120', '0,212,232', '118,84,237'];
-      const make = () => {
-        const n = Math.round(Math.min(190, (W * H) / 7000));
-        ps = Array.from({ length: n }, () => ({ r: 60 + Math.pow(Math.random(), .7) * Math.max(W, H) * .62, a: Math.random() * Math.PI * 2, s: (Math.random() * .6 + .2) * (Math.random() < .5 ? 1 : -1) * .0009, z: Math.random(), tw: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)], sz: Math.random() * 1.1 + .5 }));
-      };
-      const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); make(); };
-      const draw = (t: number) => {
-        g.clearRect(0, 0, W, H);
-        mx += (tx - mx) * .05; my += (ty - my) * .05;
-        const cx = W / 2, cy = H * .42;
-        for (const p of ps) {
-          if (!reduce) p.a += p.s;
-          const k = .35 + p.z * .65;
-          const x = cx + Math.cos(p.a) * p.r * 1.25 + mx * 26 * k, y = cy + Math.sin(p.a) * p.r * .62 + my * 18 * k;
-          const al = (.25 + .75 * (.5 + .5 * Math.sin(t * .0015 + p.tw))) * k;
-          const rad = p.sz * (1 + p.z);
-          g.beginPath(); g.fillStyle = `rgba(${p.c},${al * .16})`; g.arc(x, y, rad * 3, 0, 7); g.fill();
-          g.beginPath(); g.fillStyle = `rgba(${p.c},${al})`; g.arc(x, y, rad, 0, 7); g.fill();
-        }
-        if (!reduce && vis) requestAnimationFrame(draw);
-      };
-      size(); addEventListener('resize', size);
-      addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
-      new IntersectionObserver((e) => { const was = vis; vis = e[0].isIntersecting; if (vis && !was && !reduce) requestAnimationFrame(draw); }).observe(cv);
-      requestAnimationFrame(draw);
-    }
-  </script>
 
   <CineFilm />
 
   <Ticker />
-
-  <!-- 3. Positioning -->
-  <section class="section white">
-    <div class="container">
-      <div class="position-grid">
-        <div>
-          <p class="eyebrow reveal">Who we are</p>
-          <p class="statement reveal" data-words>An applied AI engineering company for operations where a wrong value costs money. <span class="mute">We automate the reading, checking and routing work that slows teams down, and keep people in charge of every doubtful decision.</span></p>
-        </div>
-        <div class="reveal">
-          <p class="lead" style="margin:0">We start from one working product, MICR Cheque Intelligence, and apply the same engine to documents, knowledge and workflows. Everything we deploy runs inside your walls.</p>
-        </div>
-      </div>
-      <div class="pillars">
-        <div class="reveal"><b>01 · PRECISION</b><h3>Validated, not guessed</h3><p>Every extracted value is checked and scored. Low confidence means review, never a silent pass.</p></div>
-        <div class="reveal" style="--d:.1s"><b>02 · CONTROL</b><h3>People decide the hard cases</h3><p>Human review is designed in from the start, with a full record of who changed what.</p></div>
-        <div class="reveal" style="--d:.2s"><b>03 · SOVEREIGNTY</b><h3>Your data stays yours</h3><p>On-premises or private cloud. No customer data sent to public AI services by default.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scroll story -->
-  <section class="section dark deep blueprint" id="how-it-works">
-    <span class="hairline"></span>
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">How it works · MICR Cheque Intelligence</p>
-        <h2><span class="grad-text">From a cheque image to a decision you can audit.</span></h2>
-        <p class="lead">Follow one synthetic cheque through the flagship product. The same read, validate and review discipline runs under every Inkwright solution.</p>
-      </div>
-      <ScrollStory />
-    </div>
-  </section>
 
   <!-- 5. Core solutions -->
   <section class="section" id="solutions">
@@ -193,133 +120,9 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     </div>
   </section>
 
-  <!-- 8. Banking automation -->
-  <section class="section">
-    <div class="container">
-      <Countdown />
-      <div class="grid grid-3" style="margin-top:56px">
-        <div class="card spot"><span class="ic"><Icon name="cheque" /></span><h3>Clearing operations</h3><p>Codeline checks before submission, so errors are caught before the clearinghouse returns them.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="layers" /></span><h3>Central operations</h3><p>Form keying, exception queues and reconciliations moved from spreadsheets to tracked workflows.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="chart" /></span><h3>Operations MIS</h3><p>Daily volumes, review rates and turnaround reported from the system, not assembled by hand.</p></div>
-      </div>
-      <a class="card-link" href="/banking-operations/" style="margin-top:28px">Banking Automation</a>
-    </div>
-  </section>
-
-  <!-- Image band -->
-  <section class="img-band" data-tilt aria-labelledby="band-h">
-    <div class="img-band-bg" aria-hidden="true"></div>
-    <div class="container">
-      <p class="eyebrow">Built for regulated institutions</p>
-      <h2 id="band-h">Your documents.<br />Your data centre.<br /><span class="grad-text">Your rules.</span></h2>
-      <p class="lead">Inkwright systems install inside your network, keep sensitive values away from any outside model and record every decision for audit.</p>
-      <a class="btn btn-ghost" href="/security/">Security &amp; Deployment <Icon name="arrow" /></a>
-    </div>
-  </section>
-
-  <!-- 9. MICR showcase -->
-  <section class="section dark deep" id="micr-demo">
-    <span class="hairline"></span>
-    <div class="container">
-      <div class="section-head">
-        <span class="status now">Available now</span>
-        <p class="eyebrow" style="margin-top:20px">MICR Cheque Intelligence · interactive demonstration</p>
-        <h2><span class="grad-text">You watched it. Now run it yourself.</span></h2>
-      </div>
-      <p class="lead" style="margin-bottom:28px">Now run a synthetic cheque through the flow below, including the cases a person must review.</p>
-      <MicrDemo />
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/cheque-intelligence/">Explore Cheque Intelligence <Icon name="arrow" /></a>
-        <a class="btn btn-ghost" href="/request-a-demo/">See the real product on specimen cheques</a>
-      </div>
-    </div>
-  </section>
-
   <!-- Founder -->
   <section class="section white">
     <div class="container"><FounderCard /></div>
-  </section>
-
-  <!-- 6. Agentic AI -->
-  <section class="section dark deep">
-    <span class="hairline"></span>
-    <div class="container">
-      <div class="split" style="margin-bottom:56px">
-        <div>
-          <span class="status service reveal">Engineering service</span>
-          <p class="eyebrow reveal" style="margin-top:20px">Agentic AI</p>
-          <h2 class="reveal"><span class="grad-text">AI agents that do the legwork, and ask before they act.</span></h2>
-        </div>
-        <div>
-          <p class="lead reveal">We design supervised agents around one workflow at a time: they gather evidence with read-only tools, draft a decision and hand it to a person to approve. Every step is traced.</p>
-          <a class="card-link reveal" href={sol('/agentic-ai/').href}>How we build agentic systems</a>
-        </div>
-      </div>
-      <div class="reveal"><AgentCanvas /></div>
-    </div>
-  </section>
-
-  <section class="img-band band-city" data-tilt aria-labelledby="band-city-h">
-    <div class="img-band-bg" aria-hidden="true"></div>
-    <div class="container">
-      <p class="eyebrow">Founded in Karachi</p>
-      <h2 id="band-city-h">Built here.<br /><span class="grad-text">Built for banks.</span></h2>
-      <p class="lead">An engineering company serving banks, financial institutions and enterprises across Pakistan and the Gulf.</p>
-      <a class="btn btn-ghost" href="/about/">About Inkwright <Icon name="arrow" /></a>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Industries</p>
-        <h2>Built for financial services first.</h2>
-        <p class="lead">Where paper, rules and audit trails meet. The same engine serves any document-heavy operation.</p>
-      </div>
-      <div class="ind-grid">
-        {industries.map(([ic, t, d], i) => <div class="ind reveal" style={`--d:${(i % 3) * 0.08}s`}><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
-      <a class="card-link" href="/industries/" style="margin-top:28px">Industries we serve</a>
-    </div>
-  </section>
-
-  <!-- 12. Deployment & security -->
-  <section class="section dark deep blueprint">
-    <span class="hairline"></span>
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Deployment and security</p>
-        <h2><span class="grad-text">Your servers. Your data. Your rules.</span></h2>
-        <p class="lead">Inkwright installs inside your data centre or private cloud with no internet dependency. Images and documents never leave your network.</p>
-      </div>
-      <ArchFlow />
-      <div class="grid grid-4" style="margin-top:48px">
-        <div class="card spot"><span class="ic"><Icon name="server" /></span><h3>On-premises</h3><p>Virtual machine, private cloud or air-gapped.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="lock" /></span><h3>Role-based access</h3><p>Operators, supervisors and admins see only what they should.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="audit" /></span><h3>Full audit trail</h3><p>Every read, correction and decision with user and time.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="shield" /></span><h3>Your review</h3><p>Architecture and security documents for your IT and risk teams.</p></div>
-      </div>
-      <div class="btn-row"><a class="btn btn-ghost" href="/security/">Security &amp; Deployment</a><a class="btn btn-ghost" href="/technology/">Technology &amp; Architecture</a></div>
-    </div>
-  </section>
-
-  <!-- 13. Insights -->
-  <section class="section white">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Insights</p>
-        <h2>Practical notes for operations and IT leaders.</h2>
-      </div>
-      <div class="res-grid">
-        {ARTICLES.map((a, i) => (
-          <a class="res reveal" href={`/insights/${a.slug}/`} style={`--d:${i * 0.08}s`}>
-            <div class={`res-art ${['', 'b', 'c'][i % 3]}`}></div>
-            <div class="res-body"><span class="k">{a.kind} · {a.read}</span><h3>{a.title}</h3><p>{a.summary}</p><span class="go">Read →</span></div>
-          </a>
-        ))}
-      </div>
-    </div>
   </section>
 
   <!-- 14. CTA -->

@@ -1,0 +1,39 @@
+---
+// Orbiting amber and cyan particles behind a centred hero headline.
+---
+<canvas class="hx-dots" aria-hidden="true"></canvas>
+  <script>
+  // Hero particles: warm and cool points slowly orbiting the headline, drifting toward the pointer.
+  document.querySelectorAll<HTMLCanvasElement>('.hx-dots').forEach((cv) => {
+    const g = cv.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), mx = 0, my = 0, tx = 0, ty = 0, vis = true;
+    type P = { r: number; a: number; s: number; z: number; tw: number; c: string; sz: number };
+    let ps: P[] = [];
+    const cols = ['255,181,71', '255,181,71', '255,160,40', '255,206,120', '0,212,232', '118,84,237'];
+    const make = () => {
+      const n = Math.round(Math.min(190, (W * H) / 7000));
+      ps = Array.from({ length: n }, () => ({ r: 60 + Math.pow(Math.random(), .7) * Math.max(W, H) * .62, a: Math.random() * Math.PI * 2, s: (Math.random() * .6 + .2) * (Math.random() < .5 ? 1 : -1) * .0009, z: Math.random(), tw: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)], sz: Math.random() * 1.1 + .5 }));
+    };
+    const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); make(); };
+    const draw = (t: number) => {
+      g.clearRect(0, 0, W, H);
+      mx += (tx - mx) * .05; my += (ty - my) * .05;
+      const cx = W / 2, cy = H * .42;
+      for (const p of ps) {
+        if (!reduce) p.a += p.s;
+        const k = .35 + p.z * .65;
+        const x = cx + Math.cos(p.a) * p.r * 1.25 + mx * 26 * k, y = cy + Math.sin(p.a) * p.r * .62 + my * 18 * k;
+        const al = (.25 + .75 * (.5 + .5 * Math.sin(t * .0015 + p.tw))) * k;
+        const rad = p.sz * (1 + p.z);
+        g.beginPath(); g.fillStyle = `rgba(${p.c},${al * .16})`; g.arc(x, y, rad * 3, 0, 7); g.fill();
+        g.beginPath(); g.fillStyle = `rgba(${p.c},${al})`; g.arc(x, y, rad, 0, 7); g.fill();
+      }
+      if (!reduce && vis) requestAnimationFrame(draw);
+    };
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; });
+    new IntersectionObserver((e) => { const was = vis; vis = e[0].isIntersecting; if (vis && !was && !reduce) requestAnimationFrame(draw); }).observe(cv);
+    requestAnimationFrame(draw);
+  });
+</script>

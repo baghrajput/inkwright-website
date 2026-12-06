@@ -1,21 +1,26 @@
 ---
-import NeuralCanvas from './NeuralCanvas.astro';
-import HeroStage from './HeroStage.astro';
+// Centred editorial page header: amber badge, large light headline with the
+// closing words highlighted, short lead and orbiting particles.
+import HeroDots from './HeroDots.astro';
 import { STATUS } from '../site.config.mjs';
-const { eyebrow, title, lead, status, crumb, chips, stageLabel, bg = 'secure' } = Astro.props;
+const { eyebrow, title, lead, status, crumb, bg = 'secure' } = Astro.props;
+const words = String(title).split(' ');
+const n = words.length > 4 ? 2 : 1;
+const head = words.slice(0, -n).join(' ');
+const tail = words.slice(-n).join(' ');
+const badge = eyebrow;
+const headWords = head ? head.split(' ') : [];
 ---
-<section class:list={['page-hero3', { staged: chips }]}>
+<section class="page-hero3 ph-ed">
   {bg && <div class={`ph-img ph-${bg}`} aria-hidden="true"></div>}
-  <NeuralCanvas density={0.55} streams={4} />
-  <div class:list={['container', { 'ph-split': chips }]}>
-    <div class="ph-text">
-    {crumb && <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}{crumb.here && <> / <span aria-current="page">{crumb.here}</span></>}</nav>}
-    {status && <span class={`status ${STATUS[status].cls} fade-up`} style="--d:.1s">{STATUS[status].label}</span>}
-    {eyebrow && <p class="eyebrow fade-up" style="--d:.12s">{eyebrow}</p>}
-    <h1 class="fade-up" style="--d:.2s"><span class="grad-text">{title}</span></h1>
-    {lead && <p class="lead fade-up" style="--d:.32s">{lead}</p>}
-    <div class="fade-up" style="--d:.44s"><slot /></div>
+  <HeroDots />
+  <div class="container">
+    <div class="hx ph-hx">
+      {(crumb || status) && <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb">{crumb && <><a href="/">Home</a> / {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}{crumb.here && <> / <span aria-current="page">{crumb.here}</span></>}</>}{status && <span class={`ph-st ${STATUS[status].cls}`}>{STATUS[status].label}</span>}</nav>}
+      {badge && <span class="hx-badge fade-up" style="--d:.1s"><i></i>{badge}</span>}
+      <h1 class="hx-h ph-h">{headWords.map((w, i) => <><span class="hx-w" style={`--i:${i * 0.5}`}>{w}</span>{' '}</>)}<em class="hx-w hx-hi" style={`--i:${headWords.length * 0.5}`}>{tail}</em></h1>
+      {lead && <p class="lead hx-lead fade-up" style="--d:.45s">{lead}</p>}
+      <div class="hx-btns-wrap fade-up" style="--d:.6s"><slot /></div>
     </div>
-    {chips && <HeroStage chips={chips} label={stageLabel} />}
   </div>
 </section>

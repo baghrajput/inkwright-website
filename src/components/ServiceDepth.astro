@@ -6,7 +6,6 @@ import { SERVICES } from '../data/services.mjs';
 const { k, name = 'this service' } = Astro.props;
 const d = SERVICES[k];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-const stack = [...d.stack, ...d.stack];
 ---
 <section class="section dark deep sd-glance-wrap">
   <span class="hairline"></span>
@@ -66,10 +65,6 @@ const stack = [...d.stack, ...d.stack];
   </div>
 </section>
 
-<div class="ticker sd-stack">
-  <div class="label">Technology we use for {name}</div>
-  <div class="track" aria-hidden="true">{stack.map((t) => <span>{t}</span>)}</div>
-</div>
 
 <section class="section">
   <div class="container sd-faq-wrap">

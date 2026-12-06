@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Base title="Contact Inkwright Technologies" description="Talk to an Inkwright engineer about cheque processing, document automation or integration.">
+  <PageHero eyebrow="Contact" title="Talk to an engineer, not a call centre." />
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <p class="lead">We reply within one working day.</p>
+        <ul class="check-list">
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+          <li>{SITE.location}</li>
+        </ul>
+      </div>
+      <form class="form" action={SITE.formEndpoint} method="POST">
+        <input type="hidden" name="_subject" value="Website contact" />
+        <div class="two">
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Organisation<input name="organisation" required autocomplete="organization" /></label>
+        </div>
+        <div class="two">
+          <label>Role<input name="role" required /></label>
+          <label>Work email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <label>Phone <span class="opt">(optional)</span><input type="tel" name="phone" autocomplete="tel" /></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send</button>
+        <p class="note">We use your details only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
+      </form>
+    </div>
+  </section>
+</Base>

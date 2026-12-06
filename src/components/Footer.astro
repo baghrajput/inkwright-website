@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../site.config.mjs';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <Logo inverse />
+        <p style="margin-top:16px">{SITE.tagline}</p>
+        <p>{SITE.location}</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="/cheque-intelligence/">Cheque Intelligence</a></li>
+          <li><a href="/technology/">Technology &amp; Deployment</a></li>
+          <li><a href="/security/">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="/banking-operations/">Banking Operations</a></li>
+          <li><a href="/document-automation/">Document Automation</a></li>
+          <li><a href="/integrations/">Integrations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/request-a-demo/">Request a demo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {year} {SITE.name}</span>
+      <span><a href="/privacy/">Privacy</a> &middot; <a href={`mailto:${SITE.email}`}>{SITE.email}</a> &middot; <a href={SITE.linkedin} rel="noopener">LinkedIn</a></span>
+    </div>
+  </div>
+</footer>

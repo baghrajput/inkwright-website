@@ -1,0 +1,13 @@
+---
+const { inverse = false } = Astro.props;
+const ink = inverse ? '#F7F5F0' : '#0B1F33';
+const fold = inverse ? '#9FB3C6' : '#24476B';
+---
+<svg class="logo" viewBox="0 0 196 36" role="img" aria-label="Inkwright Technologies" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2 2h18l7 7v25H2z" fill={ink} />
+  <path d="M20 2v7h7" fill={fold} />
+  <rect x="7" y="21" width="3" height="7" fill="#12A88A" />
+  <rect x="12.5" y="17" width="3" height="11" fill="#12A88A" />
+  <rect x="18" y="23" width="3" height="5" fill="#12A88A" />
+  <text x="38" y="26" fill={ink} font-family="'Inter Tight', Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0.4">inkwright</text>
+</svg>

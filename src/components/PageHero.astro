@@ -1,0 +1,11 @@
+---
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="hero dark">
+  <div class="container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

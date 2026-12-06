@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Banking operations automation – Inkwright" description="Fewer exceptions and less manual keying in bank back offices: cheque clearing, form processing and reconciliation support, deployed on-premises.">
+  <PageHero eyebrow="Banking operations" title="Fewer exceptions in back-office operations." lead="We automate the reading and checking work that slows down clearing, central operations and branch back offices." />
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Problems we solve</p><h2>Where operations teams lose time.</h2></div>
+      <div class="grid grid-4">
+        <div class="card"><h3>Codeline errors</h3><p>Cheque data errors caught before submission, not after rejection.</p></div>
+        <div class="card"><h3>Manual keying</h3><p>Data typed from scanned forms by hand, with no second check.</p></div>
+        <div class="card"><h3>Untracked exceptions</h3><p>Exception queues with no record of who decided what.</p></div>
+        <div class="card"><h3>Hand-built reports</h3><p>Daily MIS assembled from spreadsheets at the end of the day.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">How we work</p><h2>From first call to rollout.</h2></div>
+      <ol class="steps" style="grid-template-columns:repeat(4,1fr)">
+        <li><span class="tag">1</span><h3>Discovery</h3><p>A call with your operations lead to map the problem.</p></li>
+        <li><span class="tag">2</span><h3>Proposal</h3><p>A scoped, fixed-fee proposal with success criteria.</p></li>
+        <li><span class="tag">3</span><h3>Pilot</h3><p>Run on your premises, on your data, measured together.</p></li>
+        <li><span class="tag">4</span><h3>Rollout</h3><p>Deployment, training and ongoing support.</p></li>
+      </ol>
+      <p style="margin-top:40px"><a class="card-link" href="/cheque-intelligence/">Cheque Intelligence →</a> &nbsp; <a class="card-link" href="/document-automation/">Document Automation →</a></p>
+    </div>
+  </section>
+  <CtaBand title="Tell us where your team loses time." label="Talk to us" href="/contact/" />
+</Base>

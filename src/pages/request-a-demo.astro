@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Base title="Request a demo – Inkwright" description="See Inkwright read, validate and route specimen cheques in a 30-minute session with our founder.">
+  <PageHero eyebrow="Request a demo" title="See it on specimen cheques in 30 minutes." lead="A live session with the founder, using specimen cheques only. Bring your clearing and IT colleagues." />
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:start">
+      <div>
+        <h2>What to expect</h2>
+        <ol class="steps" style="grid-template-columns:1fr;gap:28px">
+          <li><span class="tag">1</span><h3>We confirm a time</h3><p>Within one working day.</p></li>
+          <li><span class="tag">2</span><h3>30-minute session</h3><p>Ten minutes on your process, twenty minutes of live demo.</p></li>
+          <li><span class="tag">3</span><h3>Draft pilot scope</h3><p>If useful, we send a scope for a pilot on your own images.</p></li>
+        </ol>
+      </div>
+      <form class="form" action={SITE.formEndpoint} method="POST">
+        <input type="hidden" name="_subject" value="Demo request" />
+        <div class="two">
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Bank or company<input name="organisation" required autocomplete="organization" /></label>
+        </div>
+        <div class="two">
+          <label>Role<input name="role" required /></label>
+          <label>Work email<input type="email" name="email" required autocomplete="email" /></label>
+        </div>
+        <div class="two">
+          <label>Country
+            <select name="country"><option>Pakistan</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Oman</option><option>Other</option></select>
+          </label>
+          <label>Interest
+            <select name="interest"><option>Cheque validation</option><option>Document automation</option><option>Partnership</option></select>
+          </label>
+        </div>
+        <div class="two">
+          <label>Daily cheque volume <span class="opt">(optional)</span>
+            <select name="volume"><option value="">Prefer not to say</option><option>Under 5,000</option><option>5,000 to 20,000</option><option>Over 20,000</option></select>
+          </label>
+          <label>Preferred times<input name="times" placeholder="e.g. Tue or Wed, 11:00 to 15:00 PKT" /></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Book my demo</button>
+        <p class="note">We use your details only to arrange this demo. See our <a href="/privacy/">privacy notice</a>.</p>
+      </form>
+    </div>
+  </section>
+</Base>

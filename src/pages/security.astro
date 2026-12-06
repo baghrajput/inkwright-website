@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="Security and compliance – Inkwright" description="Data residency, access control and audit logging for cheque and document processing inside your bank, mapped to PECS requirements.">
+  <PageHero eyebrow="Security & compliance" title="Your data never leaves your bank." />
+  <section class="section">
+    <div class="container">
+      <div class="rows">
+        <div class="row"><h3>Data residency</h3><p>Installed on your infrastructure. Images and data stay in your network.</p></div>
+        <div class="row"><h3>Access control</h3><p>Role-based users. [Directory integration to be confirmed.]</p></div>
+        <div class="row"><h3>Audit trail</h3><p>Every extraction, correction and export recorded with user and time.</p></div>
+        <div class="row"><h3>Secure development</h3><p>Code review, dependency updates and security fixes in every release.</p></div>
+        <div class="row"><h3>PECS alignment</h3><p>Supports the presenting bank’s data validation duty (<a href="https://www.sbp.org.pk/assets/documents/circulars/disd-2026-C2-Annex-B.pdf" rel="noopener">Annexure B</a>, clause 5.1). Image capture and signing stay with your SBP-authorised system (clause 2.11).</p></div>
+        <div class="row"><h3>What we do not claim</h3><p>We do not yet hold ISO 27001 or similar certifications. We support your own security review, penetration testing and vendor due diligence.</p></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Need our security pack for your review?" label="Request it" href="/contact/" />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Base title="About Inkwright Technologies" description="A founder-led engineering company in Karachi building cheque and document intelligence for financial institutions.">
+  <PageHero eyebrow="About" title="Engineers who know banking operations." />
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:start">
+      <div><p class="eyebrow">Our story</p><h2>It started with one hard problem.</h2></div>
+      <div>
+        <p class="lead">Reading the MICR line on cheque images reliably enough that operations teams can trust it.</p>
+        <p>We built a system with batch processing, review workflows and crash recovery, and tested it on thousands of images. Now we bring that engineering to banks and financial institutions in Pakistan and the Gulf.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container grid grid-2" style="align-items:start">
+      <div><p class="eyebrow">Founder</p><h2>{SITE.founderName}</h2></div>
+      <div>
+        <p>A data scientist and AI engineer working in OCR, intelligent document processing, banking automation, and the production deployment of Python, Django and FastAPI systems.</p>
+        <a class="card-link" href={SITE.linkedin} rel="noopener">LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Principles</p><h2>How we work.</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Measured, then published</h3><p>We publish only results we have measured.</p></div>
+        <div class="card"><h3>Your data stays yours</h3><p>Everything runs inside your bank.</p></div>
+        <div class="card"><h3>Engineer to engineer</h3><p>You talk to the people who built it.</p></div>
+      </div>
+      <p style="margin-top:32px">Based in {SITE.location}.</p>
+    </div>
+  </section>
+  <CtaBand title="Let’s talk about your operations." label="Contact us" href="/contact/" />
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Architecture from '../components/Architecture.astro';
+---
+<Base title="On-premises deployment – Inkwright" description="How Inkwright installs, runs and is upgraded inside your bank: architecture, server requirements, backups and support.">
+  <PageHero eyebrow="Technology & deployment" title="Deploys on your servers, on your terms." lead="Everything your IT team needs to assess Inkwright before a pilot." />
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Architecture</p><h2>Inside your network, end to end.</h2></div>
+      <Architecture />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <div class="rows">
+        <div class="row"><h3>Requirements</h3><p>[Operating system, CPU, RAM, storage and database to be confirmed from the product.] No outbound internet access is needed.</p></div>
+        <div class="row"><h3>Installation</h3><p>Offline installer or VM image, installation guide and configuration checklist. We install with your team on site or through your remote-access process.</p></div>
+        <div class="row"><h3>Upgrades</h3><p>Versioned releases with release notes, tested in your UAT before production, with a rollback procedure.</p></div>
+        <div class="row"><h3>Backup and recovery</h3><p>Follows your backup policy. Interrupted batches resume after a crash.</p></div>
+        <div class="row"><h3>Support</h3><p>A named engineer, agreed response times and an annual maintenance contract.</p></div>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Want the technical overview?" label="Request it" href="/contact/" />
+</Base>

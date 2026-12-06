@@ -1,0 +1,9 @@
+---
+const { title = 'See it on specimen cheques in 30 minutes.', label = 'Request a demo', href = '/request-a-demo/' } = Astro.props;
+---
+<section class="cta-band dark">
+  <div class="container inner">
+    <h2>{title}</h2>
+    <a class="btn btn-primary" href={href}>{label}</a>
+  </div>
+</section>

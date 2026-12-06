@@ -480,3 +480,22 @@ html { scroll-behavior: smooth; }
 .inv small { color: #6A7891 !important; }
 .inv-tot .due, .inv-tot .due span, .inv-tot .due b { color: #fff !important; }
 .inv .inv-wm { color: rgba(27,36,54,.06) !important; }
+
+/* ===== Round 6: vivid cinematic imagery ===== */
+.hero-img { opacity: 1 !important; background-image: linear-gradient(90deg, rgba(5,11,24,.92) 0%, rgba(5,11,24,.7) 34%, rgba(5,11,24,.15) 62%, rgba(5,11,24,.25) 100%), url(/media/bg/corridor.webp); background-size: cover; background-position: 50% 40%; }
+@media (max-width: 760px) { .hero-img { opacity: 1 !important; background-image: linear-gradient(180deg, rgba(5,11,24,.55), rgba(5,11,24,.85)), url(/media/bg/corridor-sm.webp); } }
+.ph-img { opacity: 1; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.ph-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,11,24,.94) 0%, rgba(5,11,24,.84) 45%, rgba(5,11,24,.3) 75%, rgba(5,11,24,.35) 100%); }
+.ph-scan { background-image: url(/media/bg/scan.webp); background-position: 60% 50%; }
+.ph-city { background-image: url(/media/bg/city.webp); background-position: 50% 60%; }
+.hero-photo { z-index: 0; }
+@media (max-width: 760px) {
+  .ph-img { opacity: 1; }
+  .ph-img::after { background: linear-gradient(180deg, rgba(5,11,24,.6), rgba(5,11,24,.88)); }
+  .ph-scan { background-image: url(/media/bg/scan-sm.webp); } .ph-city { background-image: url(/media/bg/city-sm.webp); }
+}
+.cta-band .ph-img { opacity: .95; -webkit-mask-image: none; mask-image: none; }
+.cta-band .ph-img::after { background: linear-gradient(90deg, rgba(5,11,24,.9), rgba(5,11,24,.55) 55%, rgba(5,11,24,.3)); }
+.band-scan .img-band-bg { background-image: url(/media/bg/scan.webp); background-position: 70% 50%; }
+.band-city .img-band-bg { background-image: url(/media/bg/city.webp); background-position: 50% 62%; }
+@media (max-width: 760px) { .band-scan .img-band-bg { background-image: url(/media/bg/scan-sm.webp); } .band-city .img-band-bg { background-image: url(/media/bg/city-sm.webp); } }

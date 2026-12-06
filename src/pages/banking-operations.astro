@@ -5,12 +5,13 @@ import Icon from '../components/Icon.astro';
 import Countdown from '../components/Countdown.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ProductFilm from '../components/ProductFilm.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 const areas = [
   ['cheque', 'Clearing', 'Codeline extraction and validation before submission, with a review queue for doubtful items.', '/cheque-intelligence/', 'now'],
   ['layers', 'Central operations', 'Form keying, exception queues and maker-checker steps moved into tracked workflows.', '/document-automation/', 'project'],
   ['building', 'Branch back office', 'Account opening and service request documents read and checked at source.', '/document-automation/', 'project'],
-  ['chart', 'Operations MIS', 'Volumes, review rates and turnaround reported from the system, not rebuilt by hand.', '/integrations/', 'service'],
+  ['chart', 'Financial document intelligence', 'Statements, forms and supporting documents read and checked, with MIS from the system.', '/document-automation/', 'project'],
 ];
 const problems = [
   ['Codeline errors', 'Cheque data errors caught before submission, not after the clearinghouse returns them.'],
@@ -19,10 +20,27 @@ const problems = [
   ['Hand-built reports', 'Daily MIS assembled from spreadsheets at the end of a long day.'],
 ];
 ---
-<Base title="Banking operations automation – Inkwright" description="Fewer exceptions and less manual keying in bank back offices: cheque clearing validation, document processing, tracked exception queues and operations MIS, deployed on-premises." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Banking Automation', path: '/banking-operations/' }]}>
-  <PageHero status="project" eyebrow="Banking Automation" title="Fewer exceptions. Less keying. Every decision on record." lead="We automate the reading and checking work that slows down clearing, central operations and branch back offices, and keep your people in charge of the judgement calls." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+<Base title="Banking AI and financial automation – Inkwright" description="Banking AI and financial automation: MICR cheque intelligence, cheque validation, clearing workflows, financial document intelligence and back-office automation, deployed on-premises." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Banking AI & Financial Automation', path: '/banking-operations/' }]}>
+  <PageHero status="project" eyebrow="Banking AI & Financial Automation" title="Fewer exceptions. Less keying. Every decision on record." lead="We automate the reading and checking work that slows down clearing, central operations and branch back offices, and keep your people in charge of the judgement calls." crumb={{ label: 'Solutions', href: '/solutions/' }}>
     <div class="btn-row"><a class="btn btn-primary" href="#bank-enquiry">Talk to us about your operations <Icon name="arrow" /></a><a class="btn btn-ghost" href="/cheque-intelligence/#micr-demo">Try the MICR demo</a></div>
   </PageHero>
+
+  <section class="section dark">
+    <div class="container split">
+      <div>
+        <span class="status now">Available now · flagship product</span>
+        <p class="eyebrow" style="margin-top:20px">MICR Cheque Intelligence</p>
+        <h2><span class="grad-text">Cheque extraction, validation and review, ready to demonstrate.</span></h2>
+        <ul class="feature-list">
+          <li><span><Icon name="cheque" /></span><div><b>MICR cheque extraction</b><small>Instrument number and SBP bank code from cheque TIFF images.</small></div></li>
+          <li><span><Icon name="check" /></span><div><b>Cheque data validation</b><small>Format and reference checks before submission.</small></div></li>
+          <li><span><Icon name="users" /></span><div><b>Cheque processing workflow</b><small>Batches, parallel teams and a review queue for uncertain cheques.</small></div></li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-primary" href="/cheque-intelligence/">Explore the product <Icon name="arrow" /></a></div>
+      </div>
+      <ProductFilm />
+    </div>
+  </section>
 
   <section class="section"><div class="container"><Countdown /></div></section>
 

@@ -11,7 +11,8 @@ import IdpVisual from '../components/IdpVisual.astro';
 import Countdown from '../components/Countdown.astro';
 import Architecture from '../components/Architecture.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE, SOLUTIONS, STATUS } from '../site.config.mjs';
+import FounderCard from '../components/FounderCard.astro';
+import { SITE, SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
 import { ARTICLES } from '../data/articles.mjs';
 
 const line1 = ['Engineering', 'Intelligence.'];
@@ -32,7 +33,8 @@ const industries = [
   ['shield', 'Insurance and takaful', 'Claims and policy documents read, checked and routed.'],
   ['handshake', 'Technology partners', 'Vendors and integrators embedding our modules for their clients.'],
 ];
-const sol = (href) => SOLUTIONS.find((s) => s.href === href);
+const ALL = [PRODUCT, ...SOLUTIONS];
+const sol = (href) => ALL.find((s) => s.href === href);
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, publisher: { '@id': `${SITE.url}/#organization` } };
 ---
 <Base title="Inkwright Technologies – Engineering Intelligence. Automating What Matters." description={SITE.description + ' MICR cheque intelligence, document processing, agentic AI and private enterprise AI, deployed inside your walls.'} schema={[website]}>
@@ -103,11 +105,11 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Core solutions</p>
-        <h2>From one proven product to a full automation practice.</h2>
+        <h2>One flagship product. Six AI practices.</h2>
         <p class="lead">Each solution is labelled for what it is today, so you know exactly what you are buying.</p>
       </div>
       <div class="sol-grid">
-        {SOLUTIONS.map((s, i) => (
+        {ALL.map((s, i) => (
           <a class:list={['sol', 'spot', 'reveal', { feature: i === 0 }]} href={s.href} style={`--d:${(i % 3) * 0.08}s`}>
             <div class="top"><span class="ic"><Icon name={s.icon} /></span><span class={`status ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span></div>
             <h3>{s.label}</h3>
@@ -213,7 +215,12 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: SI
   </section>
 
   <!-- 11. Industries -->
+  <!-- Founder -->
   <section class="section white">
+    <div class="container"><FounderCard /></div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Industries</p>

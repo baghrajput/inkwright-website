@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import RagDemo from '../components/RagDemo.astro';
+import PipelineRow from '../components/PipelineRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const offers = [
+  ['chat', 'Enterprise AI chatbots', 'Assistants for staff or customers that answer from approved content and hand over to a person when needed.'],
+  ['book', 'RAG knowledge assistants', 'Answers grounded in your policies, circulars, SOPs and manuals, with the exact section cited.'],
+  ['search', 'Private knowledge search', 'Semantic search across document libraries that respects who is allowed to see what.'],
+  ['doc', 'Document question answering', 'Ask a long contract, report or regulation a question and get a sourced answer.'],
+  ['users', 'Internal business assistants', 'HR, operations, IT and compliance helpers that cut repetitive questions to shared teams.'],
+  ['globe', 'English and Urdu', 'Multilingual assistants, including Urdu, for teams and customers across Pakistan and the Gulf.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'AI Chatbots and Knowledge Assistants', serviceType: 'Retrieval-augmented generation assistants', provider: { '@id': 'https://inkwrighttech.com/#organization' }, description: 'Enterprise chatbots and RAG knowledge assistants that answer from approved documents with citations, deployed privately.' }];
+---
+<Base title="AI chatbots and RAG knowledge assistants for enterprises – Inkwright" description="Enterprise AI chatbots and retrieval-augmented knowledge assistants that answer from your own documents with citations, in English and Urdu, deployed on infrastructure you control." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'AI Chatbots & Knowledge Assistants', path: '/ai-chatbots-rag/' }]}>
+  <PageHero status="project" eyebrow="AI Chatbots & Knowledge Assistants" title="Answers from your documents, with the source attached." lead="Retrieval-augmented assistants that search only what you approve, cite every answer and say so when they do not know. Deployed privately, in English and Urdu." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#rag-demo">Try the simulated assistant <Icon name="arrow" /></a><a class="btn btn-ghost" href="#rag-enquiry">Discuss a project</a></div>
+  </PageHero>
+
+  <section class="section dark deep" id="rag-demo">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Interactive demonstration</p><h2><span class="grad-text">Watch retrieval, then the answer.</span></h2><p class="lead">Pick a question. The assistant finds the relevant passages first and answers only from them. The last question shows what happens when the documents do not cover it.</p></div>
+      <RagDemo />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">What we build</p><h2>Assistants people can check, not just chat with.</h2></div>
+      <div class="grid grid-3">{offers.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Architecture</p><h2><span class="grad-text">How a grounded answer is made.</span></h2></div>
+      <PipelineRow label="RAG architecture" steps={[
+        { ic: 'book', t: 'Approved sources', d: 'Policies, SOPs, manuals, FAQs.' },
+        { ic: 'database', t: 'Private index', d: 'Chunked and embedded on your servers.' },
+        { ic: 'search', t: 'Hybrid retrieval', d: 'Semantic plus keyword, filtered by access.', tone: 'cyan' },
+        { ic: 'brain', t: 'Grounded answer', d: 'The model drafts only from retrieved passages.' },
+        { ic: 'audit', t: 'Citations and logs', d: 'Sources shown, questions and answers logged.', tone: 'amber' },
+      ]} caption="Typical design. Model choice and hosting depend on your data rules and budget." />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Proven experience</p>
+        <h2>Built on production RAG work.</h2>
+        <p class="lead">Our founder has built retrieval assistants in production in banking, including an internal assistant answering staff questions from 500+ policy documents, and a bilingual voice assistant with a retrieval layer and keyword fallback.</p>
+        <a class="card-link" href="/founder/">Founder profile</a>
+      </div>
+      <div class="honest" style="margin:0;align-self:center"><Icon name="eye" /><span><b>Delivered by project.</b> Each assistant is designed and built for your documents and rules. The demo above is simulated and pre-written.</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="rag-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Start a project</p><h2>Which documents do your teams struggle to search?</h2><p class="lead">Tell us what the library contains, who would use the assistant and in which languages.</p></div>
+      <EnquiryForm path="enterprise" id="rag-form" interest="AI Chatbots & Knowledge Assistants" />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -4,22 +4,23 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import Workflow6 from '../components/Workflow6.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SOLUTIONS, STATUS } from '../site.config.mjs';
+import { SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
 const long = {
   '/cheque-intelligence/': 'Reads the MICR line from cheque TIFF images, extracts the instrument number and bank code, validates them and routes doubtful items to review. Working software, ready to demonstrate.',
-  '/document-automation/': 'Account opening, KYC, invoices and trade documents into checked, structured data with confidence on every field.',
+  '/banking-operations/': 'Cheque intelligence, clearing and central operations automation, exception tracking and MIS for banks and financial institutions.',
+  '/document-automation/': 'OCR and AI extraction for account opening, KYC, invoices and trade documents, with confidence on every field and human review.',
+  '/ai-chatbots-rag/': 'Assistants that answer from your own policies, SOPs and documents, with citations, running on your servers.',
   '/agentic-ai/': 'Supervised AI agents that gather evidence with read-only tools, draft a decision and wait for a person to approve.',
-  '/enterprise-ai/': 'Staff ask questions in plain language and get answers from your own policies and SOPs, with citations, on your servers.',
-  '/banking-operations/': 'Clearing, central operations and branch back offices: less keying, tracked exceptions and MIS from the system.',
-  '/integrations/': 'Folder drops, databases, APIs and connectors to core banking, ERP and DMS, plus the internal tools your teams need.',
+  '/enterprise-ai/': 'Local language models, private AI infrastructure and secure internal AI apps, with sensitive data tokenised before any model sees it.',
+  '/ai-data-engineering/': 'Machine learning, forecasting, data pipelines, APIs and workflow automation that turn operational data into decisions.',
 };
 ---
-<Base title="Solutions – Inkwright Technologies" description="MICR cheque intelligence, intelligent document processing, agentic AI, private enterprise AI, banking automation and custom integrations, each clearly labelled by availability." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }]}>
-  <PageHero eyebrow="Solutions" title="One engine. Six ways to put it to work." lead="Every solution is built on the same extract, validate and review engine, and labelled for exactly what it is today." />
+<Base title="Solutions – Inkwright Technologies" description="MICR cheque intelligence plus six AI practices: banking automation, OCR and IDP, AI chatbots and RAG, agentic AI, private enterprise AI, and AI and data engineering, each labelled by availability." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }]}>
+  <PageHero eyebrow="Solutions" title="One flagship product. Six AI practices." lead="From cheque intelligence to private AI, every solution is labelled for exactly what it is today: available now, delivered by project, piloted or built to order." />
   <section class="section">
     <div class="container">
       <div class="sol-grid">
-        {SOLUTIONS.map((s, i) => (
+        {[PRODUCT, ...SOLUTIONS].map((s, i) => (
           <a class:list={['sol', 'spot', 'reveal', { feature: i === 0 }]} href={s.href} style={`--d:${(i % 3) * 0.08}s`}>
             <div class="top"><span class="ic"><Icon name={s.icon} /></span><span class={`status ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span></div>
             <h3>{s.label}</h3>

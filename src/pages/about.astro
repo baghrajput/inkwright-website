@@ -1,39 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import FounderCard from '../components/FounderCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE } from '../site.config.mjs';
+import { SITE, SOLUTIONS, PRODUCT, STATUS } from '../site.config.mjs';
+const diff = [
+  ['server', 'Built for on-premises reality', 'We design for inference on your own servers, no outbound internet, and IT teams who must sign off every component.'],
+  ['lock', 'Privacy at the model boundary', 'Account numbers, IDs and card data are detected and tokenised before any model sees them.'],
+  ['refresh', 'Graceful degradation', 'When a model or service fails, the system falls back safely and keeps working, instead of failing the customer.'],
+  ['users', 'People decide the hard cases', 'Low confidence routes to a person with the evidence, and every decision is logged.'],
+  ['gauge', 'Measured, then published', 'No accuracy or speed claims until we have measured them with you, on your data.'],
+  ['code', 'Engineer to engineer', 'You talk to the people who design and build the system, from first call to support.'],
+];
 ---
-<Base title="About Inkwright Technologies" description="A founder-led engineering company in Karachi building cheque and document intelligence for financial institutions.">
-  <PageHero eyebrow="About" title="Engineers who know banking operations." />
-  <section class="section">
-    <div class="container grid grid-2" style="align-items:start">
-      <div><p class="eyebrow">Our story</p><h2>It started with one hard problem.</h2></div>
+<Base title="About Inkwright Technologies – Enterprise AI and intelligent automation" description="Inkwright Technologies is a founder-led enterprise AI and intelligent automation company in Karachi. Our vision, mission, story and the engineering principles behind every system we build." breadcrumb={[{ name: 'About', path: '/about/' }]}>
+  <PageHero eyebrow="About Inkwright" title="We engineer intelligent systems that solve complex business problems." lead="Inkwright Technologies is an enterprise AI and intelligent automation company, founded in Karachi to serve banks, financial institutions and enterprises across Pakistan and the Gulf." />
+
+  <section class="section white">
+    <div class="container position-grid">
       <div>
-        <p class="lead">Reading the MICR line on cheque images reliably enough that operations teams can trust it.</p>
-        <p>We built a system with batch processing, review workflows and crash recovery, and tested it on thousands of images. Now we bring that engineering to banks and financial institutions in Pakistan and the Gulf.</p>
+        <p class="eyebrow reveal">Why Inkwright exists</p>
+        <p class="statement reveal">Most AI never leaves the demo. <span class="mute">It works on clean examples, then meets real documents, real customer data, security reviews and operations teams who cannot afford a wrong value.</span></p>
+      </div>
+      <div class="reveal">
+        <p class="lead" style="margin:0">Inkwright was founded by an engineer who spent years shipping AI inside a regulated bank, where that gap is closed every day: on-premises models, private data, core-system integration and human review. We exist to bring that production discipline to every organisation that wants AI it can actually rely on.</p>
       </div>
     </div>
   </section>
-  <section class="section alt">
-    <div class="container grid grid-2" style="align-items:start">
-      <div><p class="eyebrow">Founder</p><h2>{SITE.founderName}</h2></div>
-      <div>
-        <p>A data scientist and AI engineer working in OCR, intelligent document processing, banking automation, and the production deployment of Python, Django and FastAPI systems.</p>
-        <a class="card-link" href={SITE.linkedin} rel="noopener">LinkedIn →</a>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="vm">
+        <div class="reveal"><b>VISION</b><p>{SITE.vision}</p></div>
+        <div class="reveal" style="--d:.1s"><b>MISSION</b><p>{SITE.mission}</p></div>
       </div>
+      <div class="section-head" style="margin:80px 0 40px"><p class="eyebrow">The name</p><h2><span class="grad-text">Ink, meaning information. Wright, meaning maker.</span></h2><p class="lead">A wright is a craftsperson who builds things that work. Inkwright builds the systems that turn information, from cheques and forms to policies and data, into reliable decisions.</p></div>
     </div>
   </section>
+
   <section class="section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Principles</p><h2>How we work.</h2></div>
-      <div class="grid grid-3">
-        <div class="card"><h3>Measured, then published</h3><p>We publish only results we have measured.</p></div>
-        <div class="card"><h3>Your data stays yours</h3><p>Everything runs inside your bank.</p></div>
-        <div class="card"><h3>Engineer to engineer</h3><p>You talk to the people who built it.</p></div>
-      </div>
-      <p style="margin-top:32px">Based in {SITE.location}.</p>
+      <div class="section-head"><p class="eyebrow">What makes us different</p><h2>Production constraints are the starting point.</h2></div>
+      <div class="grid grid-3">{diff.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
-  <CtaBand title="Let’s talk about your operations." label="Contact us" href="/contact/" />
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">What we do</p><h2><span class="grad-text">One product. Six service practices.</span></h2><p class="lead">Each is labelled for what it is today, so you know exactly what you are buying.</p></div>
+      <div class="rows">
+        <div class="row"><h3><a href={PRODUCT.href}>{PRODUCT.label}</a></h3><p><span class={`status ${STATUS[PRODUCT.status].cls}`}>{STATUS[PRODUCT.status].label}</span> &nbsp;{PRODUCT.desc}.</p></div>
+        {SOLUTIONS.map((s) => <div class="row"><h3><a href={s.href}>{s.label}</a></h3><p><span class={`status ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span> &nbsp;{s.desc}.</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container"><FounderCard /></div>
+  </section>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container split">
+      <div><p class="eyebrow">Where we work</p><h2><span class="grad-text">Built in Karachi. Serving Pakistan and the Gulf.</span></h2><p class="lead">We work on-site or remotely with banks, financial institutions, fintechs, insurers and enterprises with document-heavy, repetitive operations.</p></div>
+      <div class="markets"><span class="home">Pakistan</span><span>Saudi Arabia</span><span>United Arab Emirates</span><span>Qatar</span><span>Oman</span></div>
+    </div>
+  </section>
+
+  <CtaBand title="Let's talk about the problem, not the technology." lead="Book a product demonstration, a technical consultation or a conversation about an AI automation project." />
 </Base>

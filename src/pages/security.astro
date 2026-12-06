@@ -1,18 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import PiiShield from '../components/PiiShield.astro';
 import CtaBand from '../components/CtaBand.astro';
+const models = [
+  ['server', 'On-premises', 'Installed in your data centre on virtual machines or bare metal. The default for banks.'],
+  ['layers', 'Private cloud', 'Inside your own cloud tenancy and network, under your keys and controls.'],
+  ['lock', 'Air-gapped', 'No network path to the internet. Updates delivered as signed offline packages.'],
+  ['refresh', 'Hybrid', 'Sensitive steps on-premises; non-sensitive workloads where you choose.'],
+];
 ---
-<Base title="Security and compliance – Inkwright" description="Data residency, access control and audit logging for cheque and document processing inside your bank, mapped to PECS requirements.">
-  <PageHero eyebrow="Security & compliance" title="Your data never leaves your bank." />
+<Base title="Security and deployment – Inkwright" description="Deployment models (on-premises, private cloud, air-gapped), data residency, PII protection at the model boundary, access control and audit for Inkwright systems." breadcrumb={[{ name: 'Security & Deployment', path: '/security/' }]}>
+  <PageHero eyebrow="Security & Deployment" title="Your data stays inside your walls." lead="Deployment options, privacy architecture and controls designed for regulated organisations, and an honest list of what we do not claim." />
+
   <section class="section">
     <div class="container">
+      <div class="section-head"><p class="eyebrow">Deployment models</p><h2>Run it where your policy says.</h2></div>
+      <div class="grid grid-4">{models.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Privacy architecture</p><h2><span class="grad-text">Sensitive values never reach a model.</span></h2></div>
+      <div class="reveal"><PiiShield /></div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Controls</p><h2>Built in, not bolted on.</h2></div>
       <div class="rows">
-        <div class="row"><h3>Data residency</h3><p>Installed on your infrastructure. Images and data stay in your network.</p></div>
-        <div class="row"><h3>Access control</h3><p>Role-based users. [Directory integration to be confirmed.]</p></div>
-        <div class="row"><h3>Audit trail</h3><p>Every extraction, correction and export recorded with user and time.</p></div>
+        <div class="row"><h3>Data residency</h3><p>Installed on your infrastructure. Images, documents and data stay in your network.</p></div>
+        <div class="row"><h3>Access control</h3><p>Role-based users. Directory integration scoped per deployment.</p></div>
+        <div class="row"><h3>Audit trail</h3><p>Every extraction, correction, answer and export recorded with user and time.</p></div>
+        <div class="row"><h3>PII handling</h3><p>Checksum-validated detection of account numbers, IDs, IBANs and cards, with tokenisation before models and redaction in logs.</p></div>
         <div class="row"><h3>Secure development</h3><p>Code review, dependency updates and security fixes in every release.</p></div>
-        <div class="row"><h3>PECS alignment</h3><p>Supports the presenting bank’s data validation duty (<a href="https://www.sbp.org.pk/assets/documents/circulars/disd-2026-C2-Annex-B.pdf" rel="noopener">Annexure B</a>, clause 5.1). Image capture and signing stay with your SBP-authorised system (clause 2.11).</p></div>
+        <div class="row"><h3>PECS alignment</h3><p>Supports the presenting bank's data validation duty (<a href="https://www.sbp.org.pk/assets/documents/circulars/disd-2026-C2-Annex-B.pdf" rel="noopener">Annexure B</a>, clause 5.1). Image capture and signing stay with your SBP-authorised system (clause 2.11).</p></div>
         <div class="row"><h3>What we do not claim</h3><p>We do not yet hold ISO 27001 or similar certifications. We support your own security review, penetration testing and vendor due diligence.</p></div>
       </div>
     </div>

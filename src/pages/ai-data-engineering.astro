@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ForecastViz from '../components/ForecastViz.astro';
+import PipelineRow from '../components/PipelineRow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const offers = [
+  ['chart', 'Machine learning', 'Classification and scoring models, from churn and risk to anomaly detection, built on your data.'],
+  ['gauge', 'Predictive analytics', 'Ranked, actionable outputs, such as which customers to call and what to offer, not just a probability.'],
+  ['clock', 'Forecasting', 'Demand, cash and volume forecasts with seasonality, holidays and uncertainty ranges.'],
+  ['database', 'Data pipelines', 'Reliable ingestion, cleaning and quality checks from core systems into analytics-ready tables.'],
+  ['plug', 'API integrations', 'REST and SOAP integrations with core banking, ERP and third-party services.'],
+  ['code', 'Custom enterprise applications', 'Python, Django and FastAPI applications, dashboards and review tools on your infrastructure.'],
+  ['refresh', 'Workflow automation', 'Schedulers, alerts and approvals that replace manual email and spreadsheet work.'],
+  ['eye', 'Computer vision', 'Object detection, face matching and video analytics where images carry the signal.'],
+  ['audit', 'Analytics dashboards', 'Operational and fraud analytics in Power BI, Plotly and Dash.'],
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'AI and Data Engineering', serviceType: 'Machine learning, forecasting and data engineering', provider: { '@id': 'https://inkwrighttech.com/#organization' }, description: 'Machine learning, predictive analytics, forecasting, data pipelines, API integrations and custom enterprise applications.' }];
+---
+<Base title="AI and data engineering: ML, forecasting and data pipelines – Inkwright" description="Machine learning, predictive analytics, forecasting, data pipelines, API integrations and custom enterprise applications, engineered for production on your infrastructure." schema={schema} breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'AI & Data Engineering', path: '/ai-data-engineering/' }]}>
+  <PageHero status="project" eyebrow="AI & Data Engineering" title="Models and pipelines that turn data into decisions." lead="Machine learning, forecasting and the data engineering underneath it, built to run in production and to be used by the business, not just admired in a notebook." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#data-enquiry">Discuss a data project <Icon name="arrow" /></a></div>
+  </PageHero>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container split">
+      <div>
+        <p class="eyebrow">From history to action</p>
+        <h2><span class="grad-text">Forecasts with honest uncertainty.</span></h2>
+        <p class="lead">A good forecast shows how sure it is. We model seasonality, holidays and trends, and give planners a range they can act on, such as how much cash each machine or branch will need next week.</p>
+        <ul class="feature-list">
+          <li><span><Icon name="clock" /></span><div><b>Time-series forecasting</b><small>NeuralProphet, gradient boosting and classical methods, chosen by evidence.</small></div></li>
+          <li><span><Icon name="gauge" /></span><div><b>Backtested before use</b><small>Every model is tested on past periods it has not seen.</small></div></li>
+        </ul>
+      </div>
+      <ForecastViz />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Capabilities</p><h2>Data science and engineering, end to end.</h2></div>
+      <div class="grid grid-3">{offers.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Delivery pipeline</p><h2><span class="grad-text">From raw tables to a model the business uses.</span></h2></div>
+      <PipelineRow label="Data engineering pipeline" steps={[
+        { ic: 'database', t: 'Sources', d: 'Core systems, files, APIs.' },
+        { ic: 'refresh', t: 'Pipelines', d: 'Ingest, clean, check quality.' },
+        { ic: 'layers', t: 'Features', d: 'Engineered and versioned.', tone: 'cyan' },
+        { ic: 'chart', t: 'Model', d: 'Trained, backtested, explained.' },
+        { ic: 'server', t: 'In production', d: 'API, dashboard or daily list, monitored.', tone: 'amber' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Proven experience</p>
+        <h2>Models already trusted by a business.</h2>
+        <p class="lead">Our founder's prior work in banking includes churn prediction with retention-offer recommendations, per-ATM cash demand forecasting, fraud and branch analytics dashboards, and automation that removed hours of daily manual work.</p>
+        <a class="card-link" href="/founder/">See selected work</a>
+      </div>
+      <div class="honest" style="margin:0;align-self:center"><Icon name="eye" /><span><b>Delivered by project.</b> We scope each engagement around one decision your team makes repeatedly, and agree how success will be measured before we build.</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="data-enquiry">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Start a project</p><h2>Which decision would you like to make with data?</h2><p class="lead">Describe the decision, the data you have and who acts on the result. Please do not send data with your first message.</p></div>
+      <EnquiryForm path="enterprise" id="data-form" interest="AI & Data Engineering" />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

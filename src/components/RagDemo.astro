@@ -1,0 +1,77 @@
+---
+// Simulated retrieval-augmented assistant over a fictional operations manual. Runs in the browser only.
+const qs = [
+  {
+    q: 'What documents are needed to open a joint account?',
+    hits: [
+      ['Ops Manual · 3.2 Joint accounts', 'For joint accounts, collect a valid identity document for <mark>every account holder</mark> and a <mark>signed operating mandate</mark>.'],
+      ['Ops Manual · 3.1 General KYC', 'Verify identity documents against the original and record the <mark>verification date</mark>.'],
+    ],
+    a: 'You need a valid identity document for every holder and a signed operating mandate. Each identity document must be verified against the original, with the verification date recorded.',
+    cites: ['3.2', '3.1'],
+  },
+  {
+    q: 'When must a returned cheque be reported to the customer?',
+    hits: [
+      ['Clearing SOP · 5.4 Returns', 'Returned items must be <mark>notified to the customer on the same business day</mark>, with the return reason.'],
+      ['Clearing SOP · 5.1 Cutoffs', 'Items received after the <mark>afternoon cutoff</mark> are processed in the next session.'],
+    ],
+    a: 'On the same business day the item is returned, together with the return reason. Items received after the afternoon cutoff move to the next session.',
+    cites: ['5.4', '5.1'],
+  },
+  {
+    q: 'What is the policy on cryptocurrency investments?',
+    hits: [],
+    a: 'I could not find this in the documents I have access to, so I will not guess. Please check with the Compliance team.',
+    cites: [],
+  },
+];
+---
+<div class="rag" data-rag>
+  <script type="application/json" class="rag-data" set:html={JSON.stringify(qs)}></script>
+  <div class="demo-banner" role="note"><span class="demo-badge">Simulated demonstration</span><span>A fictional operations manual. Answers are pre-written to show how retrieval and citations work; no AI model or data is involved.</span></div>
+  <div class="rag-grid">
+    <div class="rag-left">
+      <p class="demo-label"><b>1</b> Ask a question</p>
+      <div class="rag-qs">
+        {qs.map((x, i) => <button type="button" class="rag-q" data-i={i} aria-pressed="false">{x.q}</button>)}
+      </div>
+      <p class="demo-label" style="margin-top:22px"><b>2</b> Retrieved passages</p>
+      <div class="rag-hits" aria-live="polite"><p class="rag-empty">Choose a question to search the knowledge base.</p></div>
+    </div>
+    <div class="rag-right">
+      <div class="rag-chat" aria-live="polite">
+        <div class="rag-msg a"><span class="who">Assistant</span>Hello. I answer only from your approved documents and always show my sources.</div>
+      </div>
+      <div class="rag-foot"><span class="rag-shield">Private deployment</span><span>Answers cite the section they came from. No source, no answer.</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-rag]').forEach((root) => {
+    const data = JSON.parse(root.querySelector('.rag-data').textContent);
+    const hits = root.querySelector('.rag-hits');
+    const chat = root.querySelector('.rag-chat');
+    const btns = [...root.querySelectorAll('.rag-q')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers = [];
+    const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      timers.forEach(clearTimeout); timers = [];
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const d = data[+b.dataset.i];
+      chat.insertAdjacentHTML('beforeend', `<div class="rag-msg q"><span class="who">You</span>${esc(d.q)}</div>`);
+      hits.innerHTML = '<p class="rag-empty rag-searching">Searching 2 approved documents…</p>';
+      const typing = document.createElement('div'); typing.className = 'rag-msg a'; typing.innerHTML = '<span class="who">Assistant</span><span class="typing"><i></i><i></i><i></i></span>';
+      chat.appendChild(typing); chat.scrollTop = chat.scrollHeight;
+      timers.push(setTimeout(() => {
+        hits.innerHTML = d.hits.length ? d.hits.map(([src, txt], i) => `<div class="rag-hit" style="--i:${i}"><b>${src}</b><p>${txt}</p></div>`).join('') : '<p class="rag-empty rag-none">No passage matched with enough confidence.</p>';
+      }, reduce ? 0 : 700));
+      timers.push(setTimeout(() => {
+        const cites = d.cites.length ? `<span class="cites">${d.cites.map((c) => `<em>§${c}</em>`).join('')}</span>` : '<span class="cites"><em class="none">no source found</em></span>';
+        typing.innerHTML = `<span class="who">Assistant</span>${esc(d.a)}${cites}`;
+        chat.scrollTop = chat.scrollHeight;
+      }, reduce ? 0 : 1600));
+    }));
+  });
+</script>

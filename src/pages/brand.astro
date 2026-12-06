@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+const colors = [
+  ['Midnight', '#050D18', 'Primary background', '#050D18'],
+  ['Ink', '#0B1F33', 'Text on light, deep panels', '#0B1F33'],
+  ['Signal Teal', '#2EE6C1', 'Intelligence, primary accent', '#2EE6C1'],
+  ['Data Cyan', '#4CC9F0', 'Secondary accent, gradients', '#4CC9F0'],
+  ['Inkwright Teal', '#12A88A', 'Buttons and links on light', '#12A88A'],
+  ['Review Amber', '#F2B01E', 'Human review and the node only', '#F2B01E'],
+  ['Paper', '#F6F5F1', 'Light sections', '#F6F5F1'],
+  ['Slate', '#4A5866', 'Secondary text on light', '#4A5866'],
+];
+const files = [
+  ['Horizontal logo, dark background', 'inkwright-technologies-horizontal-on-dark', 'dk'],
+  ['Horizontal logo, light background', 'inkwright-technologies-horizontal-on-light', 'lt'],
+  ['Stacked logo, dark background', 'inkwright-logo-stacked-on-dark', 'dk'],
+  ['Stacked logo, light background', 'inkwright-logo-stacked-on-light', 'lt'],
+  ['Compact wordmark, dark', 'inkwright-logo-on-dark', 'dk'],
+  ['Symbol', 'inkwright-mark', 'pp'],
+];
+---
+<Base title="Brand guidelines – Inkwright Technologies" description="The Inkwright Technologies logo, symbol, colour palette, typography and usage rules, with downloadable SVG and PNG files." breadcrumb={[{ name: 'Brand', path: '/brand/' }]}>
+  <PageHero eyebrow="Brand" title="The Inkwright identity." lead="Logo, symbol, colours and typography, with files for partners, press and events." />
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">The symbol</p>
+        <h2>A pen nib with a live node.</h2>
+        <p class="lead">The nib stands for ink: documents, cheques, the written record of business. Its breather hole is an amber node, the moment information becomes intelligence, and its slit is the signal path that carries it. Precise, engineered and unique to the Inkwright name.</p>
+        <ul class="check-list" style="margin-top:18px">
+          <li>Teal-to-cyan gradient: intelligence and data</li>
+          <li>Amber node: the single point of human attention</li>
+          <li>Two marks at the shoulder: connected systems</li>
+        </ul>
+      </div>
+      <div class="logo-tile dk" style="height:320px"><img src="/brand/inkwright-logo-stacked-on-dark.png" alt="Inkwright Technologies stacked logo on dark background" width="960" height="680" style="max-height:240px" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Logo files</p><h2>Download the logo.</h2><p class="lead">Each version comes as SVG for screens and print, and PNG for documents and slides.</p></div>
+      <div class="logo-tiles">
+        {files.map(([t, f, bg]) => (
+          <div>
+            <div class={`logo-tile ${bg}`}><img src={`/brand/${f}.png`} alt={t} loading="lazy" /></div>
+            <p class="small" style="margin:10px 0 0"><b>{t}</b> · <a href={`/brand/${f}.svg`} download>SVG</a> · <a href={`/brand/${f}.png`} download>PNG</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Colour</p><h2>A dark, precise palette with one warm signal.</h2><p class="lead">Use amber sparingly: it marks the logo node and moments that need a person's attention.</p></div>
+      <div class="swatches">
+        {colors.map(([n, hex, use, c]) => <div class="sw"><i style={`background:${c}`}></i><div><b>{n}</b><code>{hex}</code><br /><span class="small">{use}</span></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Typography</p><h2>Three typefaces, three jobs.</h2></div>
+      <div class="type-spec">
+        <div><span>Inter Tight · 600 to 700</span><p style="font:700 2.4rem/1.05 var(--font-head);letter-spacing:-0.04em;margin:0">Headlines and the wordmark</p></div>
+        <div><span>Inter · 400 to 600</span><p style="font:400 1.15rem/1.6 var(--font-body);margin:0">Body text, interface labels and long-form reading. Clear at every size.</p></div>
+        <div><span>IBM Plex Mono · 500 to 600</span><p style="font:600 13px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--teal-dark)">System labels · status · data</p></div>
+      </div>
+      <p class="small" style="margin-top:16px">All three are free, open-licence Google Fonts.</p>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split" style="align-items:start">
+      <div><p class="eyebrow">Usage</p><h2>Keep it clear.</h2></div>
+      <div class="grid" style="gap:12px">
+        <div class="note-box"><b>Do</b> keep clear space around the logo equal to the height of the nib's node ring, and use the dark version on light backgrounds and the light version on dark.</div>
+        <div class="note-box"><b>Do</b> use the symbol alone only where the Inkwright name appears nearby, such as app icons and favicons.</div>
+        <div class="note-box"><b>Do not</b> recolour, stretch, rotate, add effects to or redraw the logo, or place it on busy images.</div>
+        <div class="note-box"><b>Do not</b> use the logo to imply a partnership or endorsement without written agreement.</div>
+      </div>
+    </div>
+  </section>
+</Base>

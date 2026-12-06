@@ -1,16 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+const inds = [
+  ['bank', 'Banks', 'Cheque clearing, central operations, KYC and internal knowledge assistants.', '/banking-operations/', 'Banking AI'],
+  ['building', 'Financial institutions', 'Microfinance banks, DFIs, NBFCs and leasing companies with document-heavy credit operations.', '/document-automation/', 'Document AI'],
+  ['spark', 'Fintech companies', 'Onboarding checks, document verification and AI assistants inside your product or operations.', '/ai-chatbots-rag/', 'Chatbots & RAG'],
+  ['shield', 'Insurance and takaful', 'Claims and policy documents read, checked and routed, with fraud and risk analytics.', '/ai-data-engineering/', 'Data Engineering'],
+  ['layers', 'Large enterprises', 'Private AI, internal assistants and automation for finance, HR and operations teams.', '/enterprise-ai/', 'Private AI'],
+  ['doc', 'Document processing companies', 'OCR and extraction engines with human review to raise throughput on client work.', '/document-automation/', 'Document AI'],
+  ['refresh', 'Repetitive operational workflows', 'Any team moving data between screens, emails and spreadsheets every day.', '/agentic-ai/', 'Agentic AI'],
+  ['handshake', 'Technology partners', 'Vendors and integrators embedding our modules for their own clients.', '/contact/', 'Partnerships'],
+];
 ---
-<Base title="Industries we serve – Inkwright" description="Cheque and document intelligence for commercial banks, microfinance banks, NBFCs, and the vendors and integrators who serve them.">
-  <PageHero eyebrow="Industries" title="Built for financial services." />
+<Base title="Industries we serve – Inkwright" description="Enterprise AI and automation for banks, financial institutions, fintechs, insurers, large enterprises and document processing companies in Pakistan and the Gulf." breadcrumb={[{ name: 'Industries', path: '/industries/' }]}>
+  <PageHero eyebrow="Industries" title="Where paper, rules and audit trails meet." lead="We start in financial services, where accuracy and privacy matter most, and serve any organisation with document-heavy, repetitive operations." />
   <section class="section">
-    <div class="container grid grid-2">
-      <div class="card"><h3>Commercial banks</h3><p>Cheque validation for clearing and central operations, and form automation for branches.</p><a class="card-link" href="/cheque-intelligence/">Cheque Intelligence →</a></div>
-      <div class="card"><h3>Microfinance banks</h3><p>Lean, on-premises tools that a small IT team can run and support.</p><a class="card-link" href="/technology/">Technology &amp; Deployment →</a></div>
-      <div class="card"><h3>NBFCs and insurers</h3><p>Document automation for onboarding, KYC and claims.</p><a class="card-link" href="/document-automation/">Document Automation →</a></div>
-      <div class="card"><h3>Vendors and system integrators</h3><p>White-label or embedded modules for your banking clients.</p><a class="card-link" href="/contact/">Become a partner →</a></div>
+    <div class="container">
+      <div class="ind-grid four">
+        {inds.map(([ic, t, d, href, l]) => <a class="ind reveal" href={href} style="text-decoration:none;color:inherit"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p><span class="card-link">{l}</span></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container split">
+      <div><p class="eyebrow">Markets</p><h2><span class="grad-text">Pakistan and the Gulf.</span></h2><p class="lead">Built in Karachi. We work on-site or remotely, in English and Urdu, with teams across the region.</p></div>
+      <div class="markets"><span class="home">Pakistan</span><span>Saudi Arabia</span><span>United Arab Emirates</span><span>Qatar</span><span>Oman</span></div>
     </div>
   </section>
   <CtaBand />

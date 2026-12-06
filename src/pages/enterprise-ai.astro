@@ -2,62 +2,49 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
+import PiiShield from '../components/PiiShield.astro';
 import PipelineRow from '../components/PipelineRow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+const offers = [
+  ['server', 'Local LLM deployments', 'Open models such as Llama, Mistral and Qwen running on your own servers or GPUs, with no data leaving your network.'],
+  ['cpu', 'Private AI infrastructure', 'Model serving, vector databases, monitoring and access control, sized for your workloads.'],
+  ['brain', 'Enterprise AI assistants', 'Internal assistants built on your private models and your documents.'],
+  ['lock', 'Secure internal AI applications', 'PII detection and tokenisation, role-based access and full audit logs designed in.'],
+  ['gauge', 'Model integration and optimisation', 'Choosing, evaluating, quantising and tuning models to meet your latency and cost budgets.'],
+  ['refresh', 'Hybrid and fallback designs', 'Local models first, with safe fallbacks, so one failing dependency never stops the service.'],
+];
 ---
-<Base title="Private enterprise AI for banks – Inkwright" description="Retrieval-augmented AI that answers staff questions from your own policies, circulars and SOPs, with citations, on infrastructure you control. Delivered as pilot projects." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Private Enterprise AI', path: '/enterprise-ai/' }]}>
-  <PageHero status="pilot" eyebrow="Private Enterprise AI" title="Ask your policies, circulars and SOPs, privately." lead="Retrieval-augmented AI that answers staff questions from your own documents, cites the source, and runs on infrastructure you control." crumb={{ label: 'Solutions', href: '/solutions/' }}>
-    <div class="btn-row"><a class="btn btn-primary" href="#eai-enquiry">Discuss a pilot project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#eai-flow">How it works</a></div>
+<Base title="Private and enterprise AI: local LLMs on your infrastructure – Inkwright" description="Local LLM deployments, private AI infrastructure and secure internal AI applications, with PII protected at the model boundary. Delivered as pilot projects." breadcrumb={[{ name: 'Solutions', path: '/solutions/' }, { name: 'Private & Enterprise AI', path: '/enterprise-ai/' }]}>
+  <PageHero status="pilot" eyebrow="Private & Enterprise AI" title="Modern AI, on infrastructure you control." lead="Local language models, private AI infrastructure and secure internal applications for organisations whose data cannot go to a public AI service." crumb={{ label: 'Solutions', href: '/solutions/' }}>
+    <div class="btn-row"><a class="btn btn-primary" href="#eai-enquiry">Discuss a pilot project <Icon name="arrow" /></a><a class="btn btn-ghost" href="#pii">See PII protection</a></div>
   </PageHero>
 
-  <section class="section">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Value</p>
-        <h2>Answers your staff can check.</h2>
-        <p class="lead">Every answer shows the document and section it came from, so staff can verify before they act. When the documents do not cover a question, it says so.</p>
-        <ul class="check-list" style="margin-top:20px">
-          <li>Searches only the documents you load</li>
-          <li>Cites the source for every answer</li>
-          <li>Access follows your user roles</li>
-          <li>No data sent to public AI services by default</li>
-        </ul>
-      </div>
-      <div class="panel mockup reveal" style="min-height:0;background:var(--ink);border-radius:22px;padding:26px" aria-hidden="true">
-        <div class="chat">
-          <div class="q">Which documents does a branch need for a joint account opening?</div>
-          <div class="a">Based on your account opening SOP, a joint account needs identity documents for every holder, a signed mandate and…<cite>Source: [your SOP], section 3.2</cite></div>
-          <div class="q">And for a minor?</div>
-          <div class="a"><span class="typing"><i></i><i></i><i></i></span></div>
-        </div>
-        <p class="small" style="margin:14px 0 0;color:#7F94A8">Illustration. Answers come only from documents you load.</p>
-      </div>
+  <section class="section dark deep" id="pii">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Privacy at the model boundary</p><h2><span class="grad-text">The model never sees the real numbers.</span></h2><p class="lead">Account numbers, national IDs, IBANs and card data are detected with checksum validation and replaced with placeholders before any model is called. Real values are restored only inside your network.</p></div>
+      <div class="reveal"><PiiShield /></div>
     </div>
   </section>
 
-  <section class="section dark deep" id="eai-flow">
-    <span class="hairline"></span>
+  <section class="section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Workflow</p><h2><span class="grad-text">From your document library to a cited answer.</span></h2><p class="lead">Everything in this pipeline runs inside your network.</p></div>
-      <PipelineRow label="Private AI workflow" steps={[
-        { ic: 'book', t: 'Your documents', d: 'Policies, circulars, SOPs, product manuals.' },
-        { ic: 'database', t: 'Private index', d: 'Split, embedded and stored on your servers.' },
-        { ic: 'search', t: 'Retrieve', d: 'Finds the passages a user is allowed to see.', tone: 'cyan' },
-        { ic: 'brain', t: 'Answer with citations', d: 'A privately hosted model drafts from those passages only.' },
-        { ic: 'users', t: 'Staff verify', d: 'Sources are one click away. Feedback improves it.', tone: 'amber' },
-      ]} />
+      <div class="section-head"><p class="eyebrow">What we deliver</p><h2>Private AI, engineered for production.</h2></div>
+      <div class="grid grid-3">{offers.map(([ic, t, d]) => <div class="card spot"><span class="ic"><Icon name={ic} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
 
   <section class="section dark">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">Use cases</p><h2><span class="grad-text">Where private AI helps first.</span></h2></div>
-      <div class="grid grid-3">
-        <div class="card spot"><span class="ic"><Icon name="doc" /></span><h3>Policy and circular Q&amp;A</h3><p>Staff ask in plain language and get cited answers from current documents.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="users" /></span><h3>Branch operations help</h3><p>Step-by-step guidance from SOPs, at the branch, without calling head office.</p></div>
-        <div class="card spot"><span class="ic"><Icon name="audit" /></span><h3>Compliance research</h3><p>Find every document that mentions a rule, with links to the exact sections.</p></div>
-      </div>
+      <div class="section-head"><p class="eyebrow">Reference stack</p><h2><span class="grad-text">Everything inside your perimeter.</span></h2></div>
+      <PipelineRow label="Private AI stack" steps={[
+        { ic: 'users', t: 'Your users', d: 'Single sign-on, roles respected.' },
+        { ic: 'shield', t: 'PII gateway', d: 'Detect, tokenise, log.', tone: 'amber' },
+        { ic: 'cpu', t: 'Local models', d: 'Served on your CPUs or GPUs.', tone: 'cyan' },
+        { ic: 'database', t: 'Private data', d: 'Vector store and documents.' },
+        { ic: 'audit', t: 'Audit and monitoring', d: 'Usage, quality and latency.' },
+      ]} caption="Reference design. Components are chosen with your IT and security teams." />
     </div>
   </section>
 
@@ -65,19 +52,19 @@ import EnquiryForm from '../components/EnquiryForm.astro';
     <div class="container">
       <div class="section-head"><p class="eyebrow">How a pilot runs</p><h2>Small, safe, measurable.</h2></div>
       <ol class="steps">
-        <li><span class="tag">01</span><h3>Pick a document set</h3><p>For example, 50 to 200 operations SOPs.</p></li>
+        <li><span class="tag">01</span><h3>Pick one use case</h3><p>For example, an internal assistant over 50 to 200 documents.</p></li>
         <li><span class="tag">02</span><h3>Deploy privately</h3><p>On your server or private cloud, with your access rules.</p></li>
-        <li class="review"><span class="tag">03</span><h3>Test with staff</h3><p>Measure answer quality and citation accuracy together.</p></li>
+        <li class="review"><span class="tag">03</span><h3>Test with staff</h3><p>Measure quality, latency and usage together.</p></li>
         <li><span class="tag">04</span><h3>Decide</h3><p>Expand, adjust or stop, based on the results.</p></li>
       </ol>
-      <div class="honest"><Icon name="eye" /><span>Private Enterprise AI is offered as pilot projects today. Read our <a href="/insights/on-premises-ai-checklist/">private AI checklist for IT and security teams</a>.</span></div>
+      <div class="honest"><Icon name="eye" /><span>Private & Enterprise AI is offered as pilot projects. Read our <a href="/insights/on-premises-ai-checklist/">private AI checklist for IT and security teams</a>, or see <a href="/ai-chatbots-rag/">AI Chatbots &amp; Knowledge Assistants</a>.</span></div>
     </div>
   </section>
 
   <section class="section white" id="eai-enquiry">
     <div class="container split" style="align-items:start">
-      <div><p class="eyebrow">Start a pilot</p><h2>Have a document library staff struggle to search?</h2><p class="lead">Tell us what it contains and who would use it. We will scope a small private pilot around it.</p></div>
-      <EnquiryForm path="enterprise" id="eai-form" interest="Private Enterprise AI" />
+      <div><p class="eyebrow">Start a pilot</p><h2>Want AI without sending data outside?</h2><p class="lead">Tell us the use case, your hosting options and your security requirements. We will scope a small private pilot.</p></div>
+      <EnquiryForm path="enterprise" id="eai-form" interest="Private & Enterprise AI" />
     </div>
   </section>
   <CtaBand />

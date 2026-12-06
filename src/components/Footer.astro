@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { SITE, SOLUTIONS } from '../site.config.mjs';
+import { SITE, SOLUTIONS, PRODUCT } from '../site.config.mjs';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -13,17 +13,18 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div>
         <Logo uid="lgf" />
-        <p style="margin-top:18px;max-width:320px">Intelligent enterprise solutions for document-heavy, high-stakes operations. Built and supported from {SITE.location}.</p>
+        <p style="margin-top:18px;max-width:320px">An enterprise AI and intelligent automation company. We engineer intelligent systems that solve complex business problems. Built in {SITE.location}, serving Pakistan and the Gulf.</p>
       </div>
       <div>
         <h4>Solutions</h4>
-        <ul>{SOLUTIONS.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+        <ul><li><a href={PRODUCT.href}>{PRODUCT.label}</a></li>{SOLUTIONS.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
       </div>
       <div>
         <h4>Platform</h4>
         <ul>
-          <li><a href="/technology/">Technology &amp; Deployment</a></li>
-          <li><a href="/security/">Security &amp; Compliance</a></li>
+          <li><a href="/technology/">Technology &amp; Architecture</a></li>
+          <li><a href="/security/">Security &amp; Deployment</a></li>
+          <li><a href="/integrations/">Custom Software &amp; Integrations</a></li>
           <li><a href="/industries/">Industries</a></li>
           <li><a href="/insights/">Insights</a></li>
         </ul>
@@ -32,6 +33,8 @@ const year = new Date().getFullYear();
         <h4>Company</h4>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/founder/">Founder</a></li>
+          <li><a href="/brand/">Brand</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/request-a-demo/">Request a Demonstration</a></li>
           <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>

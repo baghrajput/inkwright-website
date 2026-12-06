@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../site.config.mjs';
+const { compact = false } = Astro.props;
+---
+<div class:list={['founder-card', { compact }]}>
+  <div class="fc-photo">
+    <picture>
+      <source srcset="/media/dileep-singh.webp" type="image/webp" />
+      <img src="/media/dileep-singh.jpg" width="640" height="800" alt="Dileep Singh, founder of Inkwright Technologies" loading="lazy" decoding="async" />
+    </picture>
+    <span class="fc-badge"><Icon name="spark" />Founder</span>
+  </div>
+  <div class="fc-body">
+    <p class="eyebrow">Founder-led engineering</p>
+    <h2>Built by an engineer who has shipped AI inside a regulated bank.</h2>
+    <p class="lead">{SITE.founderName} is an AI and machine learning engineer. Before founding Inkwright, Dileep spent more than two years building production AI systems at the head office of one of Pakistan's largest commercial banks, where systems handle real money, real customer data and real regulatory scrutiny.</p>
+    <div class="fc-stats">
+      <div><b>20+</b><span>production systems shipped in banking</span></div>
+      <div><b>2+ yrs</b><span>production AI in a regulated bank</span></div>
+      <div><b>BSc CS</b><span>IBA University, Karachi</span></div>
+    </div>
+    <p class="small">Founder's prior experience as an employee. Not Inkwright client work.</p>
+    <div class="btn-row" style="margin-top:20px"><a class="btn btn-primary" href="/founder/">Founder profile <Icon name="arrow" /></a><a class="btn btn-ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a></div>
+  </div>
+</div>

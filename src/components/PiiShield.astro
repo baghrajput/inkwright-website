@@ -1,0 +1,21 @@
+---
+// Illustration of PII protection at the LLM boundary. Synthetic values only.
+---
+<div class="pii" role="img" aria-label="Illustration: a customer message containing an account number and ID number is tokenised before it reaches the language model, which only sees placeholders; the reply is de-tokenised inside your network.">
+  <div class="pii-col">
+    <span class="pii-k">1 · Customer message</span>
+    <div class="pii-box">Please send PKR 5,000 from account <span class="pii-v a">PK00 SPEC 0000 1234 5678 9012</span> and my ID is <span class="pii-v b">00000-0000000-0</span>.</div>
+  </div>
+  <div class="pii-arrow" aria-hidden="true"><i></i><span>Detect + tokenise<br /><small>checksum-validated</small></span></div>
+  <div class="pii-col">
+    <span class="pii-k">2 · What the model sees</span>
+    <div class="pii-box llm">Please send PKR 5,000 from account <span class="pii-t">[IBAN_1]</span> and my ID is <span class="pii-t">[ID_1]</span>.</div>
+    <div class="pii-model"><span class="dot"></span>Language model · never sees real values</div>
+  </div>
+  <div class="pii-arrow" aria-hidden="true"><i></i><span>Restore inside<br /><small>your network</small></span></div>
+  <div class="pii-col">
+    <span class="pii-k">3 · Action, with real values</span>
+    <div class="pii-box ok">Transfer prepared from <span class="pii-v a">PK00 SPEC …9012</span>. Awaiting customer confirmation.</div>
+  </div>
+</div>
+<p class="small pii-cap">Synthetic values. A design pattern for keeping account numbers, IDs and card data away from any third-party model.</p>

@@ -16,7 +16,16 @@ const { solid = false } = Astro.props;
           item.items ? (
             <li class="nav-item">
               <button class="nav-trigger" aria-expanded="false">{item.label}</button>
-              <div class:list={['mega', { narrow: item.narrow, wide: item.wide }]}>
+              <div class:list={['mega', { narrow: item.narrow, wide: item.wide, 'has-feature': item.feature }]}>
+                {item.feature && (
+                  <a class="mega-feature" href={item.feature.href} aria-current={isCurrent(item.feature.href) ? 'page' : undefined}>
+                    <span class="mf-k">Flagship product</span>
+                    <span class="ic"><Icon name={item.feature.icon} /></span>
+                    <b>{item.feature.label}</b>
+                    <small>{item.feature.desc}</small>
+                    <em class={`tag-${STATUS[item.feature.status].cls}`}>{STATUS[item.feature.status].label}</em>
+                  </a>
+                )}
                 <ul>
                   {item.items.map((sub) => (
                     <li><a href={sub.href} aria-current={isCurrent(sub.href) ? 'page' : undefined}><span class="ic"><Icon name={sub.icon} /></span><span><b>{sub.label}</b><small>{sub.desc}</small>{sub.status && <em class={`tag-${STATUS[sub.status].cls}`}>{STATUS[sub.status].label}</em>}</span></a></li>

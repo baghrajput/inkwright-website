@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import NeuralCanvas from '../components/NeuralCanvas.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../site.config.mjs';
+const skills = [
+  ['spark', 'Generative AI and LLMs', ['RAG pipelines', 'LangChain', 'LlamaIndex', 'Function calling', 'Ollama', 'Llama 3', 'Mistral', 'Qwen', 'FAISS', 'ChromaDB']],
+  ['flow', 'AI agents', ['Tool use', 'Multi-step reasoning', 'Multi-turn state machines', 'Voice agents', 'Speech-to-speech', 'WebRTC']],
+  ['chart', 'Machine learning', ['XGBoost', 'LightGBM', 'NeuralProphet', 'Classification', 'Anomaly detection', 'Feature engineering']],
+  ['eye', 'Computer vision and OCR', ['OpenCV', 'YOLOv5', 'ResNet', 'FaceNet', 'Siamese networks', 'Real-time video']],
+  ['code', 'Engineering', ['Python', 'SQL', 'Django', 'FastAPI', 'Streamlit', 'PyTorch', 'TensorFlow', 'Docker', 'Kubernetes']],
+  ['shield', 'Security and banking', ['PII tokenisation', 'Presidio', 'Luhn / MOD-97', 'Core banking (T24)', 'ISO 8583', 'IBFT', 'Cheque clearing']],
+];
+const cases = [
+  { k: 'Generative AI · voice agent', t: 'Bilingual real-time voice banking assistant', r: 'English and Urdu', rs: 'speech-to-speech, with live core-banking actions', b: ['Streaming speech-to-speech assistant with LLM function calling into core-banking systems for balance enquiries, statements, bill payment and interbank transfers.', 'Privacy architecture for a regulated bank: self-hosted speech recognition so customer audio stays in-house, and checksum-validated PII detection feeding a reversible tokeniser, so the language model only ever sees placeholders.', 'Hybrid intent routing (rules first, a local model next, retrieval last) where every external dependency degrades gracefully instead of failing the call.'] },
+  { k: 'Computer vision · KYC', t: 'Face-match account opening', r: '20 min → under 2 s', rs: 'KYC onboarding check', b: ['Matched customer selfies against national ID photographs using OpenCV, FaceNet and Siamese networks in TensorFlow.'] },
+  { k: 'Intelligent automation · clearing', t: 'Cheque clearing notification pipeline', r: '43 hours a day', rs: 'of manual work removed across 40 departments', b: ['Rebuilt a paper-based cheque clearing notification process as an automated Python and PostgreSQL pipeline, bringing the cycle down to about five minutes.'] },
+  { k: 'Generative AI · RAG', t: 'Internal knowledge assistant', r: '500+ documents', rs: 'answered with grounded responses', b: ['An HR assistant built with LLMs, LangChain and a retrieval pipeline, answering employee questions from internal policy documents.'] },
+  { k: 'Machine learning · retention', t: 'Churn prediction and retention targeting', r: 'In production', rs: 'used by the business for campaigns', b: ['Gradient-boosted models (XGBoost, LightGBM) that rank customers by churn risk and recommend the retention offer most likely to work for each.'] },
+  { k: 'Forecasting · operations', t: 'ATM cash demand forecasting', r: 'Per-machine forecasts', rs: 'replacing blanket loading rules', b: ['NeuralProphet models over transaction history, holidays and cash-out trends, reducing idle cash while protecting against cash-outs.'] },
+  { k: 'Computer vision · security', t: 'Real-time video analytics for self-service channels', r: 'Nationwide', rs: 'live incident alerts', b: ['YOLOv5 and CNN models in PyTorch running continuously on live camera feeds to detect unusual activity and raise instant alerts.'] },
+  { k: 'Automation · operations', t: 'Alerting and approval automation', r: '3 h → 10 min', rs: 'daily alert processing for 800 to 1,000 branches', b: ['Python schedulers for daily branch alerts, and automated approval workflows across hundreds of daily transactions.'] },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'Person', name: SITE.founderName, jobTitle: 'Founder and AI Engineer', worksFor: { '@id': `${SITE.url}/#organization` }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institute of Business Administration (IBA), Karachi' }, image: `${SITE.url}/media/dileep-singh.jpg`, sameAs: [SITE.linkedin], knowsAbout: ['Artificial intelligence', 'Machine learning', 'Generative AI', 'Retrieval-augmented generation', 'Computer vision', 'OCR', 'Banking automation'] }];
+---
+<Base title="Dileep Singh, Founder – Inkwright Technologies" description="Dileep Singh is an AI and machine learning engineer and the founder of Inkwright Technologies. He has shipped 20+ production AI systems in banking, across generative AI, RAG, voice agents, computer vision and machine learning." ogType="profile" schema={schema} breadcrumb={[{ name: 'Founder', path: '/founder/' }]}>
+  <section class="page-hero3">
+    <NeuralCanvas density={0.55} />
+    <div class="container fhero">
+      <div>
+        <nav class="crumbs fade-up" style="--d:.05s" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about/">Company</a></nav>
+        <p class="eyebrow fade-up" style="--d:.1s">Founder</p>
+        <h1 class="fade-up" style="--d:.18s"><span class="grad-text">Dileep Singh</span></h1>
+        <p class="lead fade-up" style="--d:.28s;font-size:1.3rem;color:#fff">AI and machine learning engineer. Founder of Inkwright Technologies.</p>
+        <p class="lead fade-up" style="--d:.36s">Dileep builds AI systems that have to work under real constraints: on-premises inference, customer data that must never leak, core-banking integrations and operations teams who need answers they can trust.</p>
+        <div class="btn-row fade-up" style="--d:.46s"><a class="btn btn-primary" href="/contact/">Talk to Dileep <Icon name="arrow" /></a><a class="btn btn-ghost" href={SITE.linkedin} rel="noopener">LinkedIn</a></div>
+      </div>
+      <div class="fc-photo fade-up" style="--d:.3s">
+        <picture><source srcset="/media/dileep-singh.webp" type="image/webp" /><img src="/media/dileep-singh.jpg" width="640" height="800" alt="Portrait of Dileep Singh" fetchpriority="high" /></picture>
+        <span class="fc-badge"><Icon name="spark" />Founder · Karachi</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container position-grid">
+      <div>
+        <p class="eyebrow reveal">Professional introduction</p>
+        <p class="statement reveal">Production AI, not prototypes. <span class="mute">Over two years at the head office of one of Pakistan's largest commercial banks, Dileep shipped more than 20 live systems spanning generative AI and RAG, LLM voice agents, predictive models, computer vision and intelligent automation.</span></p>
+      </div>
+      <div class="reveal">
+        <p class="lead" style="margin:0">He owns systems end to end: problem framing, model selection, core-banking integration, privacy design, deployment and latency budgets. Inkwright brings that engineering discipline to banks, financial institutions and enterprises across Pakistan and the Gulf.</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="fc-stats" style="margin-top:56px">
+        <div><b>20+</b><span>production AI systems shipped in banking</span></div>
+        <div><b>2+ years</b><span>building AI inside a regulated bank</span></div>
+        <div><b>BSc CS</b><span>IBA University, Karachi, 2020 to 2024</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark deep">
+    <span class="hairline"></span>
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">The journey</p><h2><span class="grad-text">From data analysis to production AI to Inkwright.</span></h2></div>
+      <div class="tl">
+        <div class="reveal"><b>2020</b><h3>Computer Science at IBA</h3><p>BSc Computer Science, majoring in AI, database systems and software engineering.</p></div>
+        <div class="reveal"><b>2022</b><h3>Data analyst</h3><p>Power BI dashboards and Python forecasting for an export business, on a project basis.</p></div>
+        <div class="reveal"><b>2023</b><h3>Core banking</h3><p>T24 technical consultant at a digital financial services provider: validation and authorisation routines.</p></div>
+        <div class="reveal"><b>2024</b><h3>AI engineer in banking</h3><p>20+ production systems: GenAI, voice agents, ML, computer vision and automation.</p></div>
+        <div class="reveal"><b>2026</b><h3>Founded Inkwright</h3><p>To bring production-grade AI engineering to banks and enterprises beyond one organisation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Selected work before Inkwright</p><h2>Systems that run where mistakes cost money.</h2><p class="lead">Delivered as an employee, before founding Inkwright. Described in general terms, with no confidential information. These are not Inkwright client projects.</p></div>
+      <div>
+        {cases.map((c) => (
+          <div class="case reveal">
+            <div><span class="k">{c.k}</span><span class="result">{c.r}<small>{c.rs}</small></span></div>
+            <div><h3>{c.t}</h3><ul>{c.b.map((x) => <li>{x}</li>)}</ul></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Technical expertise</p><h2><span class="grad-text">A full stack for production AI.</span></h2></div>
+      <div class="skill-grid">
+        {skills.map(([ic, t, list]) => <div class="skill spot reveal"><h3><Icon name={ic} />{t}</h3><div class="chips">{list.map((x) => <span>{x}</span>)}</div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Education and certifications</p>
+        <h2>Grounded in computer science.</h2>
+        <p class="lead">BSc Computer Science, IBA University, Karachi (2020 to 2024). Major: AI, database systems and software engineering.</p>
+      </div>
+      <ul class="check-list">
+        <li>Supervised Machine Learning: Regression and Classification (Stanford / Coursera)</li>
+        <li>Python for Data Science, AI and Development (IBM)</li>
+        <li>Databases and SQL for Data Science (IBM)</li>
+        <li>Data Science Methodology (IBM)</li>
+        <li>Cybersecurity Analyst Professional Certificate (IBM)</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Talk directly to the engineer who builds it." lead="Bring a workflow, a document problem or an AI idea. You will get an honest technical opinion in 30 minutes." label="Request a technical consultation" href="/contact/" />
+</Base>
